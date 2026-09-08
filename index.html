@@ -1,0 +1,3543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PO ROSEL — Senior Graphic Designer &amp; Visual Director</title>
+  <meta name="description" content="Portfolio of PO ROSEL — Senior Graphic Designer & Visual Director specializing in Graphic Design, Video Editing, Photography, and Bespoke Brand Systems.">
+  <meta name="theme-color" content="#0b0b0d">
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PO ROSEL — Senior Graphic Designer & Visual Director">
+  <meta property="og:description" content="Portfolio of PO ROSEL — Graphic Design, Video Editing, Photography, and High-Impact Brand Systems.">
+
+  <!-- Google Fonts: Syne (Brutalist display), Space Grotesk (Editorial mono/sans), Inter (Crisp body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------------------------------------------------
+       DESIGN SYSTEM & CSS VARIABLES
+       ------------------------------------------------------------- */
+    :root {
+      --bg-deep: #0b0b0d;
+      --bg-surface: #121216;
+      --bg-surface-elevated: #1a1a22;
+      --bg-card: rgba(22, 22, 29, 0.75);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-medium: rgba(255, 255, 255, 0.16);
+      --border-active: rgba(217, 255, 0, 0.4);
+
+      --text-primary: #f3f3f3;
+      --text-secondary: #9ea3ae;
+      --text-muted: #6b7280;
+      --accent-lime: #d9ff00;
+      --accent-lime-glow: rgba(217, 255, 0, 0.25);
+      --accent-cyan: #00d2ff;
+      --accent-cyan-glow: rgba(0, 210, 255, 0.2);
+      --accent-orange: #ff5500;
+
+      --font-display: 'Syne', sans-serif;
+      --font-subhead: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+
+      --transition-base: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* -------------------------------------------------------------
+       BASE & RESET
+       ------------------------------------------------------------- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle background ambient mesh */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: 
+        radial-gradient(circle at 50% 12%, rgba(0, 210, 255, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 15% 25%, rgba(217, 255, 0, 0.035) 0%, transparent 40%),
+        radial-gradient(circle at 85% 65%, rgba(70, 90, 255, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(255, 85, 0, 0.02) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Fine grain texture */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    ::selection {
+      background-color: var(--accent-lime);
+      color: #0b0b0d;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 1.15rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 3rem;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       CUSTOM CURSOR (Desktop only)
+       ------------------------------------------------------------- */
+    .custom-cursor-dot,
+    .custom-cursor-ring {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease, transform 0.15s ease-out;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .custom-cursor-dot {
+        display: block;
+        width: 8px;
+        height: 8px;
+        background-color: var(--accent-lime);
+        box-shadow: 0 0 12px var(--accent-lime);
+      }
+      .custom-cursor-ring {
+        display: block;
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba(217, 255, 0, 0.4);
+        transition: width 0.25s var(--transition-base), height 0.25s var(--transition-base), border-color 0.25s, background-color 0.25s;
+      }
+      body.hovering .custom-cursor-ring {
+        width: 60px;
+        height: 60px;
+        background-color: rgba(217, 255, 0, 0.08);
+        border-color: var(--accent-lime);
+      }
+    }
+
+    /* -------------------------------------------------------------
+       TYPOGRAPHY & BADGES
+       ------------------------------------------------------------- */
+    .font-display {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .font-mono {
+      font-family: var(--font-subhead);
+      letter-spacing: -0.01em;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-full);
+      font-family: var(--font-subhead);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--border-subtle);
+      background-color: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      width: fit-content;
+    }
+
+    .badge-pill.active-status {
+      border-color: rgba(217, 255, 0, 0.35);
+      color: var(--text-primary);
+      background: rgba(217, 255, 0, 0.07);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--accent-lime);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-lime);
+      animation: pulseAnimation 2s infinite;
+    }
+
+    @keyframes pulseAnimation {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(217, 255, 0, 0.7);
+      }
+      70% {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 6px rgba(217, 255, 0, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(217, 255, 0, 0);
+      }
+    }
+
+    /* -------------------------------------------------------------
+       NAVIGATION
+       ------------------------------------------------------------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.25rem 0;
+      transition: background-color 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+      background-color: rgba(11, 11, 13, 0.65);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      padding: 0.85rem 0;
+      background-color: rgba(11, 11, 13, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .brand-title span.dot {
+      color: var(--accent-lime);
+    }
+
+    .brand-role {
+      font-family: var(--font-subhead);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      display: none;
+      padding-left: 0.75rem;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 640px) {
+      .brand-role {
+        display: block;
+      }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    @media (min-width: 900px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-family: var(--font-subhead);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: color 0.2s ease;
+      position: relative;
+      padding: 0.25rem 0;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background-color: var(--accent-lime);
+      transition: width 0.25s var(--transition-base);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .mobile-menu-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .mobile-menu-btn span {
+      width: 20px;
+      height: 2px;
+      background-color: var(--text-primary);
+      transition: transform 0.25s, opacity 0.25s;
+    }
+
+    .mobile-menu-btn.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .mobile-menu-btn.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .mobile-menu-btn.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: 72px;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 72px);
+      background: rgba(11, 11, 13, 0.98);
+      backdrop-filter: blur(24px);
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.4s var(--transition-base), opacity 0.3s;
+      z-index: 990;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mobile-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .mobile-drawer-link {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 4.8vw, 1.75rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .mobile-drawer-link:hover,
+    .mobile-drawer-link:focus {
+      color: var(--accent-lime);
+    }
+
+    /* -------------------------------------------------------------
+       HERO & PROFILE SPOTLIGHT PRESENTATION
+       ------------------------------------------------------------- */
+    .hero-section {
+      padding: 2.5rem 0 4rem;
+      position: relative;
+    }
+
+    @media (min-width: 900px) {
+      .hero-section {
+        padding: 4rem 0 5.5rem;
+      }
+    }
+
+    /* Top eyebrow bar */
+    .hero-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-meta-item {
+      font-family: var(--font-subhead);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-meta-item strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Profile Stage Showcase (Inspired by user's screenshot) */
+    .profile-showcase-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, #181c28 0%, #10121a 50%, #0b0b0d 90%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 1rem 2rem;
+      margin-bottom: 3rem;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .profile-showcase-stage {
+        padding: 4.5rem 2rem 3.5rem;
+        margin-bottom: 4rem;
+      }
+    }
+
+    /* Ambient faint suit silhouette on right/background */
+    .profile-ambient-suit {
+      position: absolute;
+      top: 0;
+      right: 2%;
+      height: 100%;
+      max-height: 480px;
+      opacity: 0.22;
+      pointer-events: none;
+      filter: grayscale(40%) contrast(120%);
+      mask-image: linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%);
+      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%);
+      z-index: 1;
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .profile-ambient-suit {
+        display: block;
+      }
+    }
+
+    /* Ambient spotlight glow */
+    .profile-halo-glow {
+      position: absolute;
+      top: 25%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(0, 210, 255, 0.22) 0%, rgba(217, 255, 0, 0.08) 45%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(35px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Avatar Container */
+    .profile-avatar-wrap {
+      position: relative;
+      width: 175px;
+      height: 175px;
+      margin: 0 auto 1.5rem;
+      z-index: 2;
+    }
+
+    @media (min-width: 768px) {
+      .profile-avatar-wrap {
+        width: 230px;
+        height: 230px;
+        margin: 0 auto 1.75rem;
+      }
+    }
+
+    .profile-avatar-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 
+        0 0 0 6px rgba(0, 210, 255, 0.25),
+        0 15px 35px rgba(0, 0, 0, 0.7);
+      position: relative;
+      background-color: #12141c;
+      transition: transform 0.4s var(--transition-bounce), border-color 0.4s;
+    }
+
+    .profile-avatar-wrap:hover .profile-avatar-circle {
+      transform: scale(1.03);
+      border-color: var(--accent-lime);
+      box-shadow: 
+        0 0 0 8px rgba(217, 255, 0, 0.3),
+        0 20px 45px rgba(0, 0, 0, 0.8);
+    }
+
+    .profile-avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Name Plate with Blue/Cyan reflection glow */
+    .profile-name-plate {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .profile-display-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1;
+      position: relative;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Blue glow reflection bar underneath PO ROSEL */
+    .profile-display-name::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 10%;
+      width: 80%;
+      height: 14px;
+      background: radial-gradient(ellipse at center, rgba(0, 210, 255, 0.7) 0%, rgba(0, 210, 255, 0) 75%);
+      filter: blur(4px);
+      pointer-events: none;
+    }
+
+    /* Contact pill with rozelpo@gmail.com */
+    .profile-email-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 1.4rem;
+      border-radius: var(--radius-full);
+      background: rgba(18, 22, 32, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      color: #e2e8f0;
+      font-family: var(--font-subhead);
+      font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.25s var(--transition-base);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .profile-email-badge:hover {
+      border-color: var(--accent-lime);
+      color: #ffffff;
+      background: rgba(26, 32, 48, 0.85);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(217, 255, 0, 0.18);
+    }
+
+    .profile-email-badge svg {
+      color: var(--accent-lime);
+    }
+
+    .profile-email-copy-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #0b0b0d;
+      background: var(--accent-lime);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-full);
+      margin-left: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Editorial Headline under profile */
+    .hero-title-wrap {
+      margin: 3.5rem 0 2rem;
+      text-align: left;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 6.5vw, 5.8rem);
+      font-weight: 800;
+      line-height: 0.98;
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+    }
+
+    .hero-headline .headline-line {
+      display: block;
+    }
+
+    .hero-headline .highlight-lime {
+      color: var(--accent-lime);
+      display: inline-block;
+      text-shadow: 0 0 30px rgba(217, 255, 0, 0.2);
+    }
+
+    .hero-headline .outline-text {
+      -webkit-text-stroke: 1.5px rgba(243, 243, 243, 0.4);
+      color: transparent;
+      transition: -webkit-text-stroke 0.3s, color 0.3s;
+    }
+
+    .hero-headline .outline-text:hover {
+      -webkit-text-stroke: 1.5px var(--accent-lime);
+      color: rgba(217, 255, 0, 0.05);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: end;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.4fr 1fr;
+      }
+    }
+
+    .hero-description {
+      font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+      color: var(--text-secondary);
+      font-weight: 300;
+      line-height: 1.65;
+      max-width: 640px;
+    }
+
+    .hero-description strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* Modern Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.95rem 1.85rem;
+      border-radius: var(--radius-full);
+      font-family: var(--font-subhead);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: all 0.3s var(--transition-base);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-lime);
+      color: #0b0b0d;
+      box-shadow: 0 4px 20px rgba(217, 255, 0, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(217, 255, 0, 0.45);
+      background-color: #e5ff33;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      border: 1px solid var(--border-medium);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-lime);
+      background: rgba(217, 255, 0, 0.06);
+      transform: translateY(-2px);
+      color: var(--accent-lime);
+    }
+
+    .btn .icon-arrow {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.25s var(--transition-base);
+    }
+
+    .btn:hover .icon-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    /* Stats Strip */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-number span {
+      color: var(--accent-lime);
+    }
+
+    .stat-label {
+      font-family: var(--font-subhead);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* -------------------------------------------------------------
+       SKILLS SHOWCASE SECTION — 6 Premium Skills
+       ------------------------------------------------------------- */
+    .core-skills-section {
+      padding: 4rem 0 6rem;
+      position: relative;
+    }
+
+    .skills-header-center {
+      text-align: center;
+      margin-bottom: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .skills-title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 1.75rem;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #141824 0%, #1a1f30 100%);
+      border: 1px solid rgba(217, 255, 0, 0.2);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4), 0 0 15px rgba(217,255,0,0.05);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-lime);
+    }
+
+    .skills-main-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      background: linear-gradient(135deg, #f3f3f3 0%, #9ea3ae 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ---- SKILLS LAYOUT: Hero top + 5-card bottom grid ---- */
+    .skills-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Hero feature card — Logo Branding */
+    .skill-hero-card {
+      background: #0f1118;
+      border: 1px solid rgba(217, 255, 0, 0.18);
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      position: relative;
+      min-height: 280px;
+      transition: border-color 0.4s, box-shadow 0.4s;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(217,255,0,0.04);
+    }
+
+    @media (min-width: 768px) {
+      .skill-hero-card {
+        grid-template-columns: 1.1fr 0.9fr;
+        min-height: 320px;
+      }
+    }
+
+    .skill-hero-card:hover {
+      border-color: rgba(217, 255, 0, 0.45);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.65), 0 0 60px rgba(217,255,0,0.1);
+    }
+
+    .skill-hero-content {
+      padding: 2.5rem 2.5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .skill-hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 200px;
+    }
+
+    @media (max-width: 767px) {
+      .skill-hero-visual { min-height: 180px; }
+    }
+
+    .skill-hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 60% 50%, rgba(217,255,0,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* ---- Secondary 5-card grid ---- */
+    .skills-secondary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 560px) {
+      .skills-secondary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .skills-secondary-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    /* Base skill card */
+    .skill-card {
+      background: #0f1118;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.75rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: all 0.38s var(--transition-base);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--sk-accent, var(--accent-lime));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--sk-accent, var(--accent-lime));
+      box-shadow: 0 24px 55px rgba(0,0,0,0.6), 0 0 30px color-mix(in srgb, var(--sk-accent, #d9ff00) 20%, transparent);
+    }
+
+    .skill-card:hover::after { opacity: 1; }
+
+    .skill-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background: color-mix(in srgb, var(--sk-accent, #d9ff00) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--sk-accent, #d9ff00) 25%, transparent);
+      flex-shrink: 0;
+    }
+
+    .skill-card-label {
+      font-family: var(--font-subhead);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sk-accent, var(--accent-lime));
+    }
+
+    .skill-card-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .skill-card-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: auto;
+    }
+
+    .skill-tag {
+      font-family: var(--font-subhead);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      color: var(--sk-accent, var(--accent-lime));
+      background: color-mix(in srgb, var(--sk-accent, #d9ff00) 8%, transparent);
+      border: 1px solid color-mix(in srgb, var(--sk-accent, #d9ff00) 22%, transparent);
+      white-space: nowrap;
+    }
+
+    /* Hero card specific styles */
+    .skill-hero-label {
+      font-family: var(--font-subhead);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-lime);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-hero-label::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--accent-lime);
+    }
+
+    .skill-hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #fff;
+    }
+
+    .skill-hero-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      max-width: 420px;
+    }
+
+    .skill-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1.1rem;
+      background: rgba(217,255,0,0.08);
+      border: 1px solid rgba(217,255,0,0.3);
+      border-radius: 999px;
+      font-family: var(--font-subhead);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-lime);
+      align-self: flex-start;
+    }
+
+    /* Proficiency bar */
+    .skill-prof-bar {
+      margin-top: 0.5rem;
+    }
+
+    .skill-prof-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: var(--font-subhead);
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-prof-track {
+      height: 3px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .skill-prof-fill {
+      height: 100%;
+      background: var(--sk-accent, var(--accent-lime));
+      border-radius: 99px;
+      width: 0;
+      transition: width 1.2s var(--transition-base);
+    }
+
+    .skill-prof-fill.animate { width: var(--prof-width, 90%); }
+
+    /* Ambient glow blobs inside cards */
+    .skill-card-glow {
+      position: absolute;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--sk-accent, #d9ff00) 18%, transparent) 0%, transparent 70%);
+      top: -30px; right: -30px;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* -------------------------------------------------------------
+       KINETIC MARQUEE TICKER
+       ------------------------------------------------------------- */
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.1rem 0;
+      margin: 1rem 0 5rem;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 2rem;
+      animation: tickerAnimation 24s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      font-family: var(--font-subhead);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .ticker-star {
+      color: var(--accent-lime);
+      font-size: 0.9rem;
+    }
+
+    @keyframes tickerAnimation {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* -------------------------------------------------------------
+       SECTION HEADERS
+       ------------------------------------------------------------- */
+    .section-header {
+      margin-bottom: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .section-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-tag {
+      font-family: var(--font-subhead);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--accent-lime);
+      letter-spacing: 0.15em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-tag::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background-color: var(--accent-lime);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 5.2vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      line-height: 1.08;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 440px;
+    }
+
+    /* -------------------------------------------------------------
+       FEATURED WORKS / ASYMMETRIC GRID
+       ------------------------------------------------------------- */
+    .works-section {
+      padding: 3rem 0 6rem;
+      position: relative;
+    }
+
+    .works-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .filter-btn {
+      font-family: var(--font-subhead);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .filter-btn.active {
+      color: #0b0b0d;
+      background: var(--accent-lime);
+      font-weight: 600;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .works-grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 3rem 2rem;
+      }
+    }
+
+    /* Asymmetric item spanning */
+    .work-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.4s var(--transition-base), border-color 0.4s, box-shadow 0.4s;
+    }
+
+    .work-card:hover {
+      border-color: var(--border-medium);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+      transform: translateY(-6px);
+    }
+
+    @media (min-width: 900px) {
+      .work-card.span-7 {
+        grid-column: span 7;
+      }
+      .work-card.span-5 {
+        grid-column: span 5;
+      }
+      .work-card.span-6 {
+        grid-column: span 6;
+      }
+      .work-card.span-12 {
+        grid-column: span 12;
+      }
+    }
+
+    .work-card-media {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      overflow: hidden;
+      background-color: #15151c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 900px) {
+      .work-card.span-12 .work-card-media {
+        height: 480px;
+      }
+      .work-card.span-5 .work-card-media {
+        height: 380px;
+      }
+    }
+
+    .work-art-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s var(--transition-base);
+    }
+
+    .work-card:hover .work-art-container {
+      transform: scale(1.04);
+    }
+
+    .work-badge-year {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.25rem;
+      background: rgba(11, 11, 13, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-family: var(--font-subhead);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      z-index: 2;
+    }
+
+    .work-card-details {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 900px) {
+      .work-card.span-12 .work-card-details {
+        padding: 2.25rem;
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .work-card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .work-client-tag {
+      font-family: var(--font-subhead);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-lime);
+      font-weight: 600;
+    }
+
+    .work-card-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      transition: color 0.2s;
+    }
+
+    .work-card:hover .work-card-title {
+      color: var(--accent-lime);
+    }
+
+    .work-tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+
+    .work-tag-item {
+      font-family: var(--font-subhead);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .work-view-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-subhead);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      padding: 0.7rem 1.4rem;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-medium);
+      transition: all 0.25s var(--transition-base);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .work-view-action:hover {
+      background: var(--accent-lime);
+      color: #0b0b0d;
+      border-color: var(--accent-lime);
+      transform: translateY(-2px);
+    }
+
+    /* -------------------------------------------------------------
+       LEADERSHIP TIMELINE & EXPANDED CAPABILITIES
+       ------------------------------------------------------------- */
+    .expertise-section {
+      padding: 6rem 0;
+      border-top: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    /* Timeline Section */
+    .timeline-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem 1.15rem;
+    }
+
+    @media (min-width: 768px) {
+      .timeline-wrap {
+        padding: 3.5rem;
+      }
+    }
+
+    .timeline-header {
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+      position: relative;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: var(--border-subtle);
+    }
+
+    @media (min-width: 800px) {
+      .timeline-list::before {
+        left: 7px;
+      }
+    }
+
+    .timeline-item {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-left: 28px;
+      gap: 0.35rem;
+    }
+
+    .timeline-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--bg-deep);
+      border: 2px solid var(--border-medium);
+      position: absolute;
+      left: 0;
+      top: 5px;
+      z-index: 2;
+      transition: all 0.3s;
+    }
+
+    .timeline-item.active .timeline-dot {
+      border-color: var(--accent-lime);
+      background-color: var(--accent-lime);
+      box-shadow: 0 0 10px var(--accent-lime);
+    }
+
+    .timeline-period {
+      font-family: var(--font-subhead);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .timeline-item.active .timeline-period {
+      color: var(--accent-lime);
+    }
+
+    .timeline-content {
+      width: 100%;
+    }
+
+    .timeline-content h4 {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 3.8vw, 1.35rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    @media (min-width: 800px) {
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 24px 200px 1fr;
+        gap: 2rem;
+        padding-left: 0;
+      }
+      .timeline-dot {
+        position: relative;
+        left: auto;
+        top: 6px;
+      }
+      .timeline-period {
+        margin-bottom: 0;
+      }
+      .timeline-content h4 {
+        font-size: 1.35rem;
+      }
+    }
+
+    .experience-tab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 1.6rem;
+      border-radius: var(--radius-sm);
+      background: #15243b;
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 3.5vw, 1.25rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+      width: fit-content;
+      position: relative;
+    }
+
+    .role-divider {
+      color: var(--accent-lime);
+      margin: 0 0.35rem;
+      font-weight: 300;
+    }
+
+    .company-name {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .timeline-bullets {
+      list-style: disc;
+      margin-left: 1.15rem;
+      margin-top: 0.5rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      width: 100%;
+    }
+
+    .timeline-bullets li {
+      margin-bottom: 0.45rem;
+    }
+
+    .timeline-bullets li::marker {
+      color: var(--accent-lime);
+    }
+
+    .timeline-bullets li::marker {
+      color: var(--accent-lime);
+    }
+
+    /* -------------------------------------------------------------
+       TESTIMONIALS & RECOGNITION
+       ------------------------------------------------------------- */
+    .recognitions-section {
+      padding: 6rem 0;
+      border-top: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .awards-badge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 4.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .awards-badge-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .award-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      transition: transform 0.3s ease, border-color 0.3s;
+    }
+
+    .award-card:hover {
+      border-color: rgba(217, 255, 0, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .award-icon {
+      color: var(--accent-lime);
+      margin-bottom: 0.25rem;
+    }
+
+    .award-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .award-meta {
+      font-family: var(--font-subhead);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .testimonials-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .testimonial-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: border-color 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      border-color: var(--border-medium);
+    }
+
+    .quote-icon {
+      color: var(--accent-lime);
+      font-size: 2.5rem;
+      line-height: 1;
+      font-family: var(--font-display);
+      opacity: 0.6;
+      margin-bottom: 1rem;
+    }
+
+    .quote-text {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      line-height: 1.65;
+      margin-bottom: 1.75rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.25rem;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #242430;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent-lime);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .author-info h5 {
+      font-family: var(--font-subhead);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .author-info p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* -------------------------------------------------------------
+       FOOTER & CONTACT
+       ------------------------------------------------------------- */
+    .site-footer {
+      padding: 6rem 0 3rem;
+      border-top: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, var(--bg-deep) 0%, #070709 100%);
+      position: relative;
+    }
+
+    .footer-callout {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto 5rem;
+    }
+
+    .footer-eyebrow {
+      font-family: var(--font-subhead);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent-lime);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6.5vw, 5.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      line-height: 0.98;
+      color: var(--text-primary);
+      margin-bottom: 3rem;
+    }
+
+    .contact-interactive-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .email-copy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 0.9rem 1.85rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.25s var(--transition-base);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .email-copy-pill:hover {
+      border-color: var(--accent-lime);
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(217, 255, 0, 0.15);
+    }
+
+    .email-text {
+      font-family: var(--font-subhead);
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .copy-action-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-subhead);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0b0b0d;
+      background: var(--accent-lime);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+      transition: transform 0.2s;
+    }
+
+    .email-copy-pill:hover .copy-action-indicator {
+      transform: scale(1.05);
+    }
+
+    .footer-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding-top: 3.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 768px) {
+      .footer-meta-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      max-width: 320px;
+    }
+
+    .social-links-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .social-link {
+      font-family: var(--font-subhead);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color 0.2s ease;
+    }
+
+    .social-link svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0.6;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .social-link:hover {
+      color: var(--accent-lime);
+    }
+
+    .social-link:hover svg {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    .footer-timezone {
+      font-family: var(--font-subhead);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-timezone {
+        justify-content: flex-end;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       CASE STUDY MODAL DRAWER
+       ------------------------------------------------------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 8, 10, 0.85);
+      backdrop-filter: blur(20px);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-drawer {
+      width: 100%;
+      max-width: 860px;
+      height: 100%;
+      background: var(--bg-deep);
+      border-left: 1px solid var(--border-subtle);
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.45s var(--transition-base);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-backdrop.active .modal-drawer {
+      transform: translateX(0);
+    }
+
+    .modal-topbar {
+      position: sticky;
+      top: 0;
+      background: rgba(11, 11, 13, 0.9);
+      backdrop-filter: blur(14px);
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 10;
+    }
+
+    .modal-close-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-subhead);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      color: #0b0b0d;
+      background: var(--accent-lime);
+      border-color: var(--accent-lime);
+    }
+
+    .modal-content {
+      padding: 2.5rem 2rem 5rem;
+    }
+
+    @media (min-width: 768px) {
+      .modal-content {
+        padding: 3.5rem 3.5rem 6rem;
+      }
+    }
+
+    .modal-hero-artwork {
+      width: 100%;
+      height: 380px;
+      background: #15151c;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 600px) {
+      .modal-meta-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .modal-meta-cell h6 {
+      font-family: var(--font-subhead);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-meta-cell p {
+      font-family: var(--font-subhead);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .modal-section-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin: 2.5rem 0 1rem;
+      color: var(--text-primary);
+    }
+
+    .modal-paragraph {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .palette-swatches {
+      display: flex;
+      gap: 1rem;
+      margin: 1.5rem 0 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .swatch-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .swatch-color {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .swatch-label {
+      font-family: var(--font-subhead);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* -------------------------------------------------------------
+       TOAST NOTIFICATION
+       ------------------------------------------------------------- */
+    .toast-notification {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #14141a;
+      border: 1px solid var(--accent-lime);
+      color: var(--text-primary);
+      padding: 0.9rem 1.4rem;
+      border-radius: var(--radius-full);
+      font-family: var(--font-subhead);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(217, 255, 0, 0.2);
+      transform: translateY(100px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s var(--transition-bounce);
+      z-index: 10000;
+    }
+
+    .toast-notification.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-icon {
+      color: var(--accent-lime);
+      display: flex;
+    }
+
+    /* -------------------------------------------------------------
+       CUSTOM VECTOR GRAPHIC ARTWORKS FOR CASE STUDIES
+       ------------------------------------------------------------- */
+    .art-nexus {
+      background: radial-gradient(circle at 60% 40%, #1e2410 0%, #0d0f0c 70%, #080a07 100%);
+    }
+    .art-aura {
+      background: radial-gradient(circle at 40% 50%, #1a1714 0%, #110e0c 60%, #0b0a08 100%);
+    }
+    .art-obsidian {
+      background: radial-gradient(circle at 50% 50%, #171720 0%, #0d0d12 70%, #08080a 100%);
+    }
+    .art-vogue {
+      background: radial-gradient(circle at 50% 30%, #201518 0%, #120c0e 65%, #0a0708 100%);
+    }
+    .art-monolith {
+      background: radial-gradient(circle at 50% 60%, #161a22 0%, #0e1017 65%, #080a0e 100%);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor-dot" id="cursorDot"></div>
+  <div class="custom-cursor-ring" id="cursorRing"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="toastNotice" role="status" aria-live="polite">
+    <span class="toast-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6L9 17l-5-5"/>
+      </svg>
+    </span>
+    <span id="toastMessage">Email copied to clipboard!</span>
+  </div>
+
+  <!-- Sticky Header & Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <div class="brand-logo">
+        <a href="#top" class="brand-title">
+          PO ROSEL<span class="dot">•</span>
+        </a>
+        <span class="brand-role">Visual Director</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#top" class="nav-link">Home</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#works" class="nav-link">Works</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#awards" class="nav-link">Recognitions</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="badge-pill active-status" title="Accepting select creative directorship & branding engagements">
+          <span class="pulse-dot"></span>
+          <span>Available Q2/Q3</span>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-links">
+      <a href="#top" class="mobile-drawer-link">
+        <span>01. Home</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+      <a href="#skills" class="mobile-drawer-link">
+        <span>02. Skills</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+      <a href="#works" class="mobile-drawer-link">
+        <span>03. Works</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+      <a href="#experience" class="mobile-drawer-link">
+        <span>04. Experience</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+      <a href="#awards" class="mobile-drawer-link">
+        <span>05. Recognitions</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+      <a href="#contact" class="mobile-drawer-link">
+        <span>06. Contact</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+    </div>
+
+    <div style="padding-top: 2rem; border-top: 1px solid var(--border-subtle);">
+      <p style="font-family: var(--font-subhead); font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.75rem;">Direct Inquiry</p>
+      <a href="mailto:rozelpo@gmail.com" style="font-family: var(--font-subhead); font-size: 1.15rem; color: var(--accent-lime); font-weight: 600;">rozelpo@gmail.com</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- HERO SECTION WITH THE USER'S PHOTO SPOTLIGHT SHOWCASE -->
+    <section class="hero-section">
+      <div class="container">
+        <!-- Metadata bar -->
+        <div class="hero-eyebrow">
+          <div class="hero-meta-item">
+            <span>Specialization:</span>
+            <strong>Graphic Design • Video Edit • Photography</strong>
+          </div>
+          <div class="hero-meta-item">
+            <span>Creative Base:</span>
+            <strong>Phnom Penh / Global Remote</strong>
+          </div>
+          <div class="hero-meta-item">
+            <span>Experience:</span>
+            <strong>Senior Visual Practice</strong>
+          </div>
+        </div>
+
+        <!-- PROFILE SPOTLIGHT STAGE (Tailored to user's desired presentation) -->
+        <div class="profile-showcase-stage">
+          <!-- Ghosted Suit Portrait on Right Background -->
+          <img src="assets/po_rosel_suit_faded.png" alt="Po Rosel Formal Portrait" class="profile-ambient-suit" onerror="this.style.display='none'">
+
+          <!-- Spotlight Aura Glow -->
+          <div class="profile-halo-glow"></div>
+
+          <!-- Circular Portrait with Double Ring -->
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar-circle">
+              <img src="assets/po_rosel_avatar_clean.png" alt="PO ROSEL" onerror="this.src='assets/po_rosel_portrait.png'">
+            </div>
+          </div>
+
+          <!-- Brand Title & Glow Reflection -->
+          <div class="profile-name-plate">
+            <h1 class="profile-display-name">PO ROSEL</h1>
+          </div>
+
+          <!-- Clickable Email Pill with One-Click Copy -->
+          <div>
+            <button class="profile-email-badge" id="heroEmailPill" title="Click to copy rozelpo@gmail.com">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span id="heroEmailText">rozelpo@gmail.com</span>
+              <span class="profile-email-copy-tag" id="heroCopyTag">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Editorial Headline & Overview -->
+        <div class="hero-title-wrap">
+          <h2 class="hero-headline">
+            <span class="headline-line">VISUAL <span class="highlight-lime">IDENTITY</span></span>
+            <span class="headline-line"><span class="outline-text">BRAND</span> SYSTEMS</span>
+            <span class="headline-line">EDITORIAL <span class="highlight-lime">ARTISTRY</span></span>
+          </h2>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <p class="hero-description">
+              Senior Graphic Designer &amp; Visual Director delivering <strong>bespoke brand languages</strong>, dynamic video editing, and cinematic photography. Combining technical precision with artistic emotion for visionary clients worldwide.
+            </p>
+            <div class="hero-cta-group" style="margin-top: 2.25rem;">
+              <a href="#works" class="btn btn-primary">
+                <span>Explore Selected Works</span>
+                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </a>
+              <a href="#skills" class="btn btn-secondary">
+                <span>View Core Skills</span>
+                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-number">14<span>+</span></div>
+              <div class="stat-label">Awards &amp; Recognitions</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">85<span>+</span></div>
+              <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">100<span>%</span></div>
+              <div class="stat-label">Artistic Vision</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE SKILLS SECTION (Graphic Design, Video Edit, Photography) -->
+    <section class="core-skills-section" id="skills">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="skills-header-center">
+          <div class="skills-title-badge">⚡ Creative Capabilities</div>
+          <h2 class="skills-main-title">What I Do</h2>
+          <p class="section-subtitle" style="text-align:center; max-width:560px;">
+            Six distinct creative disciplines — from conceptual art direction to hands-on production craft.
+          </p>
+        </div>
+
+        <!-- SKILLS LAYOUT -->
+        <div class="skills-layout">
+
+          <!-- HERO CARD: Logo Branding -->
+          <div class="skill-hero-card" id="sk-hero">
+            <div class="skill-hero-content">
+              <div class="skill-hero-label">Signature Discipline</div>
+              <h3 class="skill-hero-name">Logo &amp;<br>Brand Identity</h3>
+              <p class="skill-hero-desc">
+                Crafting iconic brand marks, full visual identity systems, brand guidelines, stationery &amp; packaging — turning a simple concept into a market-defining presence that lasts decades.
+              </p>
+              <div class="skill-tags">
+                <span class="skill-tag" style="--sk-accent:#d9ff00">Adobe Illustrator</span>
+                <span class="skill-tag" style="--sk-accent:#d9ff00">Brand Guidelines</span>
+                <span class="skill-tag" style="--sk-accent:#d9ff00">Typography Systems</span>
+                <span class="skill-tag" style="--sk-accent:#d9ff00">Figma</span>
+                <span class="skill-tag" style="--sk-accent:#d9ff00">InDesign</span>
+              </div>
+              <div class="skill-hero-badge">✦ EXPERT LEVEL</div>
+            </div>
+            <div class="skill-hero-visual">
+              <!-- Animated brand mark SVG -->
+              <svg viewBox="0 0 340 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="max-width:380px;">
+                <defs>
+                  <linearGradient id="limeGradH" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#d9ff00"/>
+                    <stop offset="100%" stop-color="#a8d400"/>
+                  </linearGradient>
+                  <filter id="glowHero">
+                    <feGaussianBlur stdDeviation="5" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                  <radialGradient id="spotHero" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="rgba(217,255,0,0.15)"/>
+                    <stop offset="100%" stop-color="transparent"/>
+                  </radialGradient>
+                </defs>
+                <!-- Background ambient -->
+                <ellipse cx="170" cy="130" rx="140" ry="110" fill="url(#spotHero)"/>
+                <!-- Outer ring -->
+                <circle cx="170" cy="130" r="100" fill="none" stroke="rgba(217,255,0,0.1)" stroke-width="1" stroke-dasharray="8 6"/>
+                <circle cx="170" cy="130" r="75" fill="none" stroke="rgba(217,255,0,0.18)" stroke-width="1.5"/>
+                <!-- Central bold "PR" monogram -->
+                <text x="130" y="158" font-family="Syne,sans-serif" font-size="72" font-weight="800" fill="url(#limeGradH)" filter="url(#glowHero)" letter-spacing="-4">PR</text>
+                <!-- Sub label -->
+                <text x="170" y="188" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="600" fill="rgba(255,255,255,0.35)" text-anchor="middle" letter-spacing="5">PO ROSEL STUDIO</text>
+                <!-- Decorative crosshair lines -->
+                <line x1="170" y1="22" x2="170" y2="58" stroke="rgba(217,255,0,0.4)" stroke-width="1.5"/>
+                <line x1="170" y1="202" x2="170" y2="238" stroke="rgba(217,255,0,0.4)" stroke-width="1.5"/>
+                <line x1="22" y1="130" x2="58" y2="130" stroke="rgba(217,255,0,0.4)" stroke-width="1.5"/>
+                <line x1="282" y1="130" x2="318" y2="130" stroke="rgba(217,255,0,0.4)" stroke-width="1.5"/>
+                <!-- Corner marks -->
+                <path d="M40,40 L40,52 L52,52" fill="none" stroke="rgba(217,255,0,0.5)" stroke-width="1.5"/>
+                <path d="M300,40 L300,52 L288,52" fill="none" stroke="rgba(217,255,0,0.5)" stroke-width="1.5"/>
+                <path d="M40,220 L40,208 L52,208" fill="none" stroke="rgba(217,255,0,0.5)" stroke-width="1.5"/>
+                <path d="M300,220 L300,208 L288,208" fill="none" stroke="rgba(217,255,0,0.5)" stroke-width="1.5"/>
+                <!-- Small floating brand elements -->
+                <rect x="58" y="60" width="24" height="24" rx="4" fill="none" stroke="rgba(217,255,0,0.3)" stroke-width="1" transform="rotate(15 70 72)"/>
+                <rect x="248" y="165" width="20" height="20" rx="3" fill="rgba(217,255,0,0.07)" stroke="rgba(217,255,0,0.25)" stroke-width="1" transform="rotate(-10 258 175)"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- SECONDARY 5-CARD GRID -->
+          <div class="skills-secondary-grid">
+
+            <!-- Card 2: Concept Poster Design -->
+            <div class="skill-card" style="--sk-accent: #ff5500;">
+              <div class="skill-card-glow"></div>
+              <div class="skill-card-icon">🎨</div>
+              <div>
+                <div class="skill-card-label">Editorial Art</div>
+                <div class="skill-card-name">Concept Poster Design</div>
+              </div>
+              <p class="skill-card-desc">Bold, narrative-driven poster compositions — merging typography, imagery, and color theory into single-frame visual storytelling.</p>
+              <div class="skill-prof-bar">
+                <div class="skill-prof-label"><span>Proficiency</span><span>93%</span></div>
+                <div class="skill-prof-track"><div class="skill-prof-fill" style="--prof-width:93%"></div></div>
+              </div>
+              <div class="skill-tags">
+                <span class="skill-tag">Photoshop</span>
+                <span class="skill-tag">Illustrator</span>
+                <span class="skill-tag">InDesign</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Prompt Engineering -->
+            <div class="skill-card" style="--sk-accent: #00d2ff;">
+              <div class="skill-card-glow"></div>
+              <div class="skill-card-icon">🤖</div>
+              <div>
+                <div class="skill-card-label">AI Creative</div>
+                <div class="skill-card-name">Prompt Engineer</div>
+              </div>
+              <p class="skill-card-desc">Precise AI image &amp; text generation — crafting structured prompts for Midjourney, Stable Diffusion, Firefly &amp; ChatGPT to accelerate creative output.</p>
+              <div class="skill-prof-bar">
+                <div class="skill-prof-label"><span>Proficiency</span><span>88%</span></div>
+                <div class="skill-prof-track"><div class="skill-prof-fill" style="--prof-width:88%"></div></div>
+              </div>
+              <div class="skill-tags">
+                <span class="skill-tag">Midjourney</span>
+                <span class="skill-tag">Firefly</span>
+                <span class="skill-tag">ChatGPT</span>
+              </div>
+            </div>
+
+            <!-- Card 4: Photo Edition -->
+            <div class="skill-card" style="--sk-accent: #c084fc;">
+              <div class="skill-card-glow"></div>
+              <div class="skill-card-icon">📷</div>
+              <div>
+                <div class="skill-card-label">Post-Production</div>
+                <div class="skill-card-name">Photo Edition</div>
+              </div>
+              <p class="skill-card-desc">Professional retouching, flawless skin &amp; beauty work, advanced color correction, and cinematic color grading for campaigns &amp; editorial.</p>
+              <div class="skill-prof-bar">
+                <div class="skill-prof-label"><span>Proficiency</span><span>95%</span></div>
+                <div class="skill-prof-track"><div class="skill-prof-fill" style="--prof-width:95%"></div></div>
+              </div>
+              <div class="skill-tags">
+                <span class="skill-tag">Lightroom</span>
+                <span class="skill-tag">Photoshop</span>
+                <span class="skill-tag">Capture One</span>
+              </div>
+            </div>
+
+            <!-- Card 5: Production (Drone/Camera) -->
+            <div class="skill-card" style="--sk-accent: #fb923c;">
+              <div class="skill-card-glow"></div>
+              <div class="skill-card-icon">🚁</div>
+              <div>
+                <div class="skill-card-label">On-Location</div>
+                <div class="skill-card-name">Production Man</div>
+              </div>
+              <p class="skill-card-desc">Full production capability — drone aerial cinematography, mirrorless &amp; DSLR operation, lighting setup, and on-set creative direction.</p>
+              <div class="skill-prof-bar">
+                <div class="skill-prof-label"><span>Proficiency</span><span>90%</span></div>
+                <div class="skill-prof-track"><div class="skill-prof-fill" style="--prof-width:90%"></div></div>
+              </div>
+              <div class="skill-tags">
+                <span class="skill-tag">Drone</span>
+                <span class="skill-tag">Mirrorless</span>
+                <span class="skill-tag">DSLR</span>
+              </div>
+            </div>
+
+            <!-- Card 6: Video Editor -->
+            <div class="skill-card" style="--sk-accent: #34d399;">
+              <div class="skill-card-glow"></div>
+              <div class="skill-card-icon">🎬</div>
+              <div>
+                <div class="skill-card-label">Post-Production</div>
+                <div class="skill-card-name">Video Editor</div>
+              </div>
+              <p class="skill-card-desc">Dynamic commercial cuts, social media reels, cinematic color grading, motion graphics &amp; VFX, and synchronized sound design.</p>
+              <div class="skill-prof-bar">
+                <div class="skill-prof-label"><span>Proficiency</span><span>92%</span></div>
+                <div class="skill-prof-track"><div class="skill-prof-fill" style="--prof-width:92%"></div></div>
+              </div>
+              <div class="skill-tags">
+                <span class="skill-tag">Premiere Pro</span>
+                <span class="skill-tag">After Effects</span>
+                <span class="skill-tag">DaVinci</span>
+              </div>
+            </div>
+
+          </div><!-- /skills-secondary-grid -->
+        </div><!-- /skills-layout -->
+      </div>
+    </section>
+
+    <!-- KINETIC TICKER -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-item">Graphic Design <span class="ticker-star">✦</span></div>
+        <div class="ticker-item">Video Editing &amp; Motion <span class="ticker-star">✦</span></div>
+        <div class="ticker-item">Studio Photography <span class="ticker-star">✦</span></div>
+        <div class="ticker-item">Generative Typography <span class="ticker-star">✦</span></div>
+        <div class="ticker-item">Luxury Packaging Architecture <span class="ticker-star">✦</span></div>
+        <div class="ticker-item">Editorial Art Direction <span class="ticker-star">✦</span></div>
+        <!-- Duplicate for continuous loop -->
+        <div class="ticker-item">Graphic Design <span class="ticker-star">✦</span></div>
+        <div class="ticker-item">Video Editing &amp; Motion <span class="ticker-star">✦</span></div>
+        <div class="ticker-item">Studio Photography <span class="ticker-star">✦</span></div>
+        <div class="ticker-item">Generative Typography <span class="ticker-star">✦</span></div>
+        <div class="ticker-item">Luxury Packaging Architecture <span class="ticker-star">✦</span></div>
+        <div class="ticker-item">Editorial Art Direction <span class="ticker-star">✦</span></div>
+      </div>
+    </div>
+
+    <!-- FEATURED WORKS SECTION -->
+    <section class="works-section" id="works">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">Curated Portfolio (2022 — 2026)</div>
+            <h2 class="section-title">Selected Works</h2>
+          </div>
+          <p class="section-subtitle">
+            An uncompromising cross-section of bespoke visual identities, spatial typography, and high-touch editorial campaigns.
+          </p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="works-filter-bar">
+          <button class="filter-btn active" data-filter="all">All Disciplines</button>
+          <button class="filter-btn" data-filter="identity">Brand Identity</button>
+          <button class="filter-btn" data-filter="typography">3D &amp; Typography</button>
+          <button class="filter-btn" data-filter="packaging">Packaging Design</button>
+          <button class="filter-btn" data-filter="editorial">Editorial Campaign</button>
+        </div>
+
+        <!-- Asymmetric Works Grid -->
+        <div class="works-grid">
+
+          <!-- PROJECT 01: NEXUS COGNITION (Span 7) -->
+          <article class="work-card span-7" data-category="identity typography" data-project-id="nexus">
+            <div class="work-badge-year">2025 • Tokyo / Berlin</div>
+            <div class="work-card-media">
+              <div class="work-art-container art-nexus">
+                <!-- High-End Bespoke SVG Artwork -->
+                <svg viewBox="0 0 600 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="nexusGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#d9ff00" stop-opacity="0.9"/>
+                      <stop offset="50%" stop-color="#73e600" stop-opacity="0.4"/>
+                      <stop offset="100%" stop-color="#00ffff" stop-opacity="0.1"/>
+                    </linearGradient>
+                    <radialGradient id="ringGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#d9ff00" stop-opacity="0.3"/>
+                      <stop offset="100%" stop-color="#d9ff00" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                    <line x1="50" y1="0" x2="50" y2="380"/>
+                    <line x1="150" y1="0" x2="150" y2="380"/>
+                    <line x1="250" y1="0" x2="250" y2="380"/>
+                    <line x1="350" y1="0" x2="350" y2="380"/>
+                    <line x1="450" y1="0" x2="450" y2="380"/>
+                    <line x1="550" y1="0" x2="550" y2="380"/>
+                    <line x1="0" y1="95" x2="600" y2="95"/>
+                    <line x1="0" y1="190" x2="600" y2="190"/>
+                    <line x1="0" y1="285" x2="600" y2="285"/>
+                  </g>
+                  <circle cx="300" cy="190" r="140" fill="url(#ringGlow)" />
+                  <ellipse cx="300" cy="190" rx="190" ry="85" fill="none" stroke="url(#nexusGrad)" stroke-width="1.8" stroke-dasharray="8 4" transform="rotate(-15 300 190)"/>
+                  <ellipse cx="300" cy="190" rx="160" ry="70" fill="none" stroke="rgba(217, 255, 0, 0.5)" stroke-width="1" transform="rotate(25 300 190)"/>
+                  <ellipse cx="300" cy="190" rx="120" ry="50" fill="none" stroke="rgba(255, 255, 255, 0.3)" stroke-width="1.2"/>
+                  <text x="300" y="202" font-family="'Syne', sans-serif" font-size="44" font-weight="800" fill="#f3f3f3" text-anchor="middle" letter-spacing="8">NEXUS</text>
+                  <text x="300" y="235" font-family="'Space Grotesk', monospace" font-size="11" fill="#d9ff00" text-anchor="middle" letter-spacing="6">SYS.08 // GENERATIVE 3D CORE</text>
+                  <text x="300" y="255" font-family="'Space Grotesk', monospace" font-size="9" fill="rgba(255,255,255,0.4)" text-anchor="middle" letter-spacing="3">LAT: 35.6762° N, LON: 139.6503° E</text>
+                </svg>
+              </div>
+            </div>
+            <div class="work-card-details">
+              <div class="work-card-info">
+                <span class="work-client-tag">Nexus Machine Cognition</span>
+                <h3 class="work-card-title">Nexus Generative Brand System</h3>
+                <div class="work-tags-list">
+                  <span class="work-tag-item">3D Typography</span>
+                  <span class="work-tag-item">Generative Identity</span>
+                  <span class="work-tag-item">Design System</span>
+                </div>
+              </div>
+              <button class="work-view-action" onclick="openCaseStudy('nexus')">
+                <span>View Case Study</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- PROJECT 02: AURA APOTHECARY (Span 5) -->
+          <article class="work-card span-5" data-category="packaging identity" data-project-id="aura">
+            <div class="work-badge-year">2024 • Stockholm</div>
+            <div class="work-card-media">
+              <div class="work-art-container art-aura">
+                <!-- High-End Bespoke SVG Artwork -->
+                <svg viewBox="0 0 500 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="auraGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#4a3f35" stop-opacity="0.8"/>
+                      <stop offset="50%" stop-color="#2a231d" stop-opacity="0.9"/>
+                      <stop offset="100%" stop-color="#14110f" stop-opacity="0.95"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="180" y="110" width="140" height="210" rx="14" fill="url(#auraGlass)" stroke="rgba(232, 200, 155, 0.3)" stroke-width="1.5"/>
+                  <rect x="220" y="70" width="60" height="40" rx="4" fill="#201a15" stroke="rgba(232, 200, 155, 0.4)" stroke-width="1"/>
+                  <line x1="220" y1="90" x2="280" y2="90" stroke="rgba(232, 200, 155, 0.4)" stroke-width="1"/>
+                  <rect x="198" y="150" width="104" height="130" fill="#f5ede3" rx="3"/>
+                  <text x="250" y="178" font-family="'Syne', serif" font-size="14" font-weight="700" fill="#14110f" text-anchor="middle" letter-spacing="3">AURA</text>
+                  <line x1="220" y1="190" x2="280" y2="190" stroke="#14110f" stroke-width="0.8"/>
+                  <text x="250" y="208" font-family="'Space Grotesk', sans-serif" font-size="6.5" fill="#52463d" text-anchor="middle" letter-spacing="2">EXTRACT N° 07</text>
+                  <text x="250" y="222" font-family="'Space Grotesk', sans-serif" font-size="5" fill="#877567" text-anchor="middle" letter-spacing="1.5">ARCTIC BOTANICAL SERUM</text>
+                  <text x="250" y="260" font-family="'Space Grotesk', sans-serif" font-size="5.5" font-weight="600" fill="#14110f" text-anchor="middle">50 ML / 1.7 FL OZ</text>
+                  <text x="250" y="355" font-family="'Space Grotesk', monospace" font-size="9" fill="rgba(232, 200, 155, 0.5)" text-anchor="middle" letter-spacing="4">TACTILE PACKAGING ARCHITECTURE</text>
+                </svg>
+              </div>
+            </div>
+            <div class="work-card-details">
+              <div class="work-card-info">
+                <span class="work-client-tag">Aura Botanical Lab</span>
+                <h3 class="work-card-title">Aura Tactile Packaging</h3>
+                <div class="work-tags-list">
+                  <span class="work-tag-item">Luxury Packaging</span>
+                  <span class="work-tag-item">Sustainable Materials</span>
+                </div>
+              </div>
+              <button class="work-view-action" onclick="openCaseStudy('aura')">
+                <span>View Case Study</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- PROJECT 03: OBSIDIAN SOUND (Span 5) -->
+          <article class="work-card span-5" data-category="identity typography" data-project-id="obsidian">
+            <div class="work-badge-year">2024 • London</div>
+            <div class="work-card-media">
+              <div class="work-art-container art-obsidian">
+                <svg viewBox="0 0 500 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <g opacity="0.85">
+                    <circle cx="250" cy="190" r="130" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                    <circle cx="250" cy="190" r="100" fill="none" stroke="rgba(217, 255, 0, 0.15)" stroke-width="1.5"/>
+                    <circle cx="250" cy="190" r="70" fill="none" stroke="rgba(217, 255, 0, 0.4)" stroke-width="2" stroke-dasharray="3 3"/>
+                    <circle cx="250" cy="190" r="40" fill="#0d0d14" stroke="#d9ff00" stroke-width="2.5"/>
+                    <line x1="250" y1="30" x2="250" y2="60" stroke="#d9ff00" stroke-width="2"/>
+                    <line x1="250" y1="320" x2="250" y2="350" stroke="#d9ff00" stroke-width="2"/>
+                    <line x1="90" y1="190" x2="120" y2="190" stroke="#d9ff00" stroke-width="2"/>
+                    <line x1="380" y1="190" x2="410" y2="190" stroke="#d9ff00" stroke-width="2"/>
+                  </g>
+                  <text x="250" y="196" font-family="'Syne', sans-serif" font-weight="800" font-size="20" fill="#ffffff" text-anchor="middle" letter-spacing="4">OBSIDIAN</text>
+                  <text x="250" y="280" font-family="'Space Grotesk', monospace" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle" letter-spacing="3">SPATIAL TRANSDUCER IDENTITY // 96kHz</text>
+                </svg>
+              </div>
+            </div>
+            <div class="work-card-details">
+              <div class="work-card-info">
+                <span class="work-client-tag">Obsidian Acoustic Labs</span>
+                <h3 class="work-card-title">Obsidian Spatial Audio</h3>
+                <div class="work-tags-list">
+                  <span class="work-tag-item">Hardware Identity</span>
+                  <span class="work-tag-item">Sound Branding</span>
+                </div>
+              </div>
+              <button class="work-view-action" onclick="openCaseStudy('obsidian')">
+                <span>View Case Study</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- PROJECT 04: VOGUE NOIR: HORIZONS (Span 7) -->
+          <article class="work-card span-7" data-category="editorial typography" data-project-id="vogue">
+            <div class="work-badge-year">2023 • Paris / NYC</div>
+            <div class="work-card-media">
+              <div class="work-art-container art-vogue">
+                <svg viewBox="0 0 600 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="40" y="30" width="520" height="320" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                  <line x1="300" y1="30" x2="300" y2="350" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                  <text x="70" y="85" font-family="'Syne', serif" font-weight="800" font-size="36" fill="#f3f3f3" letter-spacing="1">VOGUE NOIR</text>
+                  <text x="70" y="112" font-family="'Space Grotesk', monospace" font-size="10" fill="#ff5500" letter-spacing="4">ISSUE XLVIII — THE MONOLITHIC HORIZON</text>
+                  <text x="70" y="180" font-family="'Syne', sans-serif" font-weight="800" font-size="76" fill="rgba(255,255,255,0.04)" letter-spacing="-2">SHADOW</text>
+                  <line x1="70" y1="210" x2="240" y2="210" stroke="#ff5500" stroke-width="2"/>
+                  <g fill="rgba(255,255,255,0.25)" font-family="'Space Grotesk', sans-serif" font-size="8" letter-spacing="1">
+                    <text x="70" y="240">“STYLE IS THE PURITY OF ABSENCE.”</text>
+                    <text x="70" y="260">CURATED BY PO ROSEL &amp; ATELIER NOIR</text>
+                    <text x="70" y="280">FOLIO 148 / 300 COPIES PRINTED</text>
+                  </g>
+                  <rect x="330" y="60" width="200" height="260" fill="#181014" stroke="rgba(255,85,0,0.3)" stroke-width="1"/>
+                  <circle cx="430" cy="190" r="70" fill="none" stroke="#f3f3f3" stroke-width="1" stroke-opacity="0.3"/>
+                  <line x1="360" y1="190" x2="500" y2="190" stroke="#ff5500" stroke-width="1"/>
+                  <text x="430" y="300" font-family="'Space Grotesk', monospace" font-size="8" fill="rgba(255,255,255,0.5)" text-anchor="middle">PARIS FASHION WEEK EDITION</text>
+                </svg>
+              </div>
+            </div>
+            <div class="work-card-details">
+              <div class="work-card-info">
+                <span class="work-client-tag">Vogue Noir Editions</span>
+                <h3 class="work-card-title">Vogue Noir: Editorial Monograph</h3>
+                <div class="work-tags-list">
+                  <span class="work-tag-item">Editorial Art Direction</span>
+                  <span class="work-tag-item">Print Monograph</span>
+                  <span class="work-tag-item">Typography</span>
+                </div>
+              </div>
+              <button class="work-view-action" onclick="openCaseStudy('vogue')">
+                <span>View Case Study</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- PROJECT 05: MONOLITH SPATIAL (Span 12) -->
+          <article class="work-card span-12" data-category="identity editorial" data-project-id="monolith">
+            <div class="work-badge-year">2024 • Zurich</div>
+            <div class="work-card-media">
+              <div class="work-art-container art-monolith">
+                <svg viewBox="0 0 1100 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+                    <line x1="0" y1="120" x2="1100" y2="120"/>
+                    <line x1="0" y1="240" x2="1100" y2="240"/>
+                    <line x1="0" y1="360" x2="1100" y2="360"/>
+                    <line x1="220" y1="0" x2="220" y2="480"/>
+                    <line x1="440" y1="0" x2="440" y2="480"/>
+                    <line x1="660" y1="0" x2="660" y2="480"/>
+                    <line x1="880" y1="0" x2="880" y2="480"/>
+                  </g>
+                  <polygon points="550,110 680,180 680,360 550,290" fill="#1e232e" stroke="rgba(255,255,255,0.15)"/>
+                  <polygon points="550,110 420,180 420,360 550,290" fill="#141720" stroke="rgba(255,255,255,0.2)"/>
+                  <polygon points="550,110 680,180 550,250 420,180" fill="#2a303f" stroke="#d9ff00" stroke-width="1.5"/>
+                  <text x="120" y="240" font-family="'Syne', sans-serif" font-size="44" font-weight="800" fill="#ffffff" letter-spacing="-1">MONOLITH</text>
+                  <text x="120" y="275" font-family="'Space Grotesk', monospace" font-size="12" fill="#d9ff00" letter-spacing="4">SPATIAL IDENTITY // ZURICH</text>
+                  <text x="120" y="305" font-family="'Space Grotesk', monospace" font-size="10" fill="rgba(255,255,255,0.4)" letter-spacing="2">WAYFINDING &amp; BRUTALIST SIGNAGE SYSTEM</text>
+                  <text x="980" y="240" font-family="'Space Grotesk', monospace" font-size="12" fill="#d9ff00" text-anchor="end">47.3769° N</text>
+                  <text x="980" y="260" font-family="'Space Grotesk', monospace" font-size="12" fill="rgba(255,255,255,0.5)" text-anchor="end">8.5417° E</text>
+                </svg>
+              </div>
+            </div>
+            <div class="work-card-details">
+              <div class="work-card-info">
+                <span class="work-client-tag">Monolith Architecture Group</span>
+                <h3 class="work-card-title">Monolith Spatial Wayfinding &amp; Signage</h3>
+                <div class="work-tags-list">
+                  <span class="work-tag-item">Spatial Branding</span>
+                  <span class="work-tag-item">Wayfinding Architecture</span>
+                  <span class="work-tag-item">Brutalist Identity</span>
+                </div>
+              </div>
+              <button class="work-view-action" onclick="openCaseStudy('monolith')">
+                <span>View Case Study</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="expertise-section" id="experience">
+      <div class="container">
+        <div class="timeline-wrap">
+          <div class="timeline-header">
+            <div class="experience-tab-badge">
+              <span>EXPERIENCE</span>
+            </div>
+            <div class="section-tag">Career Milestones &amp; Track Record</div>
+            <h3 class="section-title" style="font-size: 2.2rem;">Professional Experience</h3>
+          </div>
+
+          <div class="timeline-list">
+            <!-- 1. IT Support | VPResort & Casino -->
+            <div class="timeline-item active">
+              <div class="timeline-dot"></div>
+              <div class="timeline-period">2025 MAY — 2026 FEB</div>
+              <div class="timeline-content">
+                <h4>IT Support <span class="role-divider">|</span> <span class="company-name">VPResort &amp; Casino, Sihanoukville</span></h4>
+                <ul class="timeline-bullets">
+                  <li>Execute high-quality visual designs for resort marketing and internal operations while providing critical IT infrastructure support.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 2. Graphic Designer & Motion Graphic | KRUD MEDIA -->
+            <div class="timeline-item active">
+              <div class="timeline-dot"></div>
+              <div class="timeline-period">2025 JAN — MAY</div>
+              <div class="timeline-content">
+                <h4>Graphic Designer &amp; Motion Graphic <span class="role-divider">|</span> <span class="company-name">KRUD MEDIA</span></h4>
+                <ul class="timeline-bullets">
+                  <li>Lead and coordinate a versatile freelance team to deliver diverse media projects, ensuring high creative standards and deadline compliance.</li>
+                  <li>Manage client relations and translate complex project requirements into actionable design strategies.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 3. IT Support & Computer Instructor | CJFTEC -->
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-period">2023 AUG — 2024 DEC</div>
+              <div class="timeline-content">
+                <h4>IT Support &amp; Computer Instructor <span class="role-divider">|</span> <span class="company-name">CJFTEC</span></h4>
+                <ul class="timeline-bullets">
+                  <li>Provided dedicated technical support for administrative staff, resolving network and system issues efficiently.</li>
+                  <li>Delivered comprehensive computer literacy training, specializing in the Microsoft Office Suite (Word, Excel, and PowerPoint) for diverse learners.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 4. Graphic Designer & Printer | CPR Print -->
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-period">2021 DEC — 2022 AUG</div>
+              <div class="timeline-content">
+                <h4>Graphic Designer &amp; Printer <span class="role-divider">|</span> <span class="company-name">CPR Print</span></h4>
+                <ul class="timeline-bullets">
+                  <li>Managed the full design-to-print lifecycle, specializing in file preparation for large-scale professional printing and ensuring color accuracy and material quality.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 5. Photo Retoucher | Angkor High Solutions (AHS) -->
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-period">2021 JAN — 2021 DEC</div>
+              <div class="timeline-content">
+                <h4>Photo Retoucher <span class="role-divider">|</span> <span class="company-name">Angkor High Solutions (AHS)</span></h4>
+                <ul class="timeline-bullets">
+                  <li>Performed high-end digital retouching and image manipulation, maintaining strict attention to detail for professional commercial photography.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 6. Printing Intern | Mohalep Printing -->
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-period">2019 NOV — 2020 FEB</div>
+              <div class="timeline-content">
+                <h4>Printing Intern <span class="role-divider">|</span> <span class="company-name">Mohalep Printing</span></h4>
+                <ul class="timeline-bullets">
+                  <li>Gained foundational hands-on experience in the commercial printing industry, assisting with layout design and machine operation.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOGNITION & TESTIMONIALS -->
+    <section class="recognitions-section" id="awards">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-tag">Validation</div>
+            <h2 class="section-title">Awards &amp; Recognitions</h2>
+          </div>
+          <p class="section-subtitle">
+            Honored by international design juries and peer institutions for excellence in typography and visual craft.
+          </p>
+        </div>
+
+        <!-- Awards Grid -->
+        <div class="awards-badge-grid">
+          <div class="award-card">
+            <div class="award-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            </div>
+            <div class="award-title">Awwwards</div>
+            <div class="award-meta">Site of the Day &amp; Developer Award</div>
+          </div>
+
+          <div class="award-card">
+            <div class="award-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="award-title">Red Dot Design</div>
+            <div class="award-meta">Best of the Best: Brand Identity 2024</div>
+          </div>
+
+          <div class="award-card">
+            <div class="award-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <div class="award-title">Type Directors Club</div>
+            <div class="award-meta">TDC 70 Typographic Excellence</div>
+          </div>
+
+          <div class="award-card">
+            <div class="award-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="award-title">FWA of the Day</div>
+            <div class="award-meta">FWA Recognition in Digital Art</div>
+          </div>
+        </div>
+
+        <!-- Client Testimonials -->
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div>
+              <div class="quote-icon">“</div>
+              <p class="quote-text">
+                PO ROSEL elevated our brand language into an entirely different echelon. His intuition for typographic hierarchy and spatial harmony transformed our core product into an iconic industry reference.
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">MS</div>
+              <div class="author-info">
+                <h5>Marcus Stellan</h5>
+                <p>Chief Product Officer, Nexus Cognition</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div>
+              <div class="quote-icon">“</div>
+              <p class="quote-text">
+                Working with PO is an exercise in uncompromising precision. Every micro-detail, paper substrate choice, and dieline was executed with absolute creative conviction and world-class polish.
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">EL</div>
+              <div class="author-info">
+                <h5>Elena Lindqvist</h5>
+                <p>Founder &amp; Creative Director, Aura Skincare</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div>
+              <div class="quote-icon">“</div>
+              <p class="quote-text">
+                A rare visual director who seamlessly merges brutalist editorial typography with functional, scalable brand architecture and cinematic video production.
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">KV</div>
+              <div class="author-info">
+                <h5>Klaus Von Berg</h5>
+                <p>Partner, Monolith Architecture Zurich</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & CONTACT -->
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <div class="footer-callout">
+          <div class="footer-eyebrow">Initiate Collaboration</div>
+          <h2 class="footer-headline">LET'S CREATE ICONIC WORK TOGETHER.</h2>
+
+          <div class="contact-interactive-box">
+            <!-- Click-to-copy trigger with rozelpo@gmail.com -->
+            <button class="email-copy-pill" id="emailCopyBtn" title="Click to copy rozelpo@gmail.com">
+              <span class="email-text" id="emailDisplay">rozelpo@gmail.com</span>
+              <span class="copy-action-indicator">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span id="copyBtnText">Copy Email</span>
+              </span>
+            </button>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+              Direct inquiries: <a href="mailto:rozelpo@gmail.com" style="color: var(--accent-lime); text-decoration: underline;">rozelpo@gmail.com</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-meta-grid">
+          <div class="footer-brand">
+            <a href="#top" class="brand-title" style="font-size: 1.25rem;">
+              PO ROSEL<span class="dot">•</span>
+            </a>
+            <p>Senior Graphic Designer &amp; Visual Director specializing in Graphic Design, Video Editing, Photography, and Brand Systems.</p>
+          </div>
+
+          <div>
+            <div class="social-links-list">
+              <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="social-link">
+                <span>Behance</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </a>
+              <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="social-link">
+                <span>Dribbble</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link">
+                <span>LinkedIn</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link">
+                <span>Instagram</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-timezone">
+            <span class="pulse-dot"></span>
+            <span id="localTimeDisplay">LOCAL TIME: 23:15 (GMT+7)</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 2.5rem; text-align: center; font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-subhead); border-top: 1px solid rgba(255,255,255,0.04); padding-top: 1.5rem;">
+          &copy; <span id="currentYear">2026</span> PO ROSEL. All visual identities, photography, and case studies are copyrighted materials.
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- CASE STUDY DETAIL MODAL DRAWER -->
+  <div class="modal-backdrop" id="caseStudyModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="modal-drawer">
+      <div class="modal-topbar">
+        <span class="badge-pill" id="modalCategoryPill">Brand Identity</span>
+        <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close case study details">
+          <span>Close (ESC)</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-content">
+        <div class="modal-hero-artwork" id="modalArtworkContainer">
+          <!-- Dynamically populated artwork -->
+        </div>
+
+        <div class="modal-meta-grid">
+          <div class="modal-meta-cell">
+            <h6>Client</h6>
+            <p id="modalClient">Nexus Cognition</p>
+          </div>
+          <div class="modal-meta-cell">
+            <h6>Timeline / Year</h6>
+            <p id="modalYear">2025 (8 Months)</p>
+          </div>
+          <div class="modal-meta-cell">
+            <h6>Role</h6>
+            <p id="modalRole">Lead Visual Director</p>
+          </div>
+          <div class="modal-meta-cell">
+            <h6>Discipline</h6>
+            <p id="modalDisciplines">3D &amp; Identity</p>
+          </div>
+        </div>
+
+        <h3 class="section-title" id="modalProjectTitle" style="font-size: clamp(2rem, 3.5vw, 2.8rem); margin-bottom: 1.5rem;">
+          Project Title
+        </h3>
+
+        <h4 class="modal-section-title">The Challenge</h4>
+        <p class="modal-paragraph" id="modalChallenge">
+          Challenge description placeholder.
+        </p>
+
+        <h4 class="modal-section-title">Creative Direction &amp; Solution</h4>
+        <p class="modal-paragraph" id="modalSolution">
+          Solution description placeholder.
+        </p>
+
+        <h4 class="modal-section-title">Color Palette &amp; Materiality</h4>
+        <div class="palette-swatches" id="modalPalette">
+          <!-- Swatches generated via JS -->
+        </div>
+
+        <h4 class="modal-section-title">Deliverables &amp; Outcomes</h4>
+        <ul id="modalDeliverables" style="list-style: disc; margin-left: 1.5rem; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8;">
+          <!-- Deliverables list -->
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // CASE STUDIES DATA
+    const CASE_STUDIES = {
+      nexus: {
+        title: "Nexus Generative Brand System",
+        category: "Generative Brand Identity",
+        client: "Nexus Machine Cognition (Tokyo / Berlin)",
+        year: "2025 (8 Months)",
+        role: "Visual Director & Lead Type Designer",
+        disciplines: "3D Typography, Identity System, Motion",
+        challenge: "Nexus needed to break away from sterile, repetitive AI tropes (blue gradients and synthetic nodes) and create an authoritative visual language capturing their breakthrough in quantum probabilistic neural networks.",
+        solution: "We built an algorithmic visual identity anchored by a proprietary 3D monospace variable typeface that dynamically alters its kerning and dimensional extrusion based on system computational load. The visual language evokes brutalist architecture meets ethereal mathematical precision.",
+        colors: [
+          { hex: "#0b0b0d", name: "Obsidian Core" },
+          { hex: "#d9ff00", name: "Electric Lime" },
+          { hex: "#1e2410", name: "Deep Viridian" },
+          { hex: "#f3f3f3", name: "Pure Signal" }
+        ],
+        deliverables: [
+          "Proprietary 3D Generative Typeface with 6 variable axes",
+          "Comprehensive 180-page Brand Guidelines & Digital Token Library",
+          "Procedural web animations and interactive WebGL canvas modules",
+          "Physical launch collateral on custom-milled carbon fiber substrates"
+        ],
+        artworkSvg: `
+          <svg viewBox="0 0 600 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mNexus" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#d9ff00"/>
+                <stop offset="100%" stop-color="#00ffff" stop-opacity="0.2"/>
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="#0d0f0c"/>
+            <circle cx="300" cy="190" r="130" fill="none" stroke="url(#mNexus)" stroke-width="2" stroke-dasharray="12 6"/>
+            <ellipse cx="300" cy="190" rx="200" ry="80" fill="none" stroke="#d9ff00" stroke-width="1.5" stroke-opacity="0.4" transform="rotate(-25 300 190)"/>
+            <text x="300" y="200" font-family="'Syne', sans-serif" font-size="46" font-weight="800" fill="#f3f3f3" text-anchor="middle" letter-spacing="8">NEXUS</text>
+            <text x="300" y="240" font-family="'Space Grotesk', monospace" font-size="12" fill="#d9ff00" text-anchor="middle" letter-spacing="4">ALGORITHMIC IDENTITY SUITE</text>
+          </svg>
+        `
+      },
+      aura: {
+        title: "Aura Tactile Packaging Architecture",
+        category: "Luxury Packaging Redesign",
+        client: "Aura Botanical Labs (Stockholm)",
+        year: "2024 (6 Months)",
+        role: "Senior Packaging & Identity Director",
+        disciplines: "Structural Packaging, Material Sourcing, Typography",
+        challenge: "Aura is a high-altitude Nordic botanical skincare atelier whose legacy packaging failed to convey their extreme ingredient purity and architectural laboratory rigor.",
+        solution: "Engineered an unboxing ritual centered on raw tactile finishes: custom fluted amber apothecary glass, blind-embossed recycled mycelium pulp cartons, and an austere typographic grid pairing a high-contrast serif with Swiss modernist numerals.",
+        colors: [
+          { hex: "#14110f", name: "Peat Soil" },
+          { hex: "#e8c89b", name: "Nordic Amber" },
+          { hex: "#f5ede3", name: "Raw Cotton" },
+          { hex: "#52463d", name: "Bark Umber" }
+        ],
+        deliverables: [
+          "Custom dieline specifications for 14 primary and secondary vessels",
+          "Tactile foil stamping and blind debossing print toolings",
+          "FSC-certified sustainable substrate specification ledger",
+          "Flagship boutique visual merchandising guidelines"
+        ],
+        artworkSvg: `
+          <svg viewBox="0 0 500 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100%" height="100%" fill="#14110f"/>
+            <rect x="180" y="90" width="140" height="220" rx="14" fill="#2a231d" stroke="#e8c89b" stroke-width="1"/>
+            <rect x="200" y="140" width="100" height="120" fill="#f5ede3" rx="2"/>
+            <text x="250" y="175" font-family="'Syne', serif" font-size="16" font-weight="800" fill="#14110f" text-anchor="middle" letter-spacing="3">AURA</text>
+            <text x="250" y="200" font-family="'Space Grotesk', monospace" font-size="7" fill="#52463d" text-anchor="middle" letter-spacing="2">APOTHECARY 50ML</text>
+          </svg>
+        `
+      },
+      obsidian: {
+        title: "Obsidian Spatial Audio Brand System",
+        category: "Hardware & Sound Identity",
+        client: "Obsidian Acoustic Labs (London)",
+        year: "2024 (5 Months)",
+        role: "Creative Director",
+        disciplines: "Hardware UI/UX, Identity, Sound Branding",
+        challenge: "Introducing a revolutionary spatial audio transducer to audiophiles and studio mix engineers required a brand language that felt physical, acoustically exact, and uncompromisingly dark.",
+        solution: "Crafted a sonic and visual identity rooted in soundwave propagation patterns and brutalist tactile controls. The icon system and hardware laser etchings were calibrated with mathematical fidelity to sonic resonance chambers.",
+        colors: [
+          { hex: "#08080a", name: "Obsidian Matte" },
+          { hex: "#d9ff00", name: "Sonar Frequency" },
+          { hex: "#1f1f2a", name: "Acoustic Foam" },
+          { hex: "#9ea3ae", name: "Beryllium Silver" }
+        ],
+        deliverables: [
+          "Hardware chassis laser-etch typography guidelines",
+          "Digital spatial audio application interface system (Mac/iOS)",
+          "120-second cinematic product reveal film direction",
+          "Audio mnemonic sonic branding system"
+        ],
+        artworkSvg: `
+          <svg viewBox="0 0 500 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100%" height="100%" fill="#08080a"/>
+            <circle cx="250" cy="190" r="110" fill="none" stroke="#d9ff00" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="250" cy="190" r="50" fill="#171720" stroke="#f3f3f3" stroke-width="2"/>
+            <text x="250" y="197" font-family="'Syne', sans-serif" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="4">OBSIDIAN</text>
+          </svg>
+        `
+      },
+      vogue: {
+        title: "Vogue Noir: Editorial Monograph",
+        category: "Editorial Art Direction",
+        client: "Vogue Noir Editions (Paris / NYC)",
+        year: "2023 (4 Months)",
+        role: "Editorial Art Director & Typographer",
+        disciplines: "Publication Design, Art Direction, Print Craft",
+        challenge: "Designing a limited-edition 300-page hardcover monograph showcasing avant-garde couture designers who use shadow as their primary medium.",
+        solution: "Established a radical asymmetric layout system that inverts standard margin conventions, employing custom dramatic display type with razor-sharp serifs, paired with deep carbon black printing and metallic silver silk screening.",
+        colors: [
+          { hex: "#0a0708", name: "Carbon Noir" },
+          { hex: "#ff5500", name: "Vivid Cadmium" },
+          { hex: "#f3f3f3", name: "Chalk White" },
+          { hex: "#221a1d", name: "Velvet Shadow" }
+        ],
+        deliverables: [
+          "Complete 300-page editorial monograph pagination and grid design",
+          "Custom editorial headline typeface 'Noir Brut'",
+          "Hardcover fabric binding with hot foil silver stamped spine",
+          "Exhibition catalog and launch poster series"
+        ],
+        artworkSvg: `
+          <svg viewBox="0 0 600 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100%" height="100%" fill="#0a0708"/>
+            <rect x="50" y="40" width="500" height="300" fill="none" stroke="#ff5500" stroke-width="1"/>
+            <text x="90" y="110" font-family="'Syne', serif" font-size="44" font-weight="800" fill="#f3f3f3">VOGUE NOIR</text>
+            <text x="90" y="150" font-family="'Space Grotesk', monospace" font-size="12" fill="#ff5500" letter-spacing="3">ISSUE XLVIII • THE MONOLITHIC HORIZON</text>
+          </svg>
+        `
+      },
+      monolith: {
+        title: "Monolith Spatial Wayfinding & Signage",
+        category: "Spatial Branding & Wayfinding",
+        client: "Monolith Architecture Group (Zurich)",
+        year: "2024 (7 Months)",
+        role: "Visual Director & Environmental Designer",
+        disciplines: "Spatial Wayfinding, Monolithic Signage, Identity",
+        challenge: "Monolith's new 45,000 sq meter concrete headquarters required a wayfinding and environmental graphics program that complemented raw architectural concrete without cluttering the spatial silence.",
+        solution: "Formulated a subterranean coordinate system embedded directly into board-formed concrete walls using sandblasted typographic reliefs and CNC-milled matte black anodized aluminum plates.",
+        colors: [
+          { hex: "#0e1017", name: "Basalt Dark" },
+          { hex: "#d9ff00", name: "Accent Signal" },
+          { hex: "#8e9bb0", name: "Concrete Slate" },
+          { hex: "#2a303f", name: "Monolith Steel" }
+        ],
+        deliverables: [
+          "Complete environmental wayfinding master plan for 5 building wings",
+          "350+ sign schedules, material fabrication drawings, and tactile icons",
+          "Interactive digital kiosk layout and wayfinding application",
+          "Architectural monograph documenting the construction and identity"
+        ],
+        artworkSvg: `
+          <svg viewBox="0 0 600 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100%" height="100%" fill="#0e1017"/>
+            <polygon points="300,70 420,140 420,300 300,230" fill="#1e232e" stroke="#d9ff00" stroke-width="1.5"/>
+            <polygon points="300,70 180,140 180,300 300,230" fill="#141720" stroke="rgba(255,255,255,0.2)"/>
+            <text x="300" y="340" font-family="'Syne', sans-serif" font-size="28" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="4">MONOLITH</text>
+          </svg>
+        `
+      }
+    };
+
+    // DOM ELEMENTS
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+    const siteHeader = document.getElementById('siteHeader');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const workCards = document.querySelectorAll('.work-card');
+    const emailCopyBtn = document.getElementById('emailCopyBtn');
+    const emailDisplay = document.getElementById('emailDisplay');
+    const copyBtnText = document.getElementById('copyBtnText');
+    const heroEmailPill = document.getElementById('heroEmailPill');
+    const heroEmailText = document.getElementById('heroEmailText');
+    const heroCopyTag = document.getElementById('heroCopyTag');
+    const toastNotice = document.getElementById('toastNotice');
+    const toastMessage = document.getElementById('toastMessage');
+    const caseStudyModal = document.getElementById('caseStudyModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const localTimeDisplay = document.getElementById('localTimeDisplay');
+
+    // 1. CUSTOM MOUSE CURSOR
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let ringX = mouseX;
+    let ringY = mouseY;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (cursorDot) {
+        cursorDot.style.left = `${mouseX}px`;
+        cursorDot.style.top = `${mouseY}px`;
+      }
+    });
+
+    function animateCursor() {
+      ringX += (mouseX - ringX) * 0.15;
+      ringY += (mouseY - ringY) * 0.15;
+      if (cursorRing) {
+        cursorRing.style.left = `${ringX}px`;
+        cursorRing.style.top = `${ringY}px`;
+      }
+      requestAnimationFrame(animateCursor);
+    }
+    requestAnimationFrame(animateCursor);
+
+    // Hover effect on interactive elements
+    const hoverables = document.querySelectorAll('a, button, .work-card, .skill-card-item, .profile-avatar-wrap, .profile-email-badge');
+    hoverables.forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+    });
+
+    // 2. HEADER SCROLL STATE
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        siteHeader.classList.add('scrolled');
+      } else {
+        siteHeader.classList.remove('scrolled');
+      }
+    });
+
+    // 3. MOBILE DRAWER TOGGLE
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenuBtn.classList.toggle('open');
+      mobileDrawer.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('.mobile-drawer-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenuBtn.classList.remove('open');
+        mobileDrawer.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // 4. WORK CATEGORY FILTERING
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filterValue = btn.getAttribute('data-filter');
+
+        workCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filterValue === 'all' || (category && category.includes(filterValue))) {
+            card.style.display = 'flex';
+            card.style.opacity = '0';
+            setTimeout(() => {
+              card.style.transition = 'opacity 0.35s ease';
+              card.style.opacity = '1';
+            }, 30);
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 5. COPY EMAIL TO CLIPBOARD WITH TOAST
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toastNotice.classList.add('show');
+      setTimeout(() => {
+        toastNotice.classList.remove('show');
+      }, 3200);
+    }
+
+    function copyToClipboard(emailStr, targetLabel) {
+      navigator.clipboard.writeText(emailStr).then(() => {
+        if (targetLabel) targetLabel.textContent = "Copied!";
+        showToast(`Copied "${emailStr}" to clipboard.`);
+        setTimeout(() => {
+          if (targetLabel) targetLabel.textContent = "Copy";
+        }, 2500);
+      }).catch(() => {
+        showToast(`Email: ${emailStr}`);
+      });
+    }
+
+    if (emailCopyBtn) {
+      emailCopyBtn.addEventListener('click', () => {
+        copyToClipboard('rozelpo@gmail.com', copyBtnText);
+      });
+    }
+
+    if (heroEmailPill) {
+      heroEmailPill.addEventListener('click', () => {
+        copyToClipboard('rozelpo@gmail.com', heroCopyTag);
+      });
+    }
+
+    // 6. CASE STUDY MODAL DRAWER
+    function openCaseStudy(projectId) {
+      const project = CASE_STUDIES[projectId];
+      if (!project) return;
+
+      document.getElementById('modalCategoryPill').textContent = project.category;
+      document.getElementById('modalProjectTitle').textContent = project.title;
+      document.getElementById('modalClient').textContent = project.client;
+      document.getElementById('modalYear').textContent = project.year;
+      document.getElementById('modalRole').textContent = project.role;
+      document.getElementById('modalDisciplines').textContent = project.disciplines;
+      document.getElementById('modalChallenge').textContent = project.challenge;
+      document.getElementById('modalSolution').textContent = project.solution;
+
+      document.getElementById('modalArtworkContainer').innerHTML = project.artworkSvg;
+
+      const paletteContainer = document.getElementById('modalPalette');
+      paletteContainer.innerHTML = project.colors.map(c => `
+        <div class="swatch-item">
+          <div class="swatch-color" style="background-color: ${c.hex}"></div>
+          <span class="swatch-label">${c.name}</span>
+          <span class="swatch-label" style="opacity: 0.6;">${c.hex}</span>
+        </div>
+      `).join('');
+
+      const deliverablesContainer = document.getElementById('modalDeliverables');
+      deliverablesContainer.innerHTML = project.deliverables.map(item => `
+        <li style="margin-bottom: 0.5rem;">${item}</li>
+      `).join('');
+
+      caseStudyModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseStudy() {
+      caseStudyModal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    modalCloseBtn.addEventListener('click', closeCaseStudy);
+    caseStudyModal.addEventListener('click', (e) => {
+      if (e.target === caseStudyModal) {
+        closeCaseStudy();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && caseStudyModal.classList.contains('active')) {
+        closeCaseStudy();
+      }
+    });
+
+    // 7. REAL-TIME CLOCK (GMT+7)
+    function updateClock() {
+      try {
+        const now = new Date();
+        const options = { 
+          timeZone: 'Asia/Bangkok', 
+          hour: '2-digit', 
+          minute: '2-digit', 
+          second: '2-digit', 
+          hour12: false 
+        };
+        const timeString = new Intl.DateTimeFormat([], options).format(now);
+        if (localTimeDisplay) {
+          localTimeDisplay.innerHTML = `<span class="pulse-dot"></span> LOCAL TIME: ${timeString} (GMT+7)`;
+        }
+      } catch (err) {
+        // Fallback
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Proficiency bar animation on scroll
+    const profBars = document.querySelectorAll('.skill-prof-fill');
+    const profObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate');
+          profObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    profBars.forEach(bar => profObserver.observe(bar));
+
+  </script>
+</body>
+</html>
