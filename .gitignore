@@ -1,0 +1,13 @@
+# Personal portrait and avatar files excluded from repository
+assets/po_rosel_*.png
+
+# Node / dependencies
+node_modules/
+.npm/
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
