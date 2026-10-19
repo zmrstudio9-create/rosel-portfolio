@@ -1,5 +1,14 @@
 # Personal portrait and avatar files excluded from repository
 assets/po_rosel_*.png
+public/assets/po_rosel_*.png
+
+# Next.js build and cache
+.next/
+out/
+build/
+
+# Vanilla backup directory
+_backup_vanilla/
 
 # Node / dependencies
 node_modules/

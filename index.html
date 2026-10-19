@@ -1,977 +1,422 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PO ROSEL — Senior Graphic Designer &amp; Visual Director</title>
-  <meta name="description" content="Portfolio of PO ROSEL — Senior Graphic Designer & Visual Director specializing in Graphic Design, Video Editing, Photography, and Bespoke Brand Systems.">
-  <meta name="theme-color" content="#0b0b0d">
-
-  <!-- Open Graph / Meta -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ROZEL — Creative Technologist</title>
+  <meta name="description" content="ROZEL is a multidisciplinary creative technologist blending visual storytelling, AI engineering, web development, and networking.">
+  <meta name="theme-color" content="#0B0D0E">
+  <meta name="color-scheme" content="dark light">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PO ROSEL — Senior Graphic Designer & Visual Director">
-  <meta property="og:description" content="Portfolio of PO ROSEL — Graphic Design, Video Editing, Photography, and High-Impact Brand Systems.">
-
-  <!-- Google Fonts: Syne (Brutalist display), Space Grotesk (Editorial mono/sans), Inter (Crisp body) -->
+  <meta property="og:title" content="ROZEL — Creative Technologist">
+  <meta property="og:description" content="I DESIGN. I BUILD. I INNOVATE. — Creative Designer & Technologist blending visual storytelling, AI engineering, web development, and networking.">
+  <meta property="og:image" content="assets/po_rosel_portrait.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    (() => {
+      const saved = localStorage.getItem('rozel-theme');
+      document.documentElement.dataset.theme = saved || 'dark';
+    })();
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Custom Cursor -->
-  <div class="custom-cursor-dot" id="cursorDot"></div>
-  <div class="custom-cursor-ring" id="cursorRing"></div>
-
-  <!-- Toast Notification -->
-  <div class="toast-notification" id="toastNotice" role="status" aria-live="polite">
-    <span class="toast-icon">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 6L9 17l-5-5"/>
-      </svg>
-    </span>
-    <span id="toastMessage">Email copied to clipboard!</span>
-  </div>
-
-  <!-- Sticky Header & Navigation -->
+  <!-- Sticky Editorial Header & Navigation -->
   <header class="site-header" id="siteHeader">
-    <div class="container nav-container">
-      <div class="brand-logo">
-        <a href="#top" class="brand-title">
-          PO ROSEL<span class="dot">•</span>
-        </a>
-        <span class="brand-role">Visual Director</span>
-      </div>
+    <div class="shell nav-wrap">
+      <a class="brand" href="#home" aria-label="ROZEL home">
+        <span class="brand-badge" aria-hidden="true">
+          <span class="brand-monogram">RZ</span>
+          <span class="brand-pulse"></span>
+        </span>
+        <span class="brand-text">
+          <strong class="brand-name">ROZEL</strong>
+          <small class="brand-subtitle">Creative Technologist</small>
+        </span>
+      </a>
 
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a href="#top" class="nav-link">Home</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#works" class="nav-link">Works</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#awards" class="nav-link">Recognitions</a>
-        <a href="#contact" class="nav-link">Contact</a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#about" class="nav-link"><span class="nav-num">01</span>About</a>
+        <a href="#expertise" class="nav-link"><span class="nav-num">02</span>Expertise</a>
+        <a href="#projects" class="nav-link"><span class="nav-num">03</span>Projects</a>
+        <a href="#experience" class="nav-link"><span class="nav-num">04</span>Experience</a>
+        <a href="#contact" class="nav-link"><span class="nav-num">05</span>Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <div class="badge-pill active-status" title="Accepting select creative directorship & branding engagements">
-          <span class="pulse-dot"></span>
-          <span>Available Q2/Q3</span>
-        </div>
-
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="true">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.5 8.5 0 0 1 9.6 3.5 8.5 8.5 0 1 0 20.5 14.4Z"/></svg>
+        </button>
+        <a class="btn-cta desktop-contact" href="#contact">
+          <span>Let's Talk</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span></span><span></span>
         </button>
       </div>
     </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
+      <a href="#about"><span>01</span>About</a>
+      <a href="#expertise"><span>02</span>Expertise</a>
+      <a href="#projects"><span>03</span>Projects</a>
+      <a href="#experience"><span>04</span>Experience</a>
+      <a href="#contact"><span>05</span>Contact</a>
+      <div class="mobile-cta-wrap">
+        <a href="#contact" class="btn btn-primary w-full">Let's Talk ↗</a>
+      </div>
+    </nav>
   </header>
 
-  <!-- Mobile Drawer Menu -->
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <div class="mobile-drawer-links">
-      <a href="#top" class="mobile-drawer-link">
-        <span>01. Home</span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-      </a>
-      <a href="#skills" class="mobile-drawer-link">
-        <span>02. Skills</span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-      </a>
-      <a href="#works" class="mobile-drawer-link">
-        <span>03. Works</span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-      </a>
-      <a href="#experience" class="mobile-drawer-link">
-        <span>04. Experience</span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-      </a>
-      <a href="#awards" class="mobile-drawer-link">
-        <span>05. Recognitions</span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-      </a>
-      <a href="#contact" class="mobile-drawer-link">
-        <span>06. Contact</span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-      </a>
-    </div>
+  <main id="main-content">
+    <!-- Redesigned Hero Section -->
+    <section class="hero section" id="home" aria-labelledby="hero-title">
+      <!-- Subtle Technical Grid Overlay -->
+      <div class="hero-bg-grid" aria-hidden="true"></div>
 
-    <div style="padding-top: 2rem; border-top: 1px solid var(--border-subtle);">
-      <p style="font-family: var(--font-subhead); font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.75rem;">Direct Inquiry</p>
-      <a href="mailto:rozelpo@gmail.com" style="font-family: var(--font-subhead); font-size: 1.15rem; color: var(--accent-lime); font-weight: 600;">rozelpo@gmail.com</a>
-    </div>
-  </div>
-
-  <main id="top">
-    <!-- HERO SECTION WITH THE USER'S PHOTO SPOTLIGHT SHOWCASE -->
-    <section class="hero-section">
-      <div class="container">
-        <!-- Metadata bar -->
-        <div class="hero-eyebrow">
+      <div class="shell hero-shell">
+        <!-- Topline Telemetry / Coordinates -->
+        <div class="hero-topline reveal">
           <div class="hero-meta-item">
-            <span>Specialization:</span>
-            <strong>Graphic Design • Video Edit • Photography</strong>
+            <span class="status-indicator"><span class="status-pulse"></span></span>
+            <span class="meta-label">STATUS:</span>
+            <span class="meta-value">AVAILABLE FOR WORK</span>
           </div>
+          <div class="hero-meta-divider" aria-hidden="true"></div>
           <div class="hero-meta-item">
-            <span>Creative Base:</span>
-            <strong>Phnom Penh / Global Remote</strong>
+            <span class="meta-label">COORD:</span>
+            <span class="meta-value">11.5564° N, 104.9282° E · PHNOM PENH (GMT+7)</span>
           </div>
-          <div class="hero-meta-item">
-            <span>Experience:</span>
-            <strong>Senior Visual Practice</strong>
+          <div class="hero-meta-divider" aria-hidden="true"></div>
+          <div class="hero-meta-item hero-meta-spec">
+            <span class="meta-label">SYS.REF:</span>
+            <span class="meta-value">RZ-2026 // v2.4</span>
           </div>
         </div>
 
-        <!-- PROFILE SPOTLIGHT STAGE (Tailored to user's desired presentation) -->
-        <div class="profile-showcase-stage">
-          <!-- Ghosted Suit Portrait on Right Background -->
-          <img src="assets/po_rosel_suit_faded.png" alt="Po Rosel Formal Portrait" class="profile-ambient-suit" onerror="this.style.display='none'">
-
-          <!-- Spotlight Aura Glow -->
-          <div class="profile-halo-glow"></div>
-
-          <!-- Circular Portrait with Double Ring -->
-          <div class="profile-avatar-wrap">
-            <div class="profile-avatar-circle">
-              <img src="assets/po_rosel_avatar_clean.png" alt="PO ROSEL" onerror="this.src='assets/po_rosel_portrait.png'">
-            </div>
-          </div>
-
-          <!-- Brand Title & Glow Reflection -->
-          <div class="profile-name-plate">
-            <h1 class="profile-display-name">PO ROSEL</h1>
-          </div>
-
-          <!-- Clickable Email Pill with One-Click Copy -->
-          <div>
-            <button class="profile-email-badge" id="heroEmailPill" title="Click to copy rozelpo@gmail.com">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="16" x="2" y="4" rx="2"/>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-              </svg>
-              <span id="heroEmailText">rozelpo@gmail.com</span>
-              <span class="profile-email-copy-tag" id="heroCopyTag">Copy</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Editorial Headline & Overview -->
-        <div class="hero-title-wrap">
-          <h2 class="hero-headline">
-            <span class="headline-line">VISUAL <span class="highlight-lime">IDENTITY</span></span>
-            <span class="headline-line"><span class="outline-text">BRAND</span> SYSTEMS</span>
-            <span class="headline-line">EDITORIAL <span class="highlight-lime">ARTISTRY</span></span>
-          </h2>
-        </div>
-
+        <!-- Asymmetric 2-Column Hero Grid -->
         <div class="hero-grid">
-          <div>
-            <p class="hero-description">
-              Senior Graphic Designer &amp; Visual Director delivering <strong>bespoke brand languages</strong>, dynamic video editing, and cinematic photography. Combining technical precision with artistic emotion for visionary clients worldwide.
+          <!-- Left Column: Typography, Narrative, and CTAs -->
+          <div class="hero-copy">
+            <div class="hero-subhead-tag reveal">
+              <span class="section-tag-num">[01]</span>
+              <span class="section-tag-text">ROZEL // CREATIVE TECHNOLOGIST</span>
+            </div>
+
+            <h1 id="hero-title" class="hero-headline reveal">
+              <span class="headline-line">I DESIGN.</span>
+              <span class="headline-line">I BUILD.</span>
+              <span class="headline-line headline-accent">I INNOVATE.</span>
+            </h1>
+
+            <p class="hero-intro reveal">
+              Creative Designer &amp; Technologist blending visual storytelling, AI engineering, web development, and networking.
             </p>
-            <div class="hero-cta-group" style="margin-top: 2.25rem;">
-              <a href="#works" class="btn btn-primary">
-                <span>Explore Selected Works</span>
-                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+
+            <div class="hero-disciplines reveal" aria-label="Core disciplines">
+              <span class="disc-pill">Brand Systems</span>
+              <span class="disc-sep">/</span>
+              <span class="disc-pill">Applied AI</span>
+              <span class="disc-sep">/</span>
+              <span class="disc-pill">Web Architecture</span>
+              <span class="disc-sep">/</span>
+              <span class="disc-pill">Networking</span>
+            </div>
+
+            <!-- Prominent Action CTAs -->
+            <div class="hero-actions reveal">
+              <a class="btn btn-primary" href="#projects">
+                <span>Explore My Work</span>
+                <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"></line><polyline points="17 7 17 17 7 17"></polyline></svg>
               </a>
-              <a href="#skills" class="btn btn-secondary">
-                <span>View Core Skills</span>
-                <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              <a class="btn btn-secondary" href="#about">
+                <span>About Me</span>
+              </a>
+              <a class="btn btn-outline" href="https://github.com/zmrstudio9-create" target="_blank" rel="noopener noreferrer">
+                <svg class="btn-icon github-svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub Profile</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
 
-          <div class="hero-stats">
-            <div class="stat-box">
-              <div class="stat-number">14<span>+</span></div>
-              <div class="stat-label">Awards &amp; Recognitions</div>
+          <!-- Right Column: Creative Technical Framing for Portrait -->
+          <div class="hero-visual reveal">
+            <div class="portrait-card">
+              <!-- Technical corner crosshairs -->
+              <span class="corner-crosshair top-left" aria-hidden="true">+</span>
+              <span class="corner-crosshair top-right" aria-hidden="true">+</span>
+              <span class="corner-crosshair bottom-left" aria-hidden="true">+</span>
+              <span class="corner-crosshair bottom-right" aria-hidden="true">+</span>
+
+              <!-- Portrait Frame Header -->
+              <div class="portrait-header">
+                <div class="portrait-tag">
+                  <span class="portrait-led"></span>
+                  <span class="portrait-label">ID // PO ROSEL</span>
+                </div>
+                <span class="portrait-serial">FIG. 01.1 · CAMBODIA</span>
+              </div>
+
+              <!-- Portrait Stage with controlled lighting and depth -->
+              <div class="portrait-stage">
+                <div class="portrait-backdrop-glow" aria-hidden="true"></div>
+                <div class="portrait-tech-grid" aria-hidden="true"></div>
+
+                <img class="portrait-img" src="assets/po_rosel_suit.png" alt="PO ROSEL — Creative Designer &amp; Technologist" width="197" height="390" fetchpriority="high" decoding="async">
+
+                <div class="portrait-gradient-overlay" aria-hidden="true"></div>
+
+                <!-- Floating Micro Badge -->
+                <div class="portrait-float-badge">
+                  <span class="badge-accent">✦</span>
+                  <span class="badge-text">VISUAL DIRECTOR &amp; ARCHITECT</span>
+                </div>
+              </div>
+
+              <!-- Portrait Frame Footer -->
+              <div class="portrait-footer">
+                <div class="portrait-spec">
+                  <small>SPECIALIZATION</small>
+                  <strong>CREATIVE + IT SYSTEMS</strong>
+                </div>
+                <div class="portrait-spec text-right">
+                  <small>EXPERIENCE</small>
+                  <strong>MULTIDISCIPLINARY</strong>
+                </div>
+              </div>
             </div>
-            <div class="stat-box">
-              <div class="stat-number">85<span>+</span></div>
-              <div class="stat-label">Projects Completed</div>
+          </div>
+        </div>
+
+        <!-- Animated Scroll Indicator & Micro Technical Rail -->
+        <div class="hero-bottom-rail reveal">
+          <a href="#about" class="scroll-indicator" aria-label="Scroll down to about section">
+            <span class="scroll-mouse" aria-hidden="true">
+              <span class="scroll-wheel"></span>
+            </span>
+            <span class="scroll-text">SCROLL TO EXPLORE</span>
+          </a>
+          <div class="hero-rail-stats">
+            <span class="stat-item"><span class="stat-bullet">■</span> 4 CORE DISCIPLINES</span>
+            <span class="stat-item"><span class="stat-bullet">■</span> PRODUCTION GRADE</span>
+            <span class="stat-item"><span class="stat-bullet">■</span> HIGH-CONTRAST UI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="shell split-heading">
+        <div>
+          <p class="section-number">01 / About</p>
+          <h2 id="about-title">One practice.<br>Multiple disciplines.</h2>
+        </div>
+        <div class="about-copy">
+          <p class="lead">I am Rozel, a multidisciplinary creative and technical professional interested in the point where a strong idea becomes a useful system.</p>
+          <p>My practice spans graphic design and visual direction, AI application development, frontend experiences, and IT infrastructure. This breadth lets me approach a problem from both sides: how it should feel, and how it should work.</p>
+          <p class="truth-note"><span aria-hidden="true">✦</span> This portfolio presents areas of practice and verified work only. Unconfirmed awards, clients, and performance claims have been intentionally removed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section expertise" id="expertise" aria-labelledby="expertise-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="section-number">02 / Expertise</p><h2 id="expertise-title">Creative range.<br>Technical depth.</h2></div>
+          <p>Four connected areas shape how I think, design, and build.</p>
+        </div>
+        <div class="expertise-grid">
+          <article class="expertise-card card-lime reveal">
+            <span class="card-index">01</span><div class="card-symbol" aria-hidden="true">✦</div>
+            <h3>Creative<br>Design</h3>
+            <p>Visual systems that make ideas recognizable, useful, and memorable.</p>
+            <ul><li>Graphic & logo design</li><li>Brand identity</li><li>Posters & brochures</li><li>UI/UX & creative concepts</li></ul>
+          </article>
+          <article class="expertise-card reveal">
+            <span class="card-index">02</span><div class="card-symbol" aria-hidden="true">AI</div>
+            <h3>AI<br>Engineering</h3>
+            <p>Applied AI workflows designed around clear human needs.</p>
+            <ul><li>AI-powered applications</li><li>Text-to-speech systems</li><li>API integration</li><li>Workflow automation</li></ul>
+          </article>
+          <article class="expertise-card reveal">
+            <span class="card-index">03</span><div class="card-symbol" aria-hidden="true">&lt;/&gt;</div>
+            <h3>Web<br>Development</h3>
+            <p>Accessible, responsive interfaces built for real devices and people.</p>
+            <ul><li>HTML, CSS & JavaScript</li><li>Frontend development</li><li>Git & GitHub</li><li>Vercel deployment</li></ul>
+          </article>
+          <article class="expertise-card reveal">
+            <span class="card-index">04</span><div class="card-symbol network-symbol" aria-hidden="true">⌘</div>
+            <h3>Networking<br>& IT</h3>
+            <p>Practical infrastructure support with a focus on clarity and reliability.</p>
+            <ul><li>LAN/WAN networking</li><li>Network topology</li><li>Router & switch configuration</li><li>Troubleshooting</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="section-number">03 / Selected work</p><h2 id="projects-title">Projects with<br>purpose.</h2></div>
+          <p>Verified work and active builds. More project material can be added through one data file.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter projects" id="projectFilters"></div>
+        <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section rzeldubber" id="rzeldubber" aria-labelledby="rzeldubber-title">
+      <div class="shell">
+        <div class="project-spotlight">
+          <div class="spotlight-copy">
+            <p class="section-number inverted">04 / AI application</p>
+            <span class="project-status"><i></i> In development</span>
+            <h2 id="rzeldubber-title">Rzel<span>dubber</span></h2>
+            <p class="spotlight-lead">An AI-powered dubbing and text-to-speech project designed around four provider models.</p>
+            <p>The project explores a unified workflow for generating speech across multiple TTS providers. Provider names, implementation details, repository, and live demo remain editable until verified.</p>
+            <div class="tag-list"><span>Text to speech</span><span>Provider routing</span><span>AI workflow</span><span>API integration</span></div>
+            <div class="placeholder-links">
+              <span aria-disabled="true">GitHub · link pending</span>
+              <span aria-disabled="true">Live demo · link pending</span>
             </div>
-            <div class="stat-box">
-              <div class="stat-number">100<span>%</span></div>
-              <div class="stat-label">Artistic Vision</div>
+          </div>
+          <div class="architecture-card" aria-label="Editable high-level Rzeldubber architecture overview">
+            <div class="architecture-head"><span>ARCHITECTURE / OVERVIEW</span><span>EDITABLE</span></div>
+            <div class="architecture-flow">
+              <div class="node node-input"><small>01</small><strong>Text input</strong><span>Script or source copy</span></div>
+              <div class="flow-line" aria-hidden="true"><i></i></div>
+              <div class="node node-router"><small>02</small><strong>Provider router</strong><span>Selection & configuration</span></div>
+              <div class="provider-grid">
+                <span>Model 01</span><span>Model 02</span><span>Model 03</span><span>Model 04</span>
+              </div>
+              <div class="flow-line" aria-hidden="true"><i></i></div>
+              <div class="node node-output"><small>03</small><strong>Audio output</strong><span>Generated speech</span></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CORE SKILLS SECTION (Graphic Design, Video Edit, Photography) -->
-    <section class="core-skills-section" id="skills">
-      <div class="container">
-
-        <!-- Section Header -->
-        <div class="skills-header-center">
-          <div class="skills-title-badge">⚡ Creative Capabilities</div>
-          <h2 class="skills-main-title">What I Do</h2>
-          <p class="section-subtitle" style="text-align:center; max-width:560px;">
-            Six distinct creative disciplines — from conceptual art direction to hands-on production craft.
-          </p>
+    <section class="section design-work" id="design" aria-labelledby="design-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="section-number">05 / Design portfolio</p><h2 id="design-title">A framework for<br>visual work.</h2></div>
+          <p>These galleries are ready for original, high-resolution project assets. Empty categories are labeled honestly rather than filled with invented client work.</p>
         </div>
-
-        <!-- SKILLS LAYOUT -->
-        <div class="skills-layout">
-
-          <!-- HERO CARD: Logo Branding -->
-          <div class="skill-hero-card" id="sk-hero">
-            <div class="skill-hero-content">
-              <div class="skill-hero-label">Signature Discipline</div>
-              <h3 class="skill-hero-name">Logo &amp;<br>Brand Identity</h3>
-              <p class="skill-hero-desc">
-                Crafting iconic brand marks, full visual identity systems, brand guidelines, stationery &amp; packaging — turning a simple concept into a market-defining presence that lasts decades.
-              </p>
-              <div class="skill-tags">
-                <span class="skill-tag" style="--sk-accent:#d9ff00">Adobe Illustrator</span>
-                <span class="skill-tag" style="--sk-accent:#d9ff00">Brand Guidelines</span>
-                <span class="skill-tag" style="--sk-accent:#d9ff00">Typography Systems</span>
-                <span class="skill-tag" style="--sk-accent:#d9ff00">Figma</span>
-                <span class="skill-tag" style="--sk-accent:#d9ff00">InDesign</span>
-              </div>
-              <div class="skill-hero-badge">✦ EXPERT LEVEL</div>
-            </div>
-            <div class="skill-hero-visual">
-              <!-- Animated brand mark SVG -->
-              <svg viewBox="0 0 340 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="max-width:380px;">
-                <defs>
-                  <linearGradient id="limeGradH" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#d9ff00"/>
-                    <stop offset="100%" stop-color="#a8d400"/>
-                  </linearGradient>
-                  <filter id="glowHero">
-                    <feGaussianBlur stdDeviation="5" result="blur"/>
-                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                  </filter>
-                  <radialGradient id="spotHero" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="rgba(217,255,0,0.15)"/>
-                    <stop offset="100%" stop-color="transparent"/>
-                  </radialGradient>
-                </defs>
-                <!-- Background ambient -->
-                <ellipse cx="170" cy="130" rx="140" ry="110" fill="url(#spotHero)"/>
-                <!-- Outer ring -->
-                <circle cx="170" cy="130" r="100" fill="none" stroke="rgba(217,255,0,0.1)" stroke-width="1" stroke-dasharray="8 6"/>
-                <circle cx="170" cy="130" r="75" fill="none" stroke="rgba(217,255,0,0.18)" stroke-width="1.5"/>
-                <!-- Central bold "PR" monogram -->
-                <text x="130" y="158" font-family="Syne,sans-serif" font-size="72" font-weight="800" fill="url(#limeGradH)" filter="url(#glowHero)" letter-spacing="-4">PR</text>
-                <!-- Sub label -->
-                <text x="170" y="188" font-family="Space Grotesk,sans-serif" font-size="9" font-weight="600" fill="rgba(255,255,255,0.35)" text-anchor="middle" letter-spacing="5">PO ROSEL STUDIO</text>
-                <!-- Decorative crosshair lines -->
-                <line x1="170" y1="22" x2="170" y2="58" stroke="rgba(217,255,0,0.4)" stroke-width="1.5"/>
-                <line x1="170" y1="202" x2="170" y2="238" stroke="rgba(217,255,0,0.4)" stroke-width="1.5"/>
-                <line x1="22" y1="130" x2="58" y2="130" stroke="rgba(217,255,0,0.4)" stroke-width="1.5"/>
-                <line x1="282" y1="130" x2="318" y2="130" stroke="rgba(217,255,0,0.4)" stroke-width="1.5"/>
-                <!-- Corner marks -->
-                <path d="M40,40 L40,52 L52,52" fill="none" stroke="rgba(217,255,0,0.5)" stroke-width="1.5"/>
-                <path d="M300,40 L300,52 L288,52" fill="none" stroke="rgba(217,255,0,0.5)" stroke-width="1.5"/>
-                <path d="M40,220 L40,208 L52,208" fill="none" stroke="rgba(217,255,0,0.5)" stroke-width="1.5"/>
-                <path d="M300,220 L300,208 L288,208" fill="none" stroke="rgba(217,255,0,0.5)" stroke-width="1.5"/>
-                <!-- Small floating brand elements -->
-                <rect x="58" y="60" width="24" height="24" rx="4" fill="none" stroke="rgba(217,255,0,0.3)" stroke-width="1" transform="rotate(15 70 72)"/>
-                <rect x="248" y="165" width="20" height="20" rx="3" fill="rgba(217,255,0,0.07)" stroke="rgba(217,255,0,0.25)" stroke-width="1" transform="rotate(-10 258 175)"/>
-              </svg>
-            </div>
-          </div>
-
-          <!-- SECONDARY 5-CARD GRID -->
-          <div class="skills-secondary-grid">
-
-            <!-- Card 2: Concept Poster Design -->
-            <div class="skill-card" style="--sk-accent: #ff5500;">
-              <div class="skill-card-glow"></div>
-              <div class="skill-card-icon">🎨</div>
-              <div>
-                <div class="skill-card-label">Editorial Art</div>
-                <div class="skill-card-name">Concept Poster Design</div>
-              </div>
-              <p class="skill-card-desc">Bold, narrative-driven poster compositions — merging typography, imagery, and color theory into single-frame visual storytelling.</p>
-              <div class="skill-prof-bar">
-                <div class="skill-prof-label"><span>Proficiency</span><span>93%</span></div>
-                <div class="skill-prof-track"><div class="skill-prof-fill" style="--prof-width:93%"></div></div>
-              </div>
-              <div class="skill-tags">
-                <span class="skill-tag">Photoshop</span>
-                <span class="skill-tag">Illustrator</span>
-                <span class="skill-tag">InDesign</span>
-              </div>
-            </div>
-
-            <!-- Card 3: Prompt Engineering -->
-            <div class="skill-card" style="--sk-accent: #00d2ff;">
-              <div class="skill-card-glow"></div>
-              <div class="skill-card-icon">🤖</div>
-              <div>
-                <div class="skill-card-label">AI Creative</div>
-                <div class="skill-card-name">Prompt Engineer</div>
-              </div>
-              <p class="skill-card-desc">Precise AI image &amp; text generation — crafting structured prompts for Midjourney, Stable Diffusion, Firefly &amp; ChatGPT to accelerate creative output.</p>
-              <div class="skill-prof-bar">
-                <div class="skill-prof-label"><span>Proficiency</span><span>88%</span></div>
-                <div class="skill-prof-track"><div class="skill-prof-fill" style="--prof-width:88%"></div></div>
-              </div>
-              <div class="skill-tags">
-                <span class="skill-tag">Midjourney</span>
-                <span class="skill-tag">Firefly</span>
-                <span class="skill-tag">ChatGPT</span>
-              </div>
-            </div>
-
-            <!-- Card 4: Photo Edition -->
-            <div class="skill-card" style="--sk-accent: #c084fc;">
-              <div class="skill-card-glow"></div>
-              <div class="skill-card-icon">📷</div>
-              <div>
-                <div class="skill-card-label">Post-Production</div>
-                <div class="skill-card-name">Photo Edition</div>
-              </div>
-              <p class="skill-card-desc">Professional retouching, flawless skin &amp; beauty work, advanced color correction, and cinematic color grading for campaigns &amp; editorial.</p>
-              <div class="skill-prof-bar">
-                <div class="skill-prof-label"><span>Proficiency</span><span>95%</span></div>
-                <div class="skill-prof-track"><div class="skill-prof-fill" style="--prof-width:95%"></div></div>
-              </div>
-              <div class="skill-tags">
-                <span class="skill-tag">Lightroom</span>
-                <span class="skill-tag">Photoshop</span>
-                <span class="skill-tag">Capture One</span>
-              </div>
-            </div>
-
-            <!-- Card 5: Production (Drone/Camera) -->
-            <div class="skill-card" style="--sk-accent: #fb923c;">
-              <div class="skill-card-glow"></div>
-              <div class="skill-card-icon">🚁</div>
-              <div>
-                <div class="skill-card-label">On-Location</div>
-                <div class="skill-card-name">Production Man</div>
-              </div>
-              <p class="skill-card-desc">Full production capability — drone aerial cinematography, mirrorless &amp; DSLR operation, lighting setup, and on-set creative direction.</p>
-              <div class="skill-prof-bar">
-                <div class="skill-prof-label"><span>Proficiency</span><span>90%</span></div>
-                <div class="skill-prof-track"><div class="skill-prof-fill" style="--prof-width:90%"></div></div>
-              </div>
-              <div class="skill-tags">
-                <span class="skill-tag">Drone</span>
-                <span class="skill-tag">Mirrorless</span>
-                <span class="skill-tag">DSLR</span>
-              </div>
-            </div>
-
-            <!-- Card 6: Video Editor -->
-            <div class="skill-card" style="--sk-accent: #34d399;">
-              <div class="skill-card-glow"></div>
-              <div class="skill-card-icon">🎬</div>
-              <div>
-                <div class="skill-card-label">Post-Production</div>
-                <div class="skill-card-name">Video Editor</div>
-              </div>
-              <p class="skill-card-desc">Dynamic commercial cuts, social media reels, cinematic color grading, motion graphics &amp; VFX, and synchronized sound design.</p>
-              <div class="skill-prof-bar">
-                <div class="skill-prof-label"><span>Proficiency</span><span>92%</span></div>
-                <div class="skill-prof-track"><div class="skill-prof-fill" style="--prof-width:92%"></div></div>
-              </div>
-              <div class="skill-tags">
-                <span class="skill-tag">Premiere Pro</span>
-                <span class="skill-tag">After Effects</span>
-                <span class="skill-tag">DaVinci</span>
-              </div>
-            </div>
-
-          </div><!-- /skills-secondary-grid -->
-        </div><!-- /skills-layout -->
-      </div>
-    </section>
-
-    <!-- KINETIC TICKER -->
-    <div class="ticker-wrap" aria-hidden="true">
-      <div class="ticker-track">
-        <div class="ticker-item">Graphic Design <span class="ticker-star">✦</span></div>
-        <div class="ticker-item">Video Editing &amp; Motion <span class="ticker-star">✦</span></div>
-        <div class="ticker-item">Studio Photography <span class="ticker-star">✦</span></div>
-        <div class="ticker-item">Generative Typography <span class="ticker-star">✦</span></div>
-        <div class="ticker-item">Luxury Packaging Architecture <span class="ticker-star">✦</span></div>
-        <div class="ticker-item">Editorial Art Direction <span class="ticker-star">✦</span></div>
-        <!-- Duplicate for continuous loop -->
-        <div class="ticker-item">Graphic Design <span class="ticker-star">✦</span></div>
-        <div class="ticker-item">Video Editing &amp; Motion <span class="ticker-star">✦</span></div>
-        <div class="ticker-item">Studio Photography <span class="ticker-star">✦</span></div>
-        <div class="ticker-item">Generative Typography <span class="ticker-star">✦</span></div>
-        <div class="ticker-item">Luxury Packaging Architecture <span class="ticker-star">✦</span></div>
-        <div class="ticker-item">Editorial Art Direction <span class="ticker-star">✦</span></div>
-      </div>
-    </div>
-
-    <!-- FEATURED WORKS SECTION -->
-    <section class="works-section" id="works">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-tag">Curated Portfolio (2022 — 2026)</div>
-            <h2 class="section-title">Selected Works</h2>
-          </div>
-          <p class="section-subtitle">
-            An uncompromising cross-section of bespoke visual identities, spatial typography, and high-touch editorial campaigns.
-          </p>
-        </div>
-
-        <!-- Filter Bar -->
-        <div class="works-filter-bar">
-          <button class="filter-btn active" data-filter="all">All Disciplines</button>
-          <button class="filter-btn" data-filter="identity">Brand Identity</button>
-          <button class="filter-btn" data-filter="typography">3D &amp; Typography</button>
-          <button class="filter-btn" data-filter="packaging">Packaging Design</button>
-          <button class="filter-btn" data-filter="editorial">Editorial Campaign</button>
-        </div>
-
-        <!-- Asymmetric Works Grid -->
-        <div class="works-grid">
-
-          <!-- PROJECT 01: NEXUS COGNITION (Span 7) -->
-          <article class="work-card span-7" data-category="identity typography" data-project-id="nexus">
-            <div class="work-badge-year">2025 • Tokyo / Berlin</div>
-            <div class="work-card-media">
-              <div class="work-art-container art-nexus">
-                <!-- High-End Bespoke SVG Artwork -->
-                <svg viewBox="0 0 600 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="nexusGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#d9ff00" stop-opacity="0.9"/>
-                      <stop offset="50%" stop-color="#73e600" stop-opacity="0.4"/>
-                      <stop offset="100%" stop-color="#00ffff" stop-opacity="0.1"/>
-                    </linearGradient>
-                    <radialGradient id="ringGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#d9ff00" stop-opacity="0.3"/>
-                      <stop offset="100%" stop-color="#d9ff00" stop-opacity="0"/>
-                    </radialGradient>
-                  </defs>
-                  <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
-                    <line x1="50" y1="0" x2="50" y2="380"/>
-                    <line x1="150" y1="0" x2="150" y2="380"/>
-                    <line x1="250" y1="0" x2="250" y2="380"/>
-                    <line x1="350" y1="0" x2="350" y2="380"/>
-                    <line x1="450" y1="0" x2="450" y2="380"/>
-                    <line x1="550" y1="0" x2="550" y2="380"/>
-                    <line x1="0" y1="95" x2="600" y2="95"/>
-                    <line x1="0" y1="190" x2="600" y2="190"/>
-                    <line x1="0" y1="285" x2="600" y2="285"/>
-                  </g>
-                  <circle cx="300" cy="190" r="140" fill="url(#ringGlow)" />
-                  <ellipse cx="300" cy="190" rx="190" ry="85" fill="none" stroke="url(#nexusGrad)" stroke-width="1.8" stroke-dasharray="8 4" transform="rotate(-15 300 190)"/>
-                  <ellipse cx="300" cy="190" rx="160" ry="70" fill="none" stroke="rgba(217, 255, 0, 0.5)" stroke-width="1" transform="rotate(25 300 190)"/>
-                  <ellipse cx="300" cy="190" rx="120" ry="50" fill="none" stroke="rgba(255, 255, 255, 0.3)" stroke-width="1.2"/>
-                  <text x="300" y="202" font-family="'Syne', sans-serif" font-size="44" font-weight="800" fill="#f3f3f3" text-anchor="middle" letter-spacing="8">NEXUS</text>
-                  <text x="300" y="235" font-family="'Space Grotesk', monospace" font-size="11" fill="#d9ff00" text-anchor="middle" letter-spacing="6">SYS.08 // GENERATIVE 3D CORE</text>
-                  <text x="300" y="255" font-family="'Space Grotesk', monospace" font-size="9" fill="rgba(255,255,255,0.4)" text-anchor="middle" letter-spacing="3">LAT: 35.6762° N, LON: 139.6503° E</text>
-                </svg>
-              </div>
-            </div>
-            <div class="work-card-details">
-              <div class="work-card-info">
-                <span class="work-client-tag">Nexus Machine Cognition</span>
-                <h3 class="work-card-title">Nexus Generative Brand System</h3>
-                <div class="work-tags-list">
-                  <span class="work-tag-item">3D Typography</span>
-                  <span class="work-tag-item">Generative Identity</span>
-                  <span class="work-tag-item">Design System</span>
-                </div>
-              </div>
-              <button class="work-view-action" onclick="openCaseStudy('nexus')">
-                <span>View Case Study</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </button>
-            </div>
+        <div class="design-grid">
+          <article class="design-feature reveal">
+            <div class="identity-composition" aria-hidden="true"><span>R</span><i></i><b>CREATIVE<br>TECHNOLOGIST</b></div>
+            <div><span class="micro-label">Current system / 2026</span><h3>ROZEL Portfolio V2</h3><p>Personal identity, interface direction, and responsive web system.</p></div>
           </article>
-
-          <!-- PROJECT 02: AURA APOTHECARY (Span 5) -->
-          <article class="work-card span-5" data-category="packaging identity" data-project-id="aura">
-            <div class="work-badge-year">2024 • Stockholm</div>
-            <div class="work-card-media">
-              <div class="work-art-container art-aura">
-                <!-- High-End Bespoke SVG Artwork -->
-                <svg viewBox="0 0 500 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="auraGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#4a3f35" stop-opacity="0.8"/>
-                      <stop offset="50%" stop-color="#2a231d" stop-opacity="0.9"/>
-                      <stop offset="100%" stop-color="#14110f" stop-opacity="0.95"/>
-                    </linearGradient>
-                  </defs>
-                  <rect x="180" y="110" width="140" height="210" rx="14" fill="url(#auraGlass)" stroke="rgba(232, 200, 155, 0.3)" stroke-width="1.5"/>
-                  <rect x="220" y="70" width="60" height="40" rx="4" fill="#201a15" stroke="rgba(232, 200, 155, 0.4)" stroke-width="1"/>
-                  <line x1="220" y1="90" x2="280" y2="90" stroke="rgba(232, 200, 155, 0.4)" stroke-width="1"/>
-                  <rect x="198" y="150" width="104" height="130" fill="#f5ede3" rx="3"/>
-                  <text x="250" y="178" font-family="'Syne', serif" font-size="14" font-weight="700" fill="#14110f" text-anchor="middle" letter-spacing="3">AURA</text>
-                  <line x1="220" y1="190" x2="280" y2="190" stroke="#14110f" stroke-width="0.8"/>
-                  <text x="250" y="208" font-family="'Space Grotesk', sans-serif" font-size="6.5" fill="#52463d" text-anchor="middle" letter-spacing="2">EXTRACT N° 07</text>
-                  <text x="250" y="222" font-family="'Space Grotesk', sans-serif" font-size="5" fill="#877567" text-anchor="middle" letter-spacing="1.5">ARCTIC BOTANICAL SERUM</text>
-                  <text x="250" y="260" font-family="'Space Grotesk', sans-serif" font-size="5.5" font-weight="600" fill="#14110f" text-anchor="middle">50 ML / 1.7 FL OZ</text>
-                  <text x="250" y="355" font-family="'Space Grotesk', monospace" font-size="9" fill="rgba(232, 200, 155, 0.5)" text-anchor="middle" letter-spacing="4">TACTILE PACKAGING ARCHITECTURE</text>
-                </svg>
-              </div>
-            </div>
-            <div class="work-card-details">
-              <div class="work-card-info">
-                <span class="work-client-tag">Aura Botanical Lab</span>
-                <h3 class="work-card-title">Aura Tactile Packaging</h3>
-                <div class="work-tags-list">
-                  <span class="work-tag-item">Luxury Packaging</span>
-                  <span class="work-tag-item">Sustainable Materials</span>
-                </div>
-              </div>
-              <button class="work-view-action" onclick="openCaseStudy('aura')">
-                <span>View Case Study</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- PROJECT 03: OBSIDIAN SOUND (Span 5) -->
-          <article class="work-card span-5" data-category="identity typography" data-project-id="obsidian">
-            <div class="work-badge-year">2024 • London</div>
-            <div class="work-card-media">
-              <div class="work-art-container art-obsidian">
-                <svg viewBox="0 0 500 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                  <g opacity="0.85">
-                    <circle cx="250" cy="190" r="130" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-                    <circle cx="250" cy="190" r="100" fill="none" stroke="rgba(217, 255, 0, 0.15)" stroke-width="1.5"/>
-                    <circle cx="250" cy="190" r="70" fill="none" stroke="rgba(217, 255, 0, 0.4)" stroke-width="2" stroke-dasharray="3 3"/>
-                    <circle cx="250" cy="190" r="40" fill="#0d0d14" stroke="#d9ff00" stroke-width="2.5"/>
-                    <line x1="250" y1="30" x2="250" y2="60" stroke="#d9ff00" stroke-width="2"/>
-                    <line x1="250" y1="320" x2="250" y2="350" stroke="#d9ff00" stroke-width="2"/>
-                    <line x1="90" y1="190" x2="120" y2="190" stroke="#d9ff00" stroke-width="2"/>
-                    <line x1="380" y1="190" x2="410" y2="190" stroke="#d9ff00" stroke-width="2"/>
-                  </g>
-                  <text x="250" y="196" font-family="'Syne', sans-serif" font-weight="800" font-size="20" fill="#ffffff" text-anchor="middle" letter-spacing="4">OBSIDIAN</text>
-                  <text x="250" y="280" font-family="'Space Grotesk', monospace" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle" letter-spacing="3">SPATIAL TRANSDUCER IDENTITY // 96kHz</text>
-                </svg>
-              </div>
-            </div>
-            <div class="work-card-details">
-              <div class="work-card-info">
-                <span class="work-client-tag">Obsidian Acoustic Labs</span>
-                <h3 class="work-card-title">Obsidian Spatial Audio</h3>
-                <div class="work-tags-list">
-                  <span class="work-tag-item">Hardware Identity</span>
-                  <span class="work-tag-item">Sound Branding</span>
-                </div>
-              </div>
-              <button class="work-view-action" onclick="openCaseStudy('obsidian')">
-                <span>View Case Study</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- PROJECT 04: VOGUE NOIR: HORIZONS (Span 7) -->
-          <article class="work-card span-7" data-category="editorial typography" data-project-id="vogue">
-            <div class="work-badge-year">2023 • Paris / NYC</div>
-            <div class="work-card-media">
-              <div class="work-art-container art-vogue">
-                <svg viewBox="0 0 600 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="40" y="30" width="520" height="320" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-                  <line x1="300" y1="30" x2="300" y2="350" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-                  <text x="70" y="85" font-family="'Syne', serif" font-weight="800" font-size="36" fill="#f3f3f3" letter-spacing="1">VOGUE NOIR</text>
-                  <text x="70" y="112" font-family="'Space Grotesk', monospace" font-size="10" fill="#ff5500" letter-spacing="4">ISSUE XLVIII — THE MONOLITHIC HORIZON</text>
-                  <text x="70" y="180" font-family="'Syne', sans-serif" font-weight="800" font-size="76" fill="rgba(255,255,255,0.04)" letter-spacing="-2">SHADOW</text>
-                  <line x1="70" y1="210" x2="240" y2="210" stroke="#ff5500" stroke-width="2"/>
-                  <g fill="rgba(255,255,255,0.25)" font-family="'Space Grotesk', sans-serif" font-size="8" letter-spacing="1">
-                    <text x="70" y="240">“STYLE IS THE PURITY OF ABSENCE.”</text>
-                    <text x="70" y="260">CURATED BY PO ROSEL &amp; ATELIER NOIR</text>
-                    <text x="70" y="280">FOLIO 148 / 300 COPIES PRINTED</text>
-                  </g>
-                  <rect x="330" y="60" width="200" height="260" fill="#181014" stroke="rgba(255,85,0,0.3)" stroke-width="1"/>
-                  <circle cx="430" cy="190" r="70" fill="none" stroke="#f3f3f3" stroke-width="1" stroke-opacity="0.3"/>
-                  <line x1="360" y1="190" x2="500" y2="190" stroke="#ff5500" stroke-width="1"/>
-                  <text x="430" y="300" font-family="'Space Grotesk', monospace" font-size="8" fill="rgba(255,255,255,0.5)" text-anchor="middle">PARIS FASHION WEEK EDITION</text>
-                </svg>
-              </div>
-            </div>
-            <div class="work-card-details">
-              <div class="work-card-info">
-                <span class="work-client-tag">Vogue Noir Editions</span>
-                <h3 class="work-card-title">Vogue Noir: Editorial Monograph</h3>
-                <div class="work-tags-list">
-                  <span class="work-tag-item">Editorial Art Direction</span>
-                  <span class="work-tag-item">Print Monograph</span>
-                  <span class="work-tag-item">Typography</span>
-                </div>
-              </div>
-              <button class="work-view-action" onclick="openCaseStudy('vogue')">
-                <span>View Case Study</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- PROJECT 05: MONOLITH SPATIAL (Span 12) -->
-          <article class="work-card span-12" data-category="identity editorial" data-project-id="monolith">
-            <div class="work-badge-year">2024 • Zurich</div>
-            <div class="work-card-media">
-              <div class="work-art-container art-monolith">
-                <svg viewBox="0 0 1100 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                  <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
-                    <line x1="0" y1="120" x2="1100" y2="120"/>
-                    <line x1="0" y1="240" x2="1100" y2="240"/>
-                    <line x1="0" y1="360" x2="1100" y2="360"/>
-                    <line x1="220" y1="0" x2="220" y2="480"/>
-                    <line x1="440" y1="0" x2="440" y2="480"/>
-                    <line x1="660" y1="0" x2="660" y2="480"/>
-                    <line x1="880" y1="0" x2="880" y2="480"/>
-                  </g>
-                  <polygon points="550,110 680,180 680,360 550,290" fill="#1e232e" stroke="rgba(255,255,255,0.15)"/>
-                  <polygon points="550,110 420,180 420,360 550,290" fill="#141720" stroke="rgba(255,255,255,0.2)"/>
-                  <polygon points="550,110 680,180 550,250 420,180" fill="#2a303f" stroke="#d9ff00" stroke-width="1.5"/>
-                  <text x="120" y="240" font-family="'Syne', sans-serif" font-size="44" font-weight="800" fill="#ffffff" letter-spacing="-1">MONOLITH</text>
-                  <text x="120" y="275" font-family="'Space Grotesk', monospace" font-size="12" fill="#d9ff00" letter-spacing="4">SPATIAL IDENTITY // ZURICH</text>
-                  <text x="120" y="305" font-family="'Space Grotesk', monospace" font-size="10" fill="rgba(255,255,255,0.4)" letter-spacing="2">WAYFINDING &amp; BRUTALIST SIGNAGE SYSTEM</text>
-                  <text x="980" y="240" font-family="'Space Grotesk', monospace" font-size="12" fill="#d9ff00" text-anchor="end">47.3769° N</text>
-                  <text x="980" y="260" font-family="'Space Grotesk', monospace" font-size="12" fill="rgba(255,255,255,0.5)" text-anchor="end">8.5417° E</text>
-                </svg>
-              </div>
-            </div>
-            <div class="work-card-details">
-              <div class="work-card-info">
-                <span class="work-client-tag">Monolith Architecture Group</span>
-                <h3 class="work-card-title">Monolith Spatial Wayfinding &amp; Signage</h3>
-                <div class="work-tags-list">
-                  <span class="work-tag-item">Spatial Branding</span>
-                  <span class="work-tag-item">Wayfinding Architecture</span>
-                  <span class="work-tag-item">Brutalist Identity</span>
-                </div>
-              </div>
-              <button class="work-view-action" onclick="openCaseStudy('monolith')">
-                <span>View Case Study</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </button>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE SECTION -->
-    <section class="expertise-section" id="experience">
-      <div class="container">
-        <div class="timeline-wrap">
-          <div class="timeline-header">
-            <div class="experience-tab-badge">
-              <span>EXPERIENCE</span>
-            </div>
-            <div class="section-tag">Career Milestones &amp; Track Record</div>
-            <h3 class="section-title" style="font-size: 2.2rem;">Professional Experience</h3>
-          </div>
-
-          <div class="timeline-list">
-            <!-- 1. IT Support | VPResort & Casino -->
-            <div class="timeline-item active">
-              <div class="timeline-dot"></div>
-              <div class="timeline-period">2025 MAY — 2026 FEB</div>
-              <div class="timeline-content">
-                <h4>IT Support <span class="role-divider">|</span> <span class="company-name">VPResort &amp; Casino, Sihanoukville</span></h4>
-                <ul class="timeline-bullets">
-                  <li>Execute high-quality visual designs for resort marketing and internal operations while providing critical IT infrastructure support.</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- 2. Graphic Designer & Motion Graphic | KRUD MEDIA -->
-            <div class="timeline-item active">
-              <div class="timeline-dot"></div>
-              <div class="timeline-period">2025 JAN — MAY</div>
-              <div class="timeline-content">
-                <h4>Graphic Designer &amp; Motion Graphic <span class="role-divider">|</span> <span class="company-name">KRUD MEDIA</span></h4>
-                <ul class="timeline-bullets">
-                  <li>Lead and coordinate a versatile freelance team to deliver diverse media projects, ensuring high creative standards and deadline compliance.</li>
-                  <li>Manage client relations and translate complex project requirements into actionable design strategies.</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- 3. IT Support & Computer Instructor | CJFTEC -->
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-period">2023 AUG — 2024 DEC</div>
-              <div class="timeline-content">
-                <h4>IT Support &amp; Computer Instructor <span class="role-divider">|</span> <span class="company-name">CJFTEC</span></h4>
-                <ul class="timeline-bullets">
-                  <li>Provided dedicated technical support for administrative staff, resolving network and system issues efficiently.</li>
-                  <li>Delivered comprehensive computer literacy training, specializing in the Microsoft Office Suite (Word, Excel, and PowerPoint) for diverse learners.</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- 4. Graphic Designer & Printer | CPR Print -->
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-period">2021 DEC — 2022 AUG</div>
-              <div class="timeline-content">
-                <h4>Graphic Designer &amp; Printer <span class="role-divider">|</span> <span class="company-name">CPR Print</span></h4>
-                <ul class="timeline-bullets">
-                  <li>Managed the full design-to-print lifecycle, specializing in file preparation for large-scale professional printing and ensuring color accuracy and material quality.</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- 5. Photo Retoucher | Angkor High Solutions (AHS) -->
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-period">2021 JAN — 2021 DEC</div>
-              <div class="timeline-content">
-                <h4>Photo Retoucher <span class="role-divider">|</span> <span class="company-name">Angkor High Solutions (AHS)</span></h4>
-                <ul class="timeline-bullets">
-                  <li>Performed high-end digital retouching and image manipulation, maintaining strict attention to detail for professional commercial photography.</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- 6. Printing Intern | Mohalep Printing -->
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-period">2019 NOV — 2020 FEB</div>
-              <div class="timeline-content">
-                <h4>Printing Intern <span class="role-divider">|</span> <span class="company-name">Mohalep Printing</span></h4>
-                <ul class="timeline-bullets">
-                  <li>Gained foundational hands-on experience in the commercial printing industry, assisting with layout design and machine operation.</li>
-                </ul>
-              </div>
-            </div>
+          <div class="category-stack">
+            <article><span>01</span><h3>Logo & Brand Identity</h3><small>Ready for verified work</small></article>
+            <article><span>02</span><h3>Posters & Marketing</h3><small>Ready for verified work</small></article>
+            <article><span>03</span><h3>Brochures & Editorial</h3><small>Ready for verified work</small></article>
+            <article><span>04</span><h3>UI/UX & Concepts</h3><small>Portfolio V2 included</small></article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- RECOGNITION & TESTIMONIALS -->
-    <section class="recognitions-section" id="awards">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-tag">Validation</div>
-            <h2 class="section-title">Awards &amp; Recognitions</h2>
-          </div>
-          <p class="section-subtitle">
-            Honored by international design juries and peer institutions for excellence in typography and visual craft.
-          </p>
+    <section class="section networking" id="networking" aria-labelledby="networking-title">
+      <div class="shell networking-grid">
+        <div>
+          <p class="section-number">06 / Networking</p>
+          <h2 id="networking-title">Infrastructure,<br>made legible.</h2>
+          <p class="lead-small">A technical practice covering network topology, device configuration, support, and troubleshooting.</p>
+          <div class="tool-list"><span>LAN / WAN</span><span>Routers</span><span>Switches</span><span>Topology</span><span>Diagnostics</span><span>IT support</span></div>
         </div>
-
-        <!-- Awards Grid -->
-        <div class="awards-badge-grid">
-          <div class="award-card">
-            <div class="award-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-            </div>
-            <div class="award-title">Awwwards</div>
-            <div class="award-meta">Site of the Day &amp; Developer Award</div>
-          </div>
-
-          <div class="award-card">
-            <div class="award-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </div>
-            <div class="award-title">Red Dot Design</div>
-            <div class="award-meta">Best of the Best: Brand Identity 2024</div>
-          </div>
-
-          <div class="award-card">
-            <div class="award-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            </div>
-            <div class="award-title">Type Directors Club</div>
-            <div class="award-meta">TDC 70 Typographic Excellence</div>
-          </div>
-
-          <div class="award-card">
-            <div class="award-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            </div>
-            <div class="award-title">FWA of the Day</div>
-            <div class="award-meta">FWA Recognition in Digital Art</div>
-          </div>
-        </div>
-
-        <!-- Client Testimonials -->
-        <div class="testimonials-grid">
-          <div class="testimonial-card">
-            <div>
-              <div class="quote-icon">“</div>
-              <p class="quote-text">
-                PO ROSEL elevated our brand language into an entirely different echelon. His intuition for typographic hierarchy and spatial harmony transformed our core product into an iconic industry reference.
-              </p>
-            </div>
-            <div class="testimonial-author">
-              <div class="author-avatar">MS</div>
-              <div class="author-info">
-                <h5>Marcus Stellan</h5>
-                <p>Chief Product Officer, Nexus Cognition</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div>
-              <div class="quote-icon">“</div>
-              <p class="quote-text">
-                Working with PO is an exercise in uncompromising precision. Every micro-detail, paper substrate choice, and dieline was executed with absolute creative conviction and world-class polish.
-              </p>
-            </div>
-            <div class="testimonial-author">
-              <div class="author-avatar">EL</div>
-              <div class="author-info">
-                <h5>Elena Lindqvist</h5>
-                <p>Founder &amp; Creative Director, Aura Skincare</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div>
-              <div class="quote-icon">“</div>
-              <p class="quote-text">
-                A rare visual director who seamlessly merges brutalist editorial typography with functional, scalable brand architecture and cinematic video production.
-              </p>
-            </div>
-            <div class="testimonial-author">
-              <div class="author-avatar">KV</div>
-              <div class="author-info">
-                <h5>Klaus Von Berg</h5>
-                <p>Partner, Monolith Architecture Zurich</p>
-              </div>
-            </div>
+        <div class="topology-panel">
+          <div class="topology-label"><span>CAPABILITY MAP</span><small>Conceptual · not a client deployment</small></div>
+          <div class="topology" aria-hidden="true">
+            <span class="top-node internet">WAN</span>
+            <i class="line line-a"></i>
+            <span class="top-node router">Router</span>
+            <i class="line line-b"></i>
+            <span class="top-node switch">Switch</span>
+            <i class="line line-c"></i><i class="line line-d"></i><i class="line line-e"></i>
+            <span class="top-node client-a">Workstation</span><span class="top-node client-b">Access point</span><span class="top-node client-c">Server</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FOOTER & CONTACT -->
-    <footer class="site-footer" id="contact">
-      <div class="container">
-        <div class="footer-callout">
-          <div class="footer-eyebrow">Initiate Collaboration</div>
-          <h2 class="footer-headline">LET'S CREATE ICONIC WORK TOGETHER.</h2>
-
-          <div class="contact-interactive-box">
-            <!-- Click-to-copy trigger with rozelpo@gmail.com -->
-            <button class="email-copy-pill" id="emailCopyBtn" title="Click to copy rozelpo@gmail.com">
-              <span class="email-text" id="emailDisplay">rozelpo@gmail.com</span>
-              <span class="copy-action-indicator">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span id="copyBtnText">Copy Email</span>
-              </span>
-            </button>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">
-              Direct inquiries: <a href="mailto:rozelpo@gmail.com" style="color: var(--accent-lime); text-decoration: underline;">rozelpo@gmail.com</a>
-            </p>
-          </div>
+    <section class="section github-section" id="github" aria-labelledby="github-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="section-number">07 / Open source</p><h2 id="github-title">Latest from<br>GitHub.</h2></div>
+          <p>Public repositories load directly from GitHub. A local fallback keeps the section useful during API limits or network failures.</p>
         </div>
-
-        <div class="footer-meta-grid">
-          <div class="footer-brand">
-            <a href="#top" class="brand-title" style="font-size: 1.25rem;">
-              PO ROSEL<span class="dot">•</span>
-            </a>
-            <p>Senior Graphic Designer &amp; Visual Director specializing in Graphic Design, Video Editing, Photography, and Brand Systems.</p>
-          </div>
-
-          <div>
-            <div class="social-links-list">
-              <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="social-link">
-                <span>Behance</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </a>
-              <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="social-link">
-                <span>Dribbble</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link">
-                <span>LinkedIn</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link">
-                <span>Instagram</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <div class="footer-timezone">
-            <span class="pulse-dot"></span>
-            <span id="localTimeDisplay">LOCAL TIME: 23:15 (GMT+7)</span>
-          </div>
-        </div>
-
-        <div style="margin-top: 2.5rem; text-align: center; font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-subhead); border-top: 1px solid rgba(255,255,255,0.04); padding-top: 1.5rem;">
-          &copy; <span id="currentYear">2026</span> PO ROSEL. All visual identities, photography, and case studies are copyrighted materials.
-        </div>
+        <div class="github-meta"><span id="githubAccount">@zmrstudio9-create</span><span id="githubStatus" role="status">Loading public repositories…</span></div>
+        <div class="repo-grid" id="repoGrid"></div>
       </div>
-    </footer>
+    </section>
+
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="shell experience-layout">
+        <div class="experience-intro">
+          <p class="section-number">08 / Experience</p>
+          <h2 id="experience-title">A path across<br>design and IT.</h2>
+          <p>Existing career entries are retained from the original portfolio. Education and certifications can be added after their details are confirmed.</p>
+        </div>
+        <ol class="timeline">
+          <li><time>May 2025 — Feb 2026</time><div><h3>IT Support</h3><p>VPResort & Casino · Sihanoukville</p><span>Visual design support and IT infrastructure assistance.</span></div></li>
+          <li><time>Jan — May 2025</time><div><h3>Graphic Designer & Motion Graphic</h3><p>KRUD MEDIA</p><span>Creative production, team coordination, and project communication.</span></div></li>
+          <li><time>Aug 2023 — Dec 2024</time><div><h3>IT Support & Computer Instructor</h3><p>CJFTEC</p><span>Technical support and Microsoft Office computer-literacy training.</span></div></li>
+          <li><time>Dec 2021 — Aug 2022</time><div><h3>Graphic Designer & Printer</h3><p>CPR Print</p><span>Design-to-print preparation and production support.</span></div></li>
+          <li><time>Jan — Dec 2021</time><div><h3>Photo Retoucher</h3><p>Angkor High Solutions (AHS)</p><span>Digital retouching and commercial image preparation.</span></div></li>
+          <li><time>Nov 2019 — Feb 2020</time><div><h3>Printing Intern</h3><p>Mohalep Printing</p><span>Layout assistance and practical printing-production experience.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-grid">
+        <div class="contact-copy">
+          <p class="section-number inverted">09 / Contact</p>
+          <h2 id="contact-title">Have an idea?<br><span>Let’s connect.</span></h2>
+          <p>For design, AI, web, or infrastructure conversations, send a short note and include what you are hoping to build.</p>
+          <a class="email-link" href="mailto:rozelpo@gmail.com">rozelpo@gmail.com <span aria-hidden="true">↗</span></a>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field-row">
+            <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><small class="error" id="nameError"></small></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><small class="error" id="emailError"></small></div>
+          </div>
+          <div class="field"><label for="subject">Project type</label><select id="subject" name="subject"><option>Creative design</option><option>AI application</option><option>Web development</option><option>Networking & IT</option><option>Something else</option></select></div>
+          <div class="field"><label for="message">Tell me about it</label><textarea id="message" name="message" rows="5" required></textarea><small class="error" id="messageError"></small></div>
+          <button class="button button-primary button-submit" type="submit">Prepare email <span aria-hidden="true">↗</span></button>
+          <p class="form-note" id="formNote">This form opens your email app. It does not send or store your message.</p>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <!-- CASE STUDY DETAIL MODAL DRAWER -->
-  <div class="modal-backdrop" id="caseStudyModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
-    <div class="modal-drawer">
-      <div class="modal-topbar">
-        <span class="badge-pill" id="modalCategoryPill">Brand Identity</span>
-        <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close case study details">
-          <span>Close (ESC)</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-
-      <div class="modal-content">
-        <div class="modal-hero-artwork" id="modalArtworkContainer">
-          <!-- Dynamically populated artwork -->
-        </div>
-
-        <div class="modal-meta-grid">
-          <div class="modal-meta-cell">
-            <h6>Client</h6>
-            <p id="modalClient">Nexus Cognition</p>
-          </div>
-          <div class="modal-meta-cell">
-            <h6>Timeline / Year</h6>
-            <p id="modalYear">2025 (8 Months)</p>
-          </div>
-          <div class="modal-meta-cell">
-            <h6>Role</h6>
-            <p id="modalRole">Lead Visual Director</p>
-          </div>
-          <div class="modal-meta-cell">
-            <h6>Discipline</h6>
-            <p id="modalDisciplines">3D &amp; Identity</p>
-          </div>
-        </div>
-
-        <h3 class="section-title" id="modalProjectTitle" style="font-size: clamp(2rem, 3.5vw, 2.8rem); margin-bottom: 1.5rem;">
-          Project Title
-        </h3>
-
-        <h4 class="modal-section-title">The Challenge</h4>
-        <p class="modal-paragraph" id="modalChallenge">
-          Challenge description placeholder.
-        </p>
-
-        <h4 class="modal-section-title">Creative Direction &amp; Solution</h4>
-        <p class="modal-paragraph" id="modalSolution">
-          Solution description placeholder.
-        </p>
-
-        <h4 class="modal-section-title">Color Palette &amp; Materiality</h4>
-        <div class="palette-swatches" id="modalPalette">
-          <!-- Swatches generated via JS -->
-        </div>
-
-        <h4 class="modal-section-title">Deliverables &amp; Outcomes</h4>
-        <ul id="modalDeliverables" style="list-style: disc; margin-left: 1.5rem; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8;">
-          <!-- Deliverables list -->
-        </ul>
-      </div>
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark">RZ</span><span><strong>ROZEL</strong><small>Creative Technologist</small></span></a>
+      <div class="footer-links"><a href="https://github.com/zmrstudio9-create" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:rozelpo@gmail.com">Email ↗</a></div>
+      <div class="footer-end"><span id="localTime">Phnom Penh · GMT+7</span><span>© <span id="currentYear"></span> ROZEL</span></div>
     </div>
-  </div>
+  </footer>
 
-  <!-- JAVASCRIPT LOGIC -->
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="Close project details">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/github.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

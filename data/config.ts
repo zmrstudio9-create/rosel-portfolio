@@ -1,0 +1,17 @@
+export const ROZEL_CONFIG = {
+  name: "PO ROSEL",
+  title: "Creative Designer & AI/Web Engineer",
+  secondaryTitle: "Networking & IT Infrastructure",
+  headline: ["I DESIGN.", "I BUILD.", "I INNOVATE."],
+  description: "Blending creative design, AI engineering, web development, and networking to build purposeful digital experiences.",
+  email: "rozelpo@gmail.com",
+  githubUsername: "zmrstudio9-create",
+  githubUrl: "https://github.com/zmrstudio9-create",
+  featuredRepositories: ["rosel-portfolio"],
+  location: "Phnom Penh, Cambodia",
+  timezone: "Asia/Bangkok",
+  coordinates: "11.5564° N, 104.9282° E",
+  status: "Available for work",
+  ref: "RZ-2026 // v2.4",
+  resumeUrl: "",
+};

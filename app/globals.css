@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0B0D0E;
+  --surface: #171A1B;
+  --surface-card: #131617;
+  --text-primary: #F5F5F0;
+  --text-secondary: #A0A3A3;
+  --accent: #D9FF00;
+  --accent-hover: #c4e800;
+  --accent-glow: rgba(217, 255, 0, 0.25);
+  --accent-dim: rgba(217, 255, 0, 0.1);
+  --border: #343839;
+  --border-subtle: rgba(52, 56, 57, 0.5);
+  --border-light: rgba(245, 245, 240, 0.12);
+}
+
+[data-theme="light"] {
+  --bg: #F5F5F0;
+  --surface: #E9ECE5;
+  --surface-card: #FFFFFF;
+  --text-primary: #0B0D0E;
+  --text-secondary: #585C5E;
+  --accent: #0B0D0E;
+  --accent-hover: #222527;
+  --accent-glow: rgba(0, 0, 0, 0.15);
+  --accent-dim: rgba(0, 0, 0, 0.05);
+  --border: #CED2D3;
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-light: rgba(0, 0, 0, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-scrolled {
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #0B0D0E;
+}
+
+/* Technical grid background pattern */
+.bg-tech-grid {
+  background-image: 
+    linear-gradient(var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-tech-grid-sm {
+  background-image: 
+    linear-gradient(rgba(52, 56, 57, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 56, 57, 0.35) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Pulsing LED keyframe */
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.2s infinite ease-in-out;
+}
+
+/* Mouse scroll indicator pulse */
+@keyframes scrollWheelPulse {
+  0% { transform: translate(-50%, 0); opacity: 1; }
+  60% { transform: translate(-50%, 6px); opacity: 0; }
+  100% { transform: translate(-50%, 0); opacity: 0; }
+}
+
+.animate-scroll-wheel {
+  animation: scrollWheelPulse 1.8s infinite ease-in-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
