@@ -10,6 +10,7 @@ export function GitHubShowcase() {
   const [repos, setRepos] = useState<GitHubRepo[]>(GITHUB_FALLBACK_REPOS);
   const [statusMessage, setStatusMessage] = useState<string>("Synchronizing with GitHub...");
   const [isFallback, setIsFallback] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     async function loadRepos() {
@@ -24,6 +25,8 @@ export function GitHubShowcase() {
         setRepos(GITHUB_FALLBACK_REPOS);
         setStatusMessage("Local fallback data · GitHub is temporarily unavailable");
         setIsFallback(true);
+      } finally {
+        setLoading(false);
       }
     }
 
@@ -32,12 +35,14 @@ export function GitHubShowcase() {
 
   return (
     <section id="github" className="py-16 sm:py-24 lg:py-28 border-t border-border">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-shell mx-auto px-5 sm:px-8 lg:px-12">
         {/* Section Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <span className="text-text-secondary font-label text-xs uppercase tracking-widest font-semibold block mb-4">
-              07 / Open Source
+            <span className="flex items-center gap-2.5 font-label text-[11px] font-semibold uppercase tracking-[0.22em] text-text-secondary mb-5">
+              <Github size={13} className="text-accent" />
+              <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
+              <span>Open Source</span>
             </span>
             <h2 className="font-display font-bold text-4xl sm:text-5xl uppercase tracking-[-0.04em] leading-[1.02] text-text-primary">
               Latest from<br />
@@ -50,7 +55,7 @@ export function GitHubShowcase() {
         </div>
 
         {/* Status Bar */}
-        <div className="flex items-center justify-between pb-4 mb-8 border-b border-border text-[10px] font-mono uppercase tracking-widest text-text-secondary">
+        <div className="flex items-center justify-between flex-wrap gap-3 pb-4 mb-8 border-b border-border text-[10px] font-mono uppercase tracking-widest text-text-secondary">
           <a
             href={ROZEL_CONFIG.githubUrl}
             target="_blank"
@@ -63,7 +68,7 @@ export function GitHubShowcase() {
 
           <div className="flex items-center gap-2">
             <Radio size={12} className={isFallback ? "text-text-secondary" : "text-accent animate-pulse"} />
-            <span>{statusMessage}</span>
+            <span>{loading ? "Synchronizing..." : statusMessage}</span>
           </div>
         </div>
 
@@ -72,7 +77,7 @@ export function GitHubShowcase() {
           {repos.map((repo) => (
             <article
               key={repo.name}
-              className="p-6 rounded border border-border bg-surface flex flex-col justify-between hover:border-accent/40 transition-colors group"
+              className="p-6 rounded glass-panel glass-panel-hover flex flex-col justify-between group"
             >
               <div>
                 <span className="text-[9px] font-mono uppercase tracking-widest text-text-secondary block mb-3">

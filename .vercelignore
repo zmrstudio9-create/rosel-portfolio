@@ -1,0 +1,12 @@
+# Legacy vanilla (HTML/CSS/JS) prototype — must never reach a Vercel deployment.
+# Next.js App Router owns the build; these files would only create route conflicts.
+_legacy_archive
+_legacy_archive/**
+
+# Local development artifacts
+.git
+.vscode
+.idea
+*.log
+next-env.d.ts
+tsconfig.tsbuildinfo

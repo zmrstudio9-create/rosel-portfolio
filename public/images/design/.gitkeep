@@ -1,0 +1,7 @@
+# Drop design thumbnails here (jpg/png/webp/avif).
+#
+# Reference them from data/designWork.ts, e.g.
+#   image: "/images/design/rozel-identity.jpg"
+#
+# Recommended ratio 16:10, min 1280x800. Missing files fall back to the
+# generated geometric/typographic SVG preview automatically.

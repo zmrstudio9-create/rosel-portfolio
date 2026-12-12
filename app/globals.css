@@ -2,43 +2,87 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==================================================================
+   DESIGN TOKENS
+   Signature palette: obsidian #09090B + acid lime #D4FF00.
+   All surfaces read from these variables so the light/dark toggle
+   re-skins every glass panel without touching component markup.
+   ================================================================== */
 :root {
-  --bg: #0B0D0E;
-  --surface: #171A1B;
-  --surface-card: #131617;
-  --text-primary: #F5F5F0;
-  --text-secondary: #A0A3A3;
-  --accent: #D9FF00;
-  --accent-hover: #c4e800;
-  --accent-glow: rgba(217, 255, 0, 0.25);
-  --accent-dim: rgba(217, 255, 0, 0.1);
-  --border: #343839;
-  --border-subtle: rgba(52, 56, 57, 0.5);
-  --border-light: rgba(245, 245, 240, 0.12);
+  --bg: #09090b;
+  --bg-elevated: #0e0e11;
+  --surface: #121216;
+  --surface-card: #0f0f13;
+
+  --text-primary: #f5f5f0;
+  --text-secondary: #9d9fa6;
+
+  --accent: #d4ff00;
+  --accent-hover: #bfe600;
+  --accent-glow: rgba(212, 255, 0, 0.25);
+  --accent-dim: rgba(212, 255, 0, 0.1);
+  --accent-on: #09090b;
+
+  --border: #2a2b31;
+  --border-subtle: rgba(42, 43, 49, 0.55);
+  --border-light: rgba(245, 245, 240, 0.1);
+
+  /* frosted glass primitives */
+  --glass-fill: rgba(255, 255, 255, 0.025);
+  --glass-fill-strong: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-hover: rgba(212, 255, 0, 0.5);
+  --glass-blur: 12px;
+  --glass-spec: rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+
+  --glow-strength: 0.15;
+  --portrait-fade: #0f0f13;
+  --preview-line: rgba(245, 245, 240, 0.12);
 }
 
 [data-theme="light"] {
-  --bg: #F5F5F0;
-  --surface: #E9ECE5;
-  --surface-card: #FFFFFF;
-  --text-primary: #0B0D0E;
-  --text-secondary: #585C5E;
-  --accent: #0B0D0E;
-  --accent-hover: #222527;
-  --accent-glow: rgba(0, 0, 0, 0.15);
-  --accent-dim: rgba(0, 0, 0, 0.05);
-  --border: #CED2D3;
-  --border-subtle: rgba(0, 0, 0, 0.08);
-  --border-light: rgba(0, 0, 0, 0.12);
+  --bg: #f7f7f4;
+  --bg-elevated: #ffffff;
+  --surface: #edeee9;
+  --surface-card: #ffffff;
+
+  --text-primary: #0a0b0c;
+  --text-secondary: #5c6062;
+
+  --accent: #d4ff00;
+  --accent-hover: #c2e800;
+  --accent-glow: rgba(212, 255, 0, 0.4);
+  --accent-dim: rgba(212, 255, 0, 0.16);
+  /* lime is too light for foreground text on white — use a deep olive */
+  --accent-ink: #4a6500;
+  --accent-on: #0a0b0c;
+
+  --border: #d8dbd9;
+  --border-subtle: rgba(0, 0, 0, 0.07);
+  --border-light: rgba(0, 0, 0, 0.05);
+
+  --glass-fill: rgba(255, 255, 255, 0.72);
+  --glass-fill-strong: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(10, 11, 12, 0.14);
+  --glass-border-hover: rgba(74, 101, 0, 0.5);
+  --glass-spec: rgba(255, 255, 255, 1);
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 30px -18px rgba(0, 0, 0, 0.35);
+
+  --glow-strength: 0.22;
+  --portrait-fade: #15171c;
+  --preview-line: rgba(10, 11, 12, 0.16);
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 86px;
+  scroll-padding-top: 92px;
   overflow-x: clip;
 }
 
@@ -50,37 +94,208 @@ body {
   font-family: var(--font-body), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.nav-scrolled {
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 ::selection {
   background-color: var(--accent);
-  color: #0B0D0E;
+  color: var(--accent-on);
 }
 
-/* Technical grid background pattern */
+@layer components {
+  /* ---------------------------------------------------------------
+     GLASS PANELS — frosted surfaces used across every section
+     --------------------------------------------------------------- */
+  .glass-panel {
+    background-color: var(--glass-fill);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 0 var(--glass-spec), var(--glass-shadow);
+    transition: border-color 0.3s ease, background-color 0.3s ease,
+      box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .glass-panel-hover:hover {
+    border-color: var(--glass-border-hover);
+    background-color: var(--glass-fill-strong);
+    box-shadow: inset 0 1px 0 0 var(--glass-spec),
+      0 18px 50px -12px rgba(0, 0, 0, 0.65), 0 0 30px -18px var(--accent-glow);
+  }
+
+  .glass-deep {
+    background-color: var(--glass-fill-strong);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 0 var(--glass-spec), 0 30px 80px rgba(0, 0, 0, 0.6);
+  }
+
+  .glass-chip {
+    background-color: var(--glass-fill);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Accent-tinted variant for the featured architecture card */
+  .glass-accent {
+    background-color: var(--accent-dim);
+    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    border: 1px solid var(--glass-border-hover);
+    box-shadow: inset 0 1px 0 0 var(--glass-spec), 0 0 40px -12px var(--accent-glow);
+  }
+
+  /* ---------------------------------------------------------------
+     AMBIENT DEPTH — radial lime / emerald glows (decorative only)
+     --------------------------------------------------------------- */
+  .ambient-glow {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 9999px;
+    filter: blur(64px);
+    opacity: var(--glow-strength);
+    z-index: 0;
+  }
+
+  @media (min-width: 768px) {
+    .ambient-glow {
+      filter: blur(96px);
+    }
+  }
+
+  .ambient-glow-lime {
+    background: radial-gradient(
+      circle at center,
+      var(--accent) 0%,
+      rgba(212, 255, 0, 0.35) 45%,
+      transparent 72%
+    );
+  }
+
+  .ambient-glow-emerald {
+    background: radial-gradient(
+      circle at center,
+      #10b981 0%,
+      rgba(16, 185, 129, 0.3) 45%,
+      transparent 72%
+    );
+  }
+
+  /* ---------------------------------------------------------------
+     TEXT ACCENTS (theme-safe)
+     --------------------------------------------------------------- */
+  .text-accent-safe {
+    color: var(--accent);
+  }
+
+  [data-theme="light"] .text-accent-safe {
+    color: var(--accent-ink);
+  }
+
+  .border-accent-safe {
+    border-color: var(--glass-border-hover);
+  }
+}
+
+/* ==================================================================
+   SWISS TECHNICAL GRID BACKDROPS
+   ================================================================== */
 .bg-tech-grid {
-  background-image: 
-    linear-gradient(var(--border-subtle) 1px, transparent 1px),
+  background-image: linear-gradient(var(--border-subtle) 1px, transparent 1px),
     linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 .bg-tech-grid-sm {
-  background-image: 
-    linear-gradient(rgba(52, 56, 57, 0.35) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(52, 56, 57, 0.35) 1px, transparent 1px);
+  background-image: linear-gradient(var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
-/* Pulsing LED keyframe */
+/* Fine hairline rules used on technical rails */
+.bg-technical-lines {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--border-subtle) 0,
+    var(--border-subtle) 1px,
+    transparent 1px,
+    transparent 80px
+  );
+}
+
+/* ==================================================================
+   HEADLINE TREATMENTS
+   ================================================================== */
+.headline-innovate {
+  color: var(--accent);
+  text-shadow: 0 0 40px rgba(212, 255, 0, 0.35);
+}
+
+[data-theme="light"] .headline-innovate {
+  color: #0a0b0c;
+  background-color: var(--accent);
+  padding: 0 12px;
+  border-radius: 4px;
+  display: inline-block;
+  text-shadow: none;
+  box-shadow: 0 4px 18px rgba(212, 255, 0, 0.45);
+}
+
+.hero-innovate {
+  color: var(--accent);
+  transition: all 0.25s ease;
+}
+
+[data-theme="light"] .hero-innovate {
+  color: #0a0b0c;
+  background-color: #d4ff00;
+  padding: 0 0.22em;
+  border-radius: 4px;
+  display: inline-block;
+  box-shadow: 0 2px 12px rgba(212, 255, 0, 0.45);
+}
+
+/* ==================================================================
+   PORTRAIT STAGE
+   ================================================================== */
+/* PORTRAIT STAGE
+   The source portrait is a dark studio cutout, so it is presented on a
+   photographic dark plate in BOTH themes — this keeps the subject legible
+   against the light page and avoids blend/mask fragility. Luminance and
+   desaturation are handled by utility classes on the <Image> itself
+   (grayscale contrast-125 brightness-150 -> group-hover:grayscale-0).
+   --portrait-fade matches the plate's bottom colour so the portrait
+   dissolves into the card with no hard cutoff. */
+.portrait-stage {
+  background: linear-gradient(170deg, #14151a 0%, #0a0a0d 68%, #09090b 100%);
+}
+
+[data-theme="light"] .portrait-stage {
+  background: linear-gradient(170deg, #1c1f26 0%, #15171c 100%) !important;
+}
+
+[data-theme="light"] .portrait-stage img {
+  filter: grayscale(1) contrast(1.18) brightness(1.62) !important;
+}
+
+[data-theme="light"] .group:hover .portrait-stage img {
+  filter: grayscale(0) contrast(1.02) brightness(1.5) !important;
+}
+
+[data-theme="light"] .portrait-stage-bg {
+  background: radial-gradient(circle at 50% 35%, #23262e 0%, #15171c 100%) !important;
+}
+
+/* ==================================================================
+   ANIMATIONS
+   ================================================================== */
 @keyframes pulseGlow {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
     opacity: 1;
   }
@@ -94,20 +309,78 @@ body {
   animation: pulseGlow 2.2s infinite ease-in-out;
 }
 
-/* Mouse scroll indicator pulse */
 @keyframes scrollWheelPulse {
-  0% { transform: translate(-50%, 0); opacity: 1; }
-  60% { transform: translate(-50%, 6px); opacity: 0; }
-  100% { transform: translate(-50%, 0); opacity: 0; }
+  0% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+  60% {
+    transform: translate(-50%, 6px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 0;
+  }
 }
 
 .animate-scroll-wheel {
   animation: scrollWheelPulse 1.8s infinite ease-in-out;
 }
 
-/* Custom scrollbar */
+/* Slow signal sweep across the featured architecture card */
+@keyframes signalSweep {
+  0% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(210%);
+    opacity: 0;
+  }
+}
+
+.animate-signal-sweep {
+  animation: signalSweep 4.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Flowing dash along topology / connector links */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-glow,
+  .animate-scroll-wheel,
+  .animate-signal-sweep,
+  .animate-dash-flow,
+  .animate-bounce,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ==================================================================
+   SCROLLBAR
+   ================================================================== */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg);
@@ -120,12 +393,58 @@ body {
   background: var(--accent);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+/* ==================================================================
+   NAV BACKDROP ON SCROLL
+   ================================================================== */
+.nav-scrolled {
+  background-color: rgba(9, 9, 11, 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+[data-theme="light"] .nav-scrolled {
+  background-color: rgba(247, 247, 244, 0.86);
+}
+
+/* ==================================================================
+   LIGHT-MODE CONTRAST GUARDS
+   Acid lime fails contrast as text on a white page, so accent text,
+   hovers and placeholder colours are swapped to deep olive ink.
+   ================================================================== */
+[data-theme="light"] .text-accent {
+  color: #4a6500 !important;
+}
+
+[data-theme="light"] a.hover\:text-accent:hover,
+[data-theme="light"] button.hover\:text-accent:hover {
+  color: #4a6500 !important;
+}
+
+[data-theme="light"] .group:hover .group-hover\:text-accent {
+  color: #4a6500 !important;
+}
+
+[data-theme="light"] .placeholder\:placeholder-text-\[var\(--accent\)\]::placeholder {
+  color: #6b8f00 !important;
+}
+
+/* Lime-filled controls keep black ink in both themes */
+[data-theme="light"] .bg-accent {
+  color: #0a0b0c;
+}
+
+/* Focus ring — visible on obsidian and paper */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Horizontal-overflow safety net for wide technical blocks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

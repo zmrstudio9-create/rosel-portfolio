@@ -2,17 +2,24 @@
 assets/po_rosel_*.png
 public/assets/po_rosel_*.png
 
+# Legacy vanilla (HTML/CSS/JS) archive — never part of the Next.js build
+_legacy_archive/
+
 # Next.js build and cache
 .next/
 out/
 build/
 
-# Vanilla backup directory
-_backup_vanilla/
-
 # Node / dependencies
 node_modules/
 .npm/
+
+# Vercel
+.vercel/
+
+# Env files
+.env
+.env*.local
 
 # OS and Editor files
 .DS_Store
@@ -20,3 +27,4 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+*.tsbuildinfo
