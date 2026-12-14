@@ -10,6 +10,7 @@ export const ROZEL_CONFIG = {
   name: "PO ROSEL",
   shortName: "ROZEL",
   monogram: "RZ",
+  profileImage: "/images/profile-rosel.jpg",
 
   /* --- Role positioning -------------------------------------------- */
   title: "Creative Technologist — Graphic Designer, AI & Web Engineer, Network Administrator",

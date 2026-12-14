@@ -29,7 +29,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex items-center overflow-hidden pt-24 pb-12 lg:min-h-[calc(100vh-2rem)]"
+      className="relative flex items-center overflow-hidden pt-24 pb-10 lg:min-h-[calc(100vh-1rem)]"
     >
       {/* Local Tahoe light pools layered over the global mesh */}
       <div
@@ -46,7 +46,7 @@ export function Hero() {
           initial="hidden"
           animate="show"
           variants={list}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
         >
           {/* ---------------------------------------------- */}
           {/* Left column: status, headline, bio, pills, CTAs */}
@@ -111,14 +111,14 @@ export function Hero() {
               {ROZEL_CONFIG.practicePillars.map((pillar) => (
                 <div
                   key={pillar.label}
-                  className="liquid-glass-inset flex items-center gap-3 rounded-2xl px-3.5 py-2.5 transition-colors hover:border-[var(--glass-border-hover)]"
+                  className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/80 px-3.5 py-2.5 text-slate-800 backdrop-blur-md transition-colors hover:border-sky-400/50 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-100 dark:hover:border-white/25"
                 >
                   <span className="h-2 w-2 shrink-0 rounded-full bg-accent shadow-[0_0_8px_var(--accent-glow)]" />
                   <div className="min-w-0 flex flex-col leading-tight">
-                    <span className="text-xs font-semibold text-slate-900 dark:text-white">
+                    <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
                       {pillar.label}
                     </span>
-                    <span className="mt-0.5 truncate text-[11px] font-mono text-sky-700/85 dark:text-sky-300/80">
+                    <span className="mt-0.5 truncate text-[11px] font-mono text-sky-600 dark:text-sky-400">
                       {pillar.note}
                     </span>
                   </div>
@@ -161,7 +161,7 @@ export function Hero() {
               custom={6}
               className="mt-7 border-t border-[var(--border)] pt-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-text-secondary"
             >
-              SIEM REAP, KH // ASIA/PHNOM_PENH (GMT+7) // BUILD RZ-2026
+              SIEM REAP, CAMBODIA // ASIA/PHNOM_PENH (GMT+7) // BUILD RZ-2026
             </motion.div>
           </div>
 
@@ -174,53 +174,51 @@ export function Hero() {
             transition={{ duration: 0.85, ease: EASE, delay: 0.18 }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="group relative w-full max-w-[380px]">
+            <div className="group relative w-full max-w-[370px] xl:max-w-[390px]">
               <div
                 aria-hidden="true"
                 className="absolute -inset-5 -z-10 rounded-[36px] bg-[radial-gradient(circle_at_50%_20%,var(--accent-glow),transparent_65%)] opacity-55 blur-2xl transition-opacity duration-700 group-hover:opacity-100"
               />
 
-              <div className="w-full max-w-[380px] rounded-[28px] liquid-glass liquid-rim p-3.5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65)] transition-transform duration-500 group-hover:-translate-y-1">
+              <div className="w-full rounded-[28px] p-3.5 transition-all duration-500 bg-white/75 backdrop-blur-2xl border border-white/90 shadow-[0_24px_50px_-12px_rgba(14,165,233,0.18),inset_0_1px_0_0_rgba(255,255,255,1)] dark:bg-white/[0.04] dark:backdrop-blur-2xl dark:border-white/15 dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65),inset_0_1px_0_0_rgba(255,255,255,0.2)] group-hover:-translate-y-1">
                 {/* Top card header */}
-                <div className="flex items-center justify-between px-2 pb-2.5 text-[11px] font-mono tracking-wider text-slate-400">
+                <div className="flex items-center justify-between px-2 pb-2.5 text-[11px] font-mono tracking-wider">
                   <span className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.85)]" />
-                    <span className="font-semibold text-slate-900 dark:text-white">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.85)]" />
+                    <span className="font-semibold text-slate-700 dark:text-slate-300">
                       ID // {ROZEL_CONFIG.name}
                     </span>
                   </span>
-                  <span>FIG. 01.1 • CAMBODIA</span>
+                  <span className="text-slate-400 dark:text-slate-500">FIG. 01.1 • KH</span>
                 </div>
 
                 {/* Full-bleed portrait container */}
-                <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[20px] border border-white/10 bg-slate-900/80">
+                <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[20px] border border-sky-500/20 dark:border-white/10">
                   <Image
-                    src="/assets/po_rosel_suit.png"
+                    src={ROZEL_CONFIG.profileImage}
                     alt={`${ROZEL_CONFIG.name} — ${ROZEL_CONFIG.roleShort}`}
                     fill
                     priority
-                    sizes="(max-width: 1024px) 90vw, 380px"
-                    className="h-full w-full object-cover object-top brightness-105 contrast-110 grayscale-[35%] group-hover:grayscale-0 transition-all duration-500"
+                    sizes="(max-width: 1024px) 90vw, 390px"
+                    className="h-full w-full object-cover object-[50%_18%] brightness-[1.02] contrast-[1.04] transition-transform duration-700 group-hover:scale-[1.03]"
                   />
 
-                  {/* Subtle bottom-only gradient overlay */}
+                  {/* Subtle bottom-only gradient scrim */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#06080D]/90 via-[#06080D]/20 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"
                   />
 
-                  {/* Frosted pill badge */}
-                  <div className="absolute inset-x-3.5 bottom-3.5 z-10 flex items-center justify-start">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-3.5 py-1.5 text-xs font-medium text-white">
-                      ✦ Creative Technologist
-                    </span>
-                  </div>
+                  {/* Floating glass badge */}
+                  <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-slate-950/55 backdrop-blur-md border border-white/25 px-3.5 py-1.5 text-xs font-medium text-white shadow-lg">
+                    ✦ Creative Technologist
+                  </span>
                 </div>
 
-                {/* Compact 2-column metadata footer */}
-                <div className="grid grid-cols-2 gap-2 pt-3 px-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                  <span className="truncate">Focus: Design + AI + Infra</span>
-                  <span className="truncate text-right">Base: Siem Reap</span>
+                {/* Card footer strip */}
+                <div className="flex items-center justify-between pt-3 px-2 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <span className="truncate">Design • AI • Web • Infra</span>
+                  <span className="truncate text-right">Siem Reap, KH</span>
                 </div>
               </div>
             </div>
