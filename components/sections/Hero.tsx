@@ -29,7 +29,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-16 sm:pt-32"
+      className="relative flex items-center overflow-hidden pt-24 pb-12 lg:min-h-[calc(100vh-2rem)]"
     >
       {/* Local Tahoe light pools layered over the global mesh */}
       <div
@@ -41,229 +41,190 @@ export function Hero() {
         className="ambient-glow ambient-glow-emerald pointer-events-none blur-3xl h-[460px] w-[460px] bottom-[4%] left-[-6%] opacity-15"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-shell px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
-        <motion.div initial="hidden" animate="show" variants={list}>
+      <div className="relative z-10 mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12">
+        <motion.div
+          initial="hidden"
+          animate="show"
+          variants={list}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+        >
           {/* ---------------------------------------------- */}
-          {/* Chapter marker + floating availability pill     */}
+          {/* Left column: status, headline, bio, pills, CTAs */}
           {/* ---------------------------------------------- */}
-          <div className="flex flex-wrap items-center gap-3">
-            <motion.span
-              variants={rise}
-              custom={0}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[var(--glass-border)] bg-[var(--glass-fill-pill)] px-3.5 py-2 shadow-[inset_0_1px_0_0_var(--glass-spec)] backdrop-blur-xl backdrop-saturate-150"
-            >
-              <span className="font-label text-[10px] font-bold tabular-nums tracking-[0.12em] text-accent">
-                {about?.num ?? "01"}
-              </span>
-              <span aria-hidden="true" className="h-3 w-px bg-[var(--border-strong)]" />
-              <span className="font-label text-[10px] uppercase tracking-[0.16em] text-text-secondary">
-                {about?.label ?? "About"}
-              </span>
-            </motion.span>
-
-            <motion.span
-              variants={rise}
-              custom={1}
-              className="liquid-glass-pill inline-flex items-center gap-2.5 px-4 py-2 text-[12.5px] font-medium tracking-tight text-text-primary"
-            >
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
-              </span>
-              <span>{statusPillText()}</span>
-              <MapPin size={13} className="hidden text-accent sm:inline" aria-hidden="true" />
-            </motion.span>
-          </div>
-
-          {/* ---------------------------------------------- */}
-          {/* Full-width gradient headline                    */}
-          {/* ---------------------------------------------- */}
-          <motion.h1
-            variants={rise}
-            custom={2}
-            className="mt-7 max-w-[1100px] text-balance text-[clamp(2rem,4.9vw,3.9rem)] font-extrabold leading-[1.07] tracking-tight text-text-primary"
-          >
-            Designing <span className="tahoe-gradient-text">Visual Systems.</span>{" "}
-            Engineering <span className="tahoe-gradient-text">Intelligent Software.</span>
-          </motion.h1>
-
-          {/* ---------------------------------------------- */}
-          {/* Two columns: copy + CTAs / Tahoe ID frame       */}
-          {/* ---------------------------------------------- */}
-          <div className="mt-10 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-            <div className="flex flex-col lg:col-span-7">
-              <motion.p
+          <div className="flex flex-col lg:col-span-7">
+            {/* Chapter marker + floating availability pill */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <motion.span
                 variants={rise}
-                custom={3}
-                className="max-w-[600px] text-[15px] leading-relaxed text-text-secondary sm:text-[16.5px]"
+                custom={0}
+                className="inline-flex items-center gap-2.5 rounded-full border border-[var(--glass-border)] bg-[var(--glass-fill-pill)] px-3.5 py-1.5 shadow-[inset_0_1px_0_0_var(--glass-spec)] backdrop-blur-xl backdrop-saturate-150"
               >
-                {ROZEL_CONFIG.heroSubcopy}
-              </motion.p>
-
-              {/* Four practice pillars */}
-              <motion.div
-                variants={rise}
-                custom={4}
-                className="mt-7 flex flex-wrap gap-2.5"
-                aria-label="Practice pillars"
-              >
-                {ROZEL_CONFIG.practicePillars.map((pillar) => (
-                  <span
-                    key={pillar.label}
-                    className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-2 text-[12.5px] font-medium tracking-tight text-text-primary"
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--accent-glow)]" />
-                    {pillar.label}
-                    <span className="hidden font-label text-[9px] uppercase tracking-[0.14em] text-text-secondary sm:inline">
-                      {pillar.note}
-                    </span>
-                  </span>
-                ))}
-              </motion.div>
-
-              {/* CTAs */}
-              <motion.div variants={rise} custom={5} className="mt-9 flex flex-wrap items-center gap-3">
-                <a
-                  href="#projects"
-                  className="tahoe-btn inline-flex h-[50px] items-center gap-2 px-6 text-[13.5px] font-semibold tracking-tight"
-                >
-                  <span>Explore Projects</span>
-                  <ArrowDownRight size={16} />
-                </a>
-
-                <a
-                  href="#about"
-                  className="liquid-glass-pill inline-flex h-[50px] items-center gap-2 px-6 text-[13.5px] font-semibold tracking-tight text-text-primary hover:-translate-y-0.5"
-                >
-                  <span>About Me</span>
-                </a>
-
-                <a
-                  href={ROZEL_CONFIG.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="liquid-glass-pill inline-flex h-[50px] items-center gap-2 px-5 text-[13.5px] font-semibold tracking-tight text-text-primary hover:-translate-y-0.5"
-                >
-                  <Github size={16} />
-                  <span>GitHub</span>
-                  <ArrowUpRight size={13} className="text-text-secondary" />
-                </a>
-              </motion.div>
-
-              {/* Telemetry rail */}
-              <motion.div
-                variants={rise}
-                custom={6}
-                className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border)] pt-5 font-label text-[10.5px] uppercase tracking-[0.16em] text-text-secondary"
-              >
-                <span className="tabular-nums text-text-primary">{ROZEL_CONFIG.coordinates}</span>
-                <span aria-hidden="true" className="h-3 w-px bg-[var(--border-strong)]" />
-                <span>
-                  {ROZEL_CONFIG.timezone} · {ROZEL_CONFIG.utcLabel}
+                <span className="font-label text-[10px] font-bold tabular-nums tracking-[0.12em] text-accent">
+                  {about?.num ?? "01"}
                 </span>
-                <span aria-hidden="true" className="hidden h-3 w-px bg-[var(--border-strong)] sm:block" />
-                <span className="hidden sm:inline">{ROZEL_CONFIG.ref}</span>
-              </motion.div>
+                <span aria-hidden="true" className="h-3 w-px bg-[var(--border-strong)]" />
+                <span className="font-label text-[10px] uppercase tracking-[0.16em] text-text-secondary">
+                  {about?.label ?? "About"}
+                </span>
+              </motion.span>
+
+              <motion.span
+                variants={rise}
+                custom={1}
+                className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 text-[12px] font-medium tracking-tight text-text-primary"
+              >
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
+                </span>
+                <span>{statusPillText()}</span>
+                <MapPin size={13} className="hidden text-accent sm:inline" aria-hidden="true" />
+              </motion.span>
             </div>
 
-            {/* Tahoe ID glass frame */}
-            <motion.div
-              initial={{ opacity: 0, y: 28, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
-              className="flex justify-center lg:col-span-5"
+            {/* Gradient headline */}
+            <motion.h1
+              variants={rise}
+              custom={2}
+              className="mt-5 text-balance text-[clamp(2rem,3.9vw,3.45rem)] font-extrabold leading-[1.06] tracking-tight text-text-primary"
             >
-              <div className="group relative w-full max-w-[420px]">
+              Designing <span className="tahoe-gradient-text">Visual Systems.</span>{" "}
+              Engineering <span className="tahoe-gradient-text">Intelligent Software.</span>
+            </motion.h1>
+
+            {/* Bio */}
+            <motion.p
+              variants={rise}
+              custom={3}
+              className="mt-4 max-w-[580px] text-[15px] leading-relaxed text-text-secondary sm:text-[16px]"
+            >
+              {ROZEL_CONFIG.heroSubcopy}
+            </motion.p>
+
+            {/* 2x2 capability pills */}
+            <motion.div
+              variants={rise}
+              custom={4}
+              className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-xl"
+              aria-label="Practice pillars"
+            >
+              {ROZEL_CONFIG.practicePillars.map((pillar) => (
                 <div
-                  aria-hidden="true"
-                  className="absolute -inset-6 -z-10 rounded-[44px] bg-[radial-gradient(circle_at_50%_20%,var(--accent-glow),transparent_65%)] opacity-60 blur-2xl transition-opacity duration-700 group-hover:opacity-100"
-                />
-
-                <div className="liquid-glass liquid-rim rounded-[32px] p-3 transition-transform duration-500 group-hover:-translate-y-1">
-                  {/* card header */}
-                  <div className="mb-3 flex items-center justify-between border-b border-[var(--border)] px-1.5 pb-3 font-label text-[10px] uppercase tracking-[0.16em] text-text-secondary">
-                    <span className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--accent-glow)]" />
-                      <span className="font-semibold text-text-primary">ID // {ROZEL_CONFIG.name}</span>
+                  key={pillar.label}
+                  className="liquid-glass-inset flex items-center gap-3 rounded-2xl px-3.5 py-2.5 transition-colors hover:border-[var(--glass-border-hover)]"
+                >
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-accent shadow-[0_0_8px_var(--accent-glow)]" />
+                  <div className="min-w-0 flex flex-col leading-tight">
+                    <span className="text-xs font-semibold text-slate-900 dark:text-white">
+                      {pillar.label}
                     </span>
-                    <span>Fig 01.1</span>
-                  </div>
-
-                  {/* portrait stage */}
-                  <div className="portrait-stage relative flex min-h-[420px] items-end justify-center overflow-hidden rounded-[24px] border border-white/[0.08] sm:min-h-[460px]">
-                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_22%,rgba(56,189,248,0.28)_0%,transparent_60%)]" />
-                    <div className="pointer-events-none absolute inset-0 bg-tech-grid-sm opacity-30" />
-
-                    <div className="relative z-10 w-[84%] max-w-[300px]">
-                      <Image
-                        src="/assets/po_rosel_suit.png"
-                        alt={`${ROZEL_CONFIG.name} — ${ROZEL_CONFIG.roleShort}`}
-                        width={260}
-                        height={400}
-                        priority
-                        className="h-auto w-full object-contain object-center grayscale contrast-115 brightness-125 transition-all duration-700 ease-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-110 group-hover:scale-[1.015]"
-                      />
-                    </div>
-
-                    {/* soft bottom vignette fade */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 z-[11] h-36 bg-gradient-to-t from-[var(--portrait-fade)] via-[var(--portrait-fade)]/70 to-transparent"
-                    />
-
-                    {/* floating glass status pill */}
-                    <div className="absolute inset-x-4 bottom-4 z-20 flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.14] px-3 py-1.5 text-[11.5px] font-medium tracking-tight text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3)] backdrop-blur-xl">
-                        <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.85)]" />
-                        Creative Technologist
-                      </span>
-                      <span className="rounded-full border border-white/15 bg-black/30 px-2.5 py-1 font-label text-[9px] uppercase tracking-[0.14em] text-white/80 backdrop-blur-md">
-                        KH · {ROZEL_CONFIG.utcLabel}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* card footer */}
-                  <div className="mt-3 grid grid-cols-2 gap-3 border-t border-[var(--border)] px-1.5 pt-3">
-                    <div>
-                      <small className="mb-0.5 block font-label text-[9px] uppercase tracking-[0.14em] text-text-secondary">
-                        Disciplines
-                      </small>
-                      <strong className="text-[12.5px] font-semibold tracking-tight text-text-primary">
-                        Design · AI · Web · Net
-                      </strong>
-                    </div>
-                    <div className="text-right">
-                      <small className="mb-0.5 block font-label text-[9px] uppercase tracking-[0.14em] text-text-secondary">
-                        Based in
-                      </small>
-                      <strong className="text-[12.5px] font-semibold tracking-tight text-text-primary">
-                        {ROZEL_CONFIG.location}
-                      </strong>
-                    </div>
+                    <span className="mt-0.5 truncate text-[11px] font-mono text-sky-700/85 dark:text-sky-300/80">
+                      {pillar.note}
+                    </span>
                   </div>
                 </div>
-              </div>
+              ))}
+            </motion.div>
+
+            {/* CTAs */}
+            <motion.div variants={rise} custom={5} className="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href="#projects"
+                className="tahoe-btn inline-flex h-[46px] items-center gap-2 px-6 text-[13.5px] font-semibold tracking-tight"
+              >
+                <span>Explore Projects</span>
+                <ArrowDownRight size={16} />
+              </a>
+
+              <a
+                href="#about"
+                className="liquid-glass-pill inline-flex h-[46px] items-center gap-2 px-6 text-[13.5px] font-semibold tracking-tight text-text-primary hover:-translate-y-0.5"
+              >
+                <span>About Me</span>
+              </a>
+
+              <a
+                href={ROZEL_CONFIG.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="liquid-glass-pill inline-flex h-[46px] items-center gap-2 px-5 text-[13.5px] font-semibold tracking-tight text-text-primary hover:-translate-y-0.5"
+              >
+                <Github size={16} />
+                <span>GitHub</span>
+                <ArrowUpRight size={13} className="text-text-secondary" />
+              </a>
+            </motion.div>
+
+            {/* System metadata telemetry strip */}
+            <motion.div
+              variants={rise}
+              custom={6}
+              className="mt-7 border-t border-[var(--border)] pt-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-text-secondary"
+            >
+              SIEM REAP, KH // ASIA/PHNOM_PENH (GMT+7) // BUILD RZ-2026
             </motion.div>
           </div>
 
-          {/* Bottom rail */}
-          <div className="mt-10 flex items-center justify-between gap-6 border-t border-[var(--border)] pt-6 font-label text-[10.5px] uppercase tracking-[0.16em] text-text-secondary">
-            <a href="#about" className="flex items-center gap-2.5 transition-colors hover:text-accent">
-              <span className="relative flex h-5 w-3.5 items-start justify-center rounded-full border-[1.5px] border-current p-1">
-                <span className="h-1 w-0.5 animate-scroll-wheel rounded-full bg-accent" />
-              </span>
-              <span className="font-semibold">Scroll to explore</span>
-            </a>
+          {/* ---------------------------------------------- */}
+          {/* Right column: Tahoe ID Profile Card             */}
+          {/* ---------------------------------------------- */}
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.85, ease: EASE, delay: 0.18 }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
+            <div className="group relative w-full max-w-[380px]">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-5 -z-10 rounded-[36px] bg-[radial-gradient(circle_at_50%_20%,var(--accent-glow),transparent_65%)] opacity-55 blur-2xl transition-opacity duration-700 group-hover:opacity-100"
+              />
 
-            <div className="hidden items-center gap-5 sm:flex">
-              <span>Four core disciplines</span>
-              <span aria-hidden="true" className="h-3 w-px bg-[var(--border-strong)]" />
-              <span>Local-first AI</span>
-              <span aria-hidden="true" className="h-3 w-px bg-[var(--border-strong)]" />
-              <span>Tahoe glass system</span>
+              <div className="w-full max-w-[380px] rounded-[28px] liquid-glass liquid-rim p-3.5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65)] transition-transform duration-500 group-hover:-translate-y-1">
+                {/* Top card header */}
+                <div className="flex items-center justify-between px-2 pb-2.5 text-[11px] font-mono tracking-wider text-slate-400">
+                  <span className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.85)]" />
+                    <span className="font-semibold text-slate-900 dark:text-white">
+                      ID // {ROZEL_CONFIG.name}
+                    </span>
+                  </span>
+                  <span>FIG. 01.1 • CAMBODIA</span>
+                </div>
+
+                {/* Full-bleed portrait container */}
+                <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[20px] border border-white/10 bg-slate-900/80">
+                  <Image
+                    src="/assets/po_rosel_suit.png"
+                    alt={`${ROZEL_CONFIG.name} — ${ROZEL_CONFIG.roleShort}`}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 90vw, 380px"
+                    className="h-full w-full object-cover object-top brightness-105 contrast-110 grayscale-[35%] group-hover:grayscale-0 transition-all duration-500"
+                  />
+
+                  {/* Subtle bottom-only gradient overlay */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#06080D]/90 via-[#06080D]/20 to-transparent"
+                  />
+
+                  {/* Frosted pill badge */}
+                  <div className="absolute inset-x-3.5 bottom-3.5 z-10 flex items-center justify-start">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-3.5 py-1.5 text-xs font-medium text-white">
+                      ✦ Creative Technologist
+                    </span>
+                  </div>
+                </div>
+
+                {/* Compact 2-column metadata footer */}
+                <div className="grid grid-cols-2 gap-2 pt-3 px-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  <span className="truncate">Focus: Design + AI + Infra</span>
+                  <span className="truncate text-right">Base: Siem Reap</span>
+                </div>
+              </div>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
