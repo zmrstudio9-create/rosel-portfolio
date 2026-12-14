@@ -1,20 +1,21 @@
 import { DesignItem } from "@/types";
 
+/** Filter pills for section 04 — every label here must be a DesignCategory. */
 export const DESIGN_CATEGORIES = [
   "All",
-  "Logo Design",
   "Brand Identity",
-  "Concept Design",
+  "UI/UX",
   "Posters",
-  "Brochures",
-  "UI/UX Design",
+  "Print & Brochures",
 ] as const;
 
 /**
  * Creative design archive.
- * `image` is optional: drop a file into public/images/design/<name> and point to it.
- * When the file is absent (or fails to load) DesignPreview renders the generated
- * geometric/typographic SVG fallback built from `monogram` + `variant`.
+ *
+ * `image` points at /public/images/design/<file>. Drop the artwork in and the
+ * real thumbnail renders; while the file is missing (or fails to load),
+ * DesignPreview paints a generated liquid-glass abstract proof from
+ * `monogram` + `variant` instead.
  */
 export const DESIGN_SHOWCASE: DesignItem[] = [
   {
@@ -23,11 +24,12 @@ export const DESIGN_SHOWCASE: DesignItem[] = [
     category: "Brand Identity",
     monogram: "RZ",
     variant: "grid",
+    image: "/images/design/rozel-identity.png",
     description:
-      "Complete visual identity for the ROZEL practice: Swiss editorial grid, monochrome palette with a single acid-lime signal colour, and a Syne / Space Grotesk / IBM Plex Mono type pairing.",
+      "Complete visual identity for the ROZEL practice: a concentric grid, Tahoe blue-cyan gradient signal colour, and a Plus Jakarta Sans / JetBrains Mono type pairing built for both light frost and midnight glass.",
     year: "2026",
     status: "Active Production",
-    accent: "lime",
+    accent: "cyan",
     format: "AI · PDF · PNG · SVG",
     tools: ["Illustrator", "Photoshop", "Figma"],
     deliverables: [
@@ -40,9 +42,10 @@ export const DESIGN_SHOWCASE: DesignItem[] = [
   {
     id: "design-02",
     title: "Khmer Kbach Monogram Series",
-    category: "Logo Design",
+    category: "Brand Identity",
     monogram: "KB",
     variant: "arc",
+    image: "/images/design/kbach-monograms.png",
     description:
       "Monogram explorations that fold traditional Khmer Kbach ornamental geometry into Latin letterforms — circular knot construction built on a strict radial grid.",
     year: "2025",
@@ -59,9 +62,10 @@ export const DESIGN_SHOWCASE: DesignItem[] = [
   {
     id: "design-03",
     title: "RzelDubber Pro Studio UI",
-    category: "UI/UX Design",
+    category: "UI/UX",
     monogram: "RD",
     variant: "node",
+    image: "/images/design/rzeldubber-ui.png",
     description:
       "Interface system for the desktop dubbing studio: multi-track timeline, stem isolation meters, speaker-cluster routing chips and a dark high-contrast monitoring surface.",
     year: "2026",
@@ -69,7 +73,7 @@ export const DESIGN_SHOWCASE: DesignItem[] = [
     format: "Figma · PNG · SVG",
     tools: ["Figma", "Photoshop", "After Effects"],
     deliverables: [
-      "Dark glassmorphism component library",
+      "Liquid glass component library",
       "Multi-track timeline and waveform specs",
       "Speaker-cluster assignment states",
       "Micro-interaction motion studies",
@@ -81,8 +85,9 @@ export const DESIGN_SHOWCASE: DesignItem[] = [
     category: "Posters",
     monogram: "ED",
     variant: "stack",
+    image: "/images/design/editorial-posters.png",
     description:
-      "Typographic exhibition posters exploring grid-breaking hierarchy, brutalist micro-labels and structural rhythm at large format.",
+      "Typographic exhibition posters exploring concentric hierarchy, structural rhythm and large-format contrast between display type and negative space.",
     year: "2025",
     status: "Awarded Personal Work",
     format: "AI · PDF/X-1a · 300 DPI",
@@ -97,10 +102,10 @@ export const DESIGN_SHOWCASE: DesignItem[] = [
   {
     id: "design-05",
     title: "Corporate Brochure & Prepress",
-    category: "Brochures",
-    monogram:
-      "BC",
+    category: "Print & Brochures",
+    monogram: "BC",
     variant: "print",
+    image: "/images/design/brochure-prepress.png",
     description:
       "Multi-page corporate brochure systems: flip-book spreads, imposition planning and mechanical prepress documentation handed directly to the press.",
     year: "2025",
@@ -117,9 +122,10 @@ export const DESIGN_SHOWCASE: DesignItem[] = [
   {
     id: "design-06",
     title: "Network Operations Console",
-    category: "Concept Design",
+    category: "UI/UX",
     monogram: "NO",
     variant: "node",
+    image: "/images/design/netops-console.png",
     description:
       "High-density technical dashboard concept for multi-subnet telemetry: MikroTik interface status, queue pressure, VLAN topology and alert triage in one surface.",
     year: "2025",
@@ -135,12 +141,13 @@ export const DESIGN_SHOWCASE: DesignItem[] = [
   },
   {
     id: "design-07",
-    title: "Motion Graphics & Localized Idents",
-    category: "Concept Design",
+    title: "Broadcast Idents & Motion Graphics",
+    category: "Brand Identity",
     monogram: "MG",
     variant: "wave",
+    image: "/images/design/broadcast-idents.png",
     description:
-      "Broadcast idents, animated logo builds and Khmer/English title localisation for commercial and event video deliverables.",
+      "Animated logo builds, broadcast idents and Khmer/English title localisation for commercial and event video deliverables.",
     year: "2025",
     status: "Verified Commercial Work",
     format: "MP4 · MOV · ProRes",
@@ -154,11 +161,11 @@ export const DESIGN_SHOWCASE: DesignItem[] = [
   },
   {
     id: "design-08",
-    title: "Hospitality Brand collateral",
-    category: "Brand Identity",
-    monogram:
-      "HP",
+    title: "Hospitality Brand Collateral",
+    category: "Print & Brochures",
+    monogram: "HP",
     variant: "grid",
+    image: "/images/design/hospitality-collateral.png",
     description:
       "Full collateral set for a resort and casino operation — signage, menu systems, staff documentation templates and large-format environmental graphics.",
     year: "2025",

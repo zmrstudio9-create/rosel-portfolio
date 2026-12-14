@@ -1,37 +1,54 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ROZEL_CONFIG } from "@/data/config";
 import { SectionEyebrow } from "@/components/ui/SectionHeading";
-import { ArrowUpRight, Mail, Send, Check, MapPin, Clock } from "lucide-react";
+import { ArrowUpRight, Check, Clock, Mail, MapPin, Send } from "lucide-react";
+
+const ENGAGEMENTS = [
+  "Creative Design & Brand Systems",
+  "AI Engineering & Desktop Tools",
+  "Next.js / Telegram Mini Apps",
+  "MikroTik & Windows Server Support",
+  "Other Inquiries",
+];
+
+const fieldClass =
+  "w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--glass-fill)] px-4 py-3 text-[14px] text-text-primary outline-none transition-all duration-300 placeholder:text-text-secondary/60 focus:border-[var(--glass-border-hover)] focus:bg-[var(--glass-fill-hover)] focus:shadow-[0_0_0_4px_var(--accent-dim)]";
+
+const labelClass =
+  "mb-2 block font-label text-[10px] font-semibold uppercase tracking-[0.16em] text-text-secondary";
 
 export function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    subject: "Creative Design",
+    subject: ENGAGEMENTS[0],
     message: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
 
     const newErrors: Record<string, string> = {};
     if (!formData.name.trim()) newErrors.name = "Please enter your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = "Please enter a valid email address.";
-    if (formData.message.trim().length < 10) newErrors.message = "Please include at least 10 characters.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
+      newErrors.email = "Please enter a valid email address.";
+    if (formData.message.trim().length < 10)
+      newErrors.message = "Please include at least 10 characters.";
 
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
 
     const subject = encodeURIComponent(`[Portfolio Inquiry] ${formData.subject}`);
     const body = encodeURIComponent(
-      `Hello Rozel,\n\n${formData.message.trim()}\n\nFrom: ${formData.name.trim()} (${formData.email.trim()})`
+      `Hello Rozel,\n\n${formData.message.trim()}\n\nFrom: ${formData.name.trim()} (${formData.email.trim()})`,
     );
 
-    setToastMessage("Preparing message in your email client...");
+    setToastMessage("Preparing message in your email client…");
     setTimeout(() => {
       window.location.href = `mailto:${ROZEL_CONFIG.email}?subject=${subject}&body=${body}`;
     }, 400);
@@ -42,158 +59,200 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="py-16 sm:py-24 lg:py-28 border-t border-border bg-surface relative overflow-hidden"
+      className="relative overflow-hidden border-t border-[var(--border-subtle)] py-20 sm:py-24 lg:py-28"
     >
-      {/* ambient depth behind the form */}
       <div
         aria-hidden="true"
-        className="ambient-glow ambient-glow-lime blur-3xl opacity-15 w-[640px] h-[640px] -top-40 right-[-10%]"
+        className="ambient-glow ambient-glow-cyan pointer-events-none blur-3xl h-[640px] w-[640px] right-[-10%] top-[-15%] opacity-15"
+      />
+      <div
+        aria-hidden="true"
+        className="ambient-glow ambient-glow-cobalt pointer-events-none blur-3xl h-[420px] w-[420px] bottom-[-10%] left-[-6%] opacity-15"
       />
 
-      <div className="relative z-10 max-w-shell mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Narrative */}
-          <div className="lg:col-span-5 flex flex-col">
+      <div className="relative z-10 mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left narrative */}
+          <div className="flex flex-col lg:col-span-5">
             <SectionEyebrow id="contact" />
 
-            <h2 className="font-display font-bold text-4xl sm:text-5xl uppercase tracking-[-0.04em] leading-[1.02] text-text-primary mb-6">
-              Have an idea?<br />
-              <span className="text-accent">Let&apos;s connect.</span>
+            <h2 className="mb-6 text-[clamp(1.9rem,4vw,2.9rem)] font-bold leading-[1.12] tracking-tight text-text-primary">
+              Have an idea?{" "}
+              <span className="tahoe-gradient-text">Let&apos;s connect.</span>
             </h2>
 
-            <p className="text-text-secondary text-base sm:text-lg leading-relaxed mb-8">
-              Available for brand and print systems, local AI desktop tooling, Next.js and Telegram Mini App builds, and MikroTik / Windows Server infrastructure work.
+            <p className="mb-8 text-[15px] leading-relaxed text-text-secondary sm:text-lg">
+              Available for brand and print systems, local AI desktop tooling,
+              Next.js and Telegram Mini App builds, and MikroTik / Windows Server
+              infrastructure work.
             </p>
 
             <a
               href={`mailto:${ROZEL_CONFIG.email}`}
-              className="inline-flex items-center gap-3 text-lg sm:text-2xl font-label font-bold text-text-primary hover:text-accent pb-2 border-b-2 border-accent w-fit transition-colors group break-all"
+              className="group inline-flex w-fit items-center gap-3 break-all border-b border-[var(--glass-border-hover)] pb-2 text-[18px] font-semibold tracking-tight text-text-primary transition-colors hover:text-accent sm:text-[22px]"
             >
-              <Mail size={22} className="text-accent shrink-0" />
+              <Mail size={20} className="shrink-0 text-accent" />
               <span>{ROZEL_CONFIG.email}</span>
-              <ArrowUpRight size={20} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 shrink-0" />
+              <ArrowUpRight
+                size={18}
+                className="shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
             </a>
 
             {/* Availability card */}
-            <div className="mt-10 p-5 rounded glass-panel space-y-3 text-xs text-text-secondary">
-              <div className="flex items-center gap-2">
-                <MapPin size={13} className="text-accent shrink-0" />
-                <strong className="text-text-primary uppercase font-label">{ROZEL_CONFIG.location}</strong>
-                <span className="font-mono text-[10px] tabular-nums ml-auto">{ROZEL_CONFIG.coordinates}</span>
+            <div className="liquid-glass mt-10 space-y-3 rounded-[28px] p-6 text-[13px] text-text-secondary">
+              <div className="flex items-center gap-2.5">
+                <MapPin size={14} className="shrink-0 text-accent" />
+                <strong className="font-semibold tracking-tight text-text-primary">
+                  {ROZEL_CONFIG.location}
+                </strong>
+                <span className="ml-auto font-label text-[11px] tabular-nums">
+                  {ROZEL_CONFIG.coordinates}
+                </span>
               </div>
-              <div className="flex items-center gap-2 pt-1 border-t border-border">
-                <Clock size={13} className="text-accent shrink-0" />
+              <div className="flex items-center gap-2.5 border-t border-[var(--border)] pt-3">
+                <Clock size={14} className="shrink-0 text-accent" />
                 <span>Local time</span>
-                <strong className="text-text-primary font-mono ml-auto tabular-nums">{ROZEL_CONFIG.utcLabel}</strong>
+                <strong className="ml-auto font-label text-[12px] tabular-nums text-text-primary">
+                  {ROZEL_CONFIG.utcLabel}
+                </strong>
               </div>
-              <p className="pt-2 border-t border-border leading-relaxed">
-                <strong className="text-text-primary uppercase">Direct communication:</strong> emails are
-                answered personally within 24 hours. No intermediary forms or spam aggregators.
+              <div className="flex items-center gap-2.5 border-t border-[var(--border)] pt-3">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
+                <span className="font-semibold tracking-tight text-text-primary">
+                  {ROZEL_CONFIG.status}
+                </span>
+                <span className="ml-auto font-label text-[11px] uppercase tracking-[0.14em]">
+                  Remote &amp; on-site
+                </span>
+              </div>
+              <p className="border-t border-[var(--border)] pt-3 leading-relaxed">
+                <strong className="font-semibold tracking-tight text-text-primary">
+                  Direct communication:
+                </strong>{" "}
+                emails are answered personally within 24 hours. No intermediary
+                forms or spam aggregators.
               </p>
             </div>
           </div>
 
-          {/* Right Form */}
+          {/* Right — glass form */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="p-8 sm:p-10 rounded glass-deep space-y-6"
+              className="liquid-glass-deep liquid-rim space-y-5 rounded-[32px] p-6 sm:p-9"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="name" className="block text-[10px] font-label font-bold uppercase tracking-widest text-text-secondary mb-2">
-                    Your Name *
+                  <label htmlFor="name" className={labelClass}>
+                    Your name
                   </label>
                   <input
                     id="name"
                     type="text"
                     required
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full pb-3 bg-transparent border-b border-border focus:border-accent text-text-primary outline-none font-body text-sm transition-colors"
+                    onChange={(event) => setFormData({ ...formData, name: event.target.value })}
+                    className={fieldClass}
                     placeholder="e.g. Alex Morgan"
                   />
-                  {errors.name && <span className="text-red-400 text-xs mt-1 block">{errors.name}</span>}
+                  {errors.name && (
+                    <span className="mt-1.5 block text-[12px] text-rose-400">{errors.name}</span>
+                  )}
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-[10px] font-label font-bold uppercase tracking-widest text-text-secondary mb-2">
-                    Email Address *
+                  <label htmlFor="email" className={labelClass}>
+                    Email address
                   </label>
                   <input
                     id="email"
                     type="email"
                     required
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full pb-3 bg-transparent border-b border-border focus:border-accent text-text-primary outline-none font-body text-sm transition-colors"
+                    onChange={(event) => setFormData({ ...formData, email: event.target.value })}
+                    className={fieldClass}
                     placeholder="alex@domain.com"
                   />
-                  {errors.email && <span className="text-red-400 text-xs mt-1 block">{errors.email}</span>}
+                  {errors.email && (
+                    <span className="mt-1.5 block text-[12px] text-rose-400">{errors.email}</span>
+                  )}
                 </div>
               </div>
 
               <div>
-                <label htmlFor="subject" className="block text-[10px] font-label font-bold uppercase tracking-widest text-text-secondary mb-2">
-                  Project Engagement Type
+                <label htmlFor="subject" className={labelClass}>
+                  Engagement type
                 </label>
                 <select
                   id="subject"
                   value={formData.subject}
-                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full pb-3 bg-transparent border-b border-border focus:border-accent text-text-primary outline-none font-body text-sm transition-colors"
+                  onChange={(event) => setFormData({ ...formData, subject: event.target.value })}
+                  className={`${fieldClass} appearance-none`}
                 >
-                  <option value="Creative Design" className="bg-surface text-text-primary">Creative Design &amp; Brand Systems</option>
-                  <option value="AI Application" className="bg-surface text-text-primary">AI Engineering &amp; Desktop Tools</option>
-                  <option value="Web Development" className="bg-surface text-text-primary">Next.js / Telegram Mini Apps</option>
-                  <option value="Networking & IT" className="bg-surface text-text-primary">MikroTik &amp; Windows Server Support</option>
-                  <option value="Other Inquiries" className="bg-surface text-text-primary">Other Inquiries</option>
+                  {ENGAGEMENTS.map((option) => (
+                    <option key={option} value={option} className="bg-surface-card text-text-primary">
+                      {option}
+                    </option>
+                  ))}
                 </select>
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-[10px] font-label font-bold uppercase tracking-widest text-text-secondary mb-2">
-                  Project Scope or Message *
+                <label htmlFor="message" className={labelClass}>
+                  Project scope or message
                 </label>
                 <textarea
                   id="message"
-                  rows={4}
+                  rows={5}
                   required
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full pb-3 bg-transparent border-b border-border focus:border-accent text-text-primary outline-none font-body text-sm transition-colors resize-none"
-                  placeholder="Tell me about what you are building..."
+                  onChange={(event) => setFormData({ ...formData, message: event.target.value })}
+                  className={`${fieldClass} resize-none`}
+                  placeholder="Tell me about what you are building…"
                 />
-                {errors.message && <span className="text-red-400 text-xs mt-1 block">{errors.message}</span>}
+                {errors.message && (
+                  <span className="mt-1.5 block text-[12px] text-rose-400">{errors.message}</span>
+                )}
               </div>
 
               <button
                 type="submit"
-                className="w-full h-12 rounded bg-accent text-black font-label text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_24px_var(--accent-glow)] hover:bg-accent-hover transition-colors"
+                className="tahoe-btn flex h-[52px] w-full items-center justify-center gap-2 text-[14px] font-semibold tracking-tight"
               >
                 <span>Prepare Email</span>
-                <Send size={15} />
+                <Send size={16} />
               </button>
 
-              <p className="text-[11px] text-text-secondary text-center">
-                This form prepares a direct message in your mail client. No personal data is stored on third-party servers.
+              <p className="text-center text-[12px] text-text-secondary">
+                This form prepares a direct message in your mail client. No personal data is stored
+                on third-party servers.
               </p>
             </form>
           </div>
         </div>
       </div>
 
-      {/* Floating Toast Notification */}
-      {toastMessage && (
-        <div
-          role="status"
-          className="fixed bottom-6 right-6 z-50 px-5 py-3 rounded glass-deep border-[var(--glass-border-hover)] text-text-primary font-label text-xs font-bold shadow-2xl flex items-center gap-3 max-w-[calc(100vw-3rem)]"
-        >
-          <Check size={16} className="text-accent shrink-0" />
-          <span>{toastMessage}</span>
-        </div>
-      )}
+      {/* Floating glass toast */}
+      <AnimatePresence>
+        {toastMessage && (
+          <motion.div
+            role="status"
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 18, scale: 0.96 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="liquid-glass-deep fixed bottom-6 right-6 z-50 flex max-w-[calc(100vw-3rem)] items-center gap-3 rounded-full border-[var(--glass-border-hover)] px-5 py-3 text-[13px] font-medium tracking-tight text-text-primary"
+          >
+            <Check size={16} className="shrink-0 text-emerald-400" />
+            <span>{toastMessage}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

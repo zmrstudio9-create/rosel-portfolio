@@ -3,75 +3,160 @@
 @tailwind utilities;
 
 /* ==================================================================
-   DESIGN TOKENS
-   Signature palette: obsidian #09090B + acid lime #D4FF00.
-   All surfaces read from these variables so the light/dark toggle
-   re-skins every glass panel without touching component markup.
+   ROZEL — macOS TAHOE "LIQUID GLASS" DESIGN SYSTEM
+   ------------------------------------------------------------------
+   Dark mode  = Tahoe Midnight   : obsidian-slate canvas  #06080D
+   Light mode = Tahoe Alabaster  : pearl-mist canvas      #F4F6FA
+   Accent     = Tahoe Blue/Cyan  : sky-400 -> blue-500 -> indigo-500
+
+   Every surface reads from the custom properties below, so the
+   light/dark toggle re-skins the whole site without touching markup.
+   The reusable material utilities are:
+
+     .liquid-glass   bg-white/[0.04] backdrop-blur-2xl backdrop-saturate-150
+                     border-white/15 dark:border-white/[0.12]
+                     shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),
+                             0_20px_40px_-15px_rgba(0,0,0,0.45)]
+     .liquid-glass-pill   rounded-full floating glass control
+     .liquid-glass-deep   high-refraction panel (modals, consoles)
+     .liquid-glass-inset  inner module / diagram tile
+
+   Concentric geometry: rounded-[28px] primary cards, rounded-2xl inner
+   modules, rounded-full for every button, badge and filter tab.
    ================================================================== */
 :root {
-  --bg: #09090b;
-  --bg-elevated: #0e0e11;
-  --surface: #121216;
-  --surface-card: #0f0f13;
+  color-scheme: dark;
 
-  --text-primary: #f5f5f0;
-  --text-secondary: #9d9fa6;
+  /* --- Tahoe Midnight canvas ------------------------------------- */
+  --bg: #06080d;
+  --bg-elevated: #0a0e17;
+  --surface: #080b12;
+  --surface-card: #0d1220;
 
-  --accent: #d4ff00;
-  --accent-hover: #bfe600;
-  --accent-glow: rgba(212, 255, 0, 0.25);
-  --accent-dim: rgba(212, 255, 0, 0.1);
-  --accent-on: #09090b;
+  --text-primary: #e8eefb;
+  --text-secondary: #93a6c2;
 
-  --border: #2a2b31;
-  --border-subtle: rgba(42, 43, 49, 0.55);
-  --border-light: rgba(245, 245, 240, 0.1);
+  /* --- Accent: glacial cyan -> cobalt -> indigo ------------------ */
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-ink: #0b1220;
+  --accent-glow: rgba(56, 189, 248, 0.35);
+  --accent-dim: rgba(59, 130, 246, 0.12);
+  --accent-1: #38bdf8;
+  --accent-2: #3b82f6;
+  --accent-3: #6366f1;
+  --accent-emerald: #10b981;
+  --accent-gradient: linear-gradient(
+    118deg,
+    var(--accent-1) 0%,
+    var(--accent-2) 52%,
+    var(--accent-3) 100%
+  );
 
-  /* frosted glass primitives */
-  --glass-fill: rgba(255, 255, 255, 0.025);
-  --glass-fill-strong: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-border-hover: rgba(212, 255, 0, 0.5);
-  --glass-blur: 12px;
-  --glass-spec: rgba(255, 255, 255, 0.06);
-  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-light: rgba(255, 255, 255, 0.15);
+  --border-strong: rgba(255, 255, 255, 0.22);
 
-  --glow-strength: 0.15;
-  --portrait-fade: #0f0f13;
-  --preview-line: rgba(245, 245, 240, 0.12);
+  /* --- Liquid glass primitives ----------------------------------- */
+  --glass-fill: rgba(255, 255, 255, 0.04);
+  --glass-fill-hover: rgba(255, 255, 255, 0.07);
+  --glass-fill-strong: rgba(255, 255, 255, 0.07);
+  --glass-fill-pill: rgba(255, 255, 255, 0.07);
+  --glass-fill-pill-hover: rgba(255, 255, 255, 0.12);
+  --glass-active-pill: rgba(255, 255, 255, 0.12);
+  --glass-active-ring: rgba(255, 255, 255, 0.22);
+  --glass-chip-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-hover: rgba(186, 230, 253, 0.42);
+  --glass-blur: 24px;
+  --glass-saturate: 150%;
+  --glass-spec: rgba(255, 255, 255, 0.22);
+  --glass-spec-soft: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.45);
+  --glass-shadow-lg: 0 34px 70px -22px rgba(2, 6, 23, 0.75);
+  --glass-refract: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0) 38%
+  );
+  --monogram-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.5) 100%);
+
+  /* --- Atmospheric mesh (Lake Tahoe at twilight) ----------------- */
+  --mesh-1: rgba(14, 165, 233, 0.55);
+  --mesh-2: rgba(59, 130, 246, 0.45);
+  --mesh-3: rgba(16, 185, 129, 0.28);
+  --mesh-opacity: 0.72;
+  --grid-line: rgba(255, 255, 255, 0.05);
+  --preview-line: rgba(232, 238, 251, 0.14);
+  --portrait-fade: #0b1018;
+  --console-bg: rgba(6, 9, 15, 0.72);
+  --console-chrome: rgba(255, 255, 255, 0.05);
 }
 
 [data-theme="light"] {
-  --bg: #f7f7f4;
+  color-scheme: light;
+
+  /* --- Tahoe Alabaster Frost canvas ------------------------------ */
+  --bg: #f4f6fa;
   --bg-elevated: #ffffff;
-  --surface: #edeee9;
+  --surface: #eef2f8;
   --surface-card: #ffffff;
 
-  --text-primary: #0a0b0c;
-  --text-secondary: #5c6062;
+  --text-primary: #0a1220;
+  --text-secondary: #4d6079;
 
-  --accent: #d4ff00;
-  --accent-hover: #c2e800;
-  --accent-glow: rgba(212, 255, 0, 0.4);
-  --accent-dim: rgba(212, 255, 0, 0.16);
-  /* lime is too light for foreground text on white — use a deep olive */
-  --accent-ink: #4a6500;
-  --accent-on: #0a0b0c;
+  --accent: #0284c7;
+  --accent-hover: #0369a1;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(14, 165, 233, 0.28);
+  --accent-dim: rgba(14, 165, 233, 0.1);
+  --accent-1: #0ea5e9;
+  --accent-2: #3b82f6;
+  --accent-3: #6366f1;
+  --accent-gradient: linear-gradient(
+    118deg,
+    var(--accent-1) 0%,
+    var(--accent-2) 55%,
+    var(--accent-3) 100%
+  );
 
-  --border: #d8dbd9;
-  --border-subtle: rgba(0, 0, 0, 0.07);
-  --border-light: rgba(0, 0, 0, 0.05);
+  --border: rgba(15, 23, 42, 0.1);
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --border-light: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.16);
 
-  --glass-fill: rgba(255, 255, 255, 0.72);
-  --glass-fill-strong: rgba(255, 255, 255, 0.9);
-  --glass-border: rgba(10, 11, 12, 0.14);
-  --glass-border-hover: rgba(74, 101, 0, 0.5);
-  --glass-spec: rgba(255, 255, 255, 1);
-  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 30px -18px rgba(0, 0, 0, 0.35);
+  --glass-fill: rgba(255, 255, 255, 0.62);
+  --glass-fill-hover: rgba(255, 255, 255, 0.82);
+  --glass-fill-strong: rgba(255, 255, 255, 0.78);
+  --glass-fill-pill: rgba(255, 255, 255, 0.68);
+  --glass-fill-pill-hover: rgba(255, 255, 255, 0.92);
+  --glass-active-pill: rgba(14, 165, 233, 0.14);
+  --glass-active-ring: rgba(2, 132, 199, 0.28);
+  --glass-chip-bg: rgba(15, 23, 42, 0.045);
+  --glass-border: rgba(15, 23, 42, 0.1);
+  --glass-border-hover: rgba(2, 132, 199, 0.42);
+  --glass-spec: rgba(255, 255, 255, 0.95);
+  --glass-spec-soft: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 18px 38px -20px rgba(15, 23, 42, 0.22),
+    0 1px 0 0 rgba(15, 23, 42, 0.04);
+  --glass-shadow-lg: 0 34px 70px -28px rgba(15, 23, 42, 0.28);
+  --glass-refract: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0) 45%
+  );
+  --monogram-grad: linear-gradient(180deg, rgba(10, 18, 32, 0.92) 0%, rgba(14, 165, 233, 0.72) 100%);
 
-  --glow-strength: 0.22;
-  --portrait-fade: #15171c;
-  --preview-line: rgba(10, 11, 12, 0.16);
+  --mesh-1: rgba(14, 165, 233, 0.5);
+  --mesh-2: rgba(148, 163, 184, 0.42);
+  --mesh-3: rgba(16, 185, 129, 0.24);
+  --mesh-opacity: 0.75;
+  --grid-line: rgba(15, 23, 42, 0.05);
+  --preview-line: rgba(10, 18, 32, 0.16);
+  --portrait-fade: #10151f;
+  --console-bg: rgba(255, 255, 255, 0.72);
+  --console-chrome: rgba(15, 23, 42, 0.04);
 }
 
 *,
@@ -82,100 +167,258 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
+  scroll-padding-top: 108px;
   overflow-x: clip;
 }
 
 body {
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--bg);
   color: var(--text-primary);
-  font-family: var(--font-body), sans-serif;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 ::selection {
   background-color: var(--accent);
-  color: var(--accent-on);
+  color: var(--accent-ink);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 700;
 }
 
 @layer components {
   /* ---------------------------------------------------------------
-     GLASS PANELS — frosted surfaces used across every section
+     LIQUID GLASS SURFACE MATERIAL
      --------------------------------------------------------------- */
-  .glass-panel {
+  .liquid-glass {
     background-color: var(--glass-fill);
-    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    background-image: var(--glass-refract);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 0 var(--glass-spec), var(--glass-shadow);
+    transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease,
+      color 0.35s ease;
+  }
+
+  /* High-refraction panel: modals, consoles, featured cards */
+  .liquid-glass-deep {
+    background-color: var(--glass-fill-strong);
+    background-image: var(--glass-refract);
+    backdrop-filter: blur(34px) saturate(180%);
+    -webkit-backdrop-filter: blur(34px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 0 var(--glass-spec), var(--glass-shadow-lg);
+    transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  /* Inner module / diagram tile sitting inside a glass panel */
+  .liquid-glass-inset {
+    background-color: var(--glass-fill);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 0 var(--glass-spec-soft);
     transition: border-color 0.3s ease, background-color 0.3s ease,
       box-shadow 0.3s ease, transform 0.3s ease;
   }
 
-  .glass-panel-hover:hover {
-    border-color: var(--glass-border-hover);
-    background-color: var(--glass-fill-strong);
-    box-shadow: inset 0 1px 0 0 var(--glass-spec),
-      0 18px 50px -12px rgba(0, 0, 0, 0.65), 0 0 30px -18px var(--accent-glow);
-  }
-
-  .glass-deep {
-    background-color: var(--glass-fill-strong);
+  /* Floating pill control (tabs, toggles, secondary buttons) */
+  .liquid-glass-pill {
+    border-radius: 9999px;
+    background-color: var(--glass-fill-pill);
     backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border: 1px solid var(--glass-border);
-    box-shadow: inset 0 1px 0 0 var(--glass-spec), 0 30px 80px rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--border-light);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+    transition: background-color 0.3s ease, border-color 0.3s ease,
+      box-shadow 0.3s ease, transform 0.3s ease, color 0.3s ease;
+  }
+  .liquid-glass-pill:hover {
+    background-color: var(--glass-fill-pill-hover);
+    border-color: var(--glass-border-hover);
   }
 
-  .glass-chip {
-    background-color: var(--glass-fill);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
+  /* Luminous primary action — Tahoe gradient capsule */
+  .tahoe-btn {
+    border-radius: 9999px;
+    background-image: var(--accent-gradient);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+      0 14px 30px -12px var(--accent-glow);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.3s ease, filter 0.3s ease;
+  }
+  .tahoe-btn:hover {
+    transform: translateY(-2px);
+    filter: saturate(115%) brightness(1.06);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.6),
+      0 22px 44px -14px var(--accent-glow);
   }
 
-  /* Accent-tinted variant for the featured architecture card */
-  .glass-accent {
-    background-color: var(--accent-dim);
-    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
-    border: 1px solid var(--glass-border-hover);
-    box-shadow: inset 0 1px 0 0 var(--glass-spec), 0 0 40px -12px var(--accent-glow);
+  /* Hover behaviour for any glass surface */
+  .liquid-glass-hover:hover,
+  .liquid-glass:hover {
+    background-color: var(--glass-fill-hover);
+    border-color: var(--glass-border-hover);
+    box-shadow: inset 0 1px 0 0 var(--glass-spec), var(--glass-shadow-lg);
+  }
+
+  /* Specular rim: a single bright edge along the top-left arc */
+  .liquid-rim {
+    position: relative;
+    isolation: isolate;
+  }
+  .liquid-rim::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.06) 32%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.14) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.75;
+    transition: opacity 0.35s ease;
+  }
+  .liquid-rim:hover::before {
+    opacity: 1;
+  }
+
+  /* Gentle pointer lift used across card grids */
+  .hover-lift {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
   }
 
   /* ---------------------------------------------------------------
-     AMBIENT DEPTH — radial lime / emerald glows (decorative only)
+     TYPOGRAPHY TREATMENTS
      --------------------------------------------------------------- */
-  .ambient-glow {
-    position: absolute;
+  .tahoe-gradient-text {
+    background-image: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .tahoe-monogram {
+    background-image: var(--monogram-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-accent-safe {
+    color: var(--accent);
+  }
+
+  /* Small monospace telemetry tag */
+  .telemetry-tag {
+    font-family: var(--font-label), ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* ---------------------------------------------------------------
+     ATMOSPHERIC TAHOE BACKDROP
+     --------------------------------------------------------------- */
+  .tahoe-mesh {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
     pointer-events: none;
+    overflow: hidden;
+    background-color: var(--bg);
+    opacity: var(--mesh-opacity);
+    transition: opacity 0.45s ease, background-color 0.45s ease;
+  }
+
+  .tahoe-blob {
+    position: absolute;
     border-radius: 9999px;
-    filter: blur(64px);
-    opacity: var(--glow-strength);
-    z-index: 0;
+    filter: blur(96px);
+    will-change: transform;
   }
 
-  @media (min-width: 768px) {
-    .ambient-glow {
-      filter: blur(96px);
-    }
-  }
-
-  .ambient-glow-lime {
+  .tahoe-blob-cyan {
     background: radial-gradient(
       circle at center,
-      var(--accent) 0%,
-      rgba(212, 255, 0, 0.35) 45%,
+      var(--mesh-1) 0%,
+      rgba(14, 165, 233, 0.22) 42%,
+      transparent 72%
+    );
+  }
+  .tahoe-blob-cobalt {
+    background: radial-gradient(
+      circle at center,
+      var(--mesh-2) 0%,
+      rgba(59, 130, 246, 0.2) 44%,
+      transparent 74%
+    );
+  }
+  .tahoe-blob-emerald {
+    background: radial-gradient(
+      circle at center,
+      var(--mesh-3) 0%,
+      rgba(16, 185, 129, 0.16) 45%,
       transparent 72%
     );
   }
 
+  .ambient-glow {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 9999px;
+    filter: blur(96px);
+    opacity: 0.15;
+    z-index: 0;
+  }
+  .ambient-glow-cyan {
+    background: radial-gradient(
+      circle at center,
+      var(--accent-1) 0%,
+      rgba(14, 165, 233, 0.32) 45%,
+      transparent 72%
+    );
+  }
+  .ambient-glow-cobalt {
+    background: radial-gradient(
+      circle at center,
+      var(--accent-2) 0%,
+      rgba(59, 130, 246, 0.28) 45%,
+      transparent 72%
+    );
+  }
   .ambient-glow-emerald {
     background: radial-gradient(
       circle at center,
@@ -186,113 +429,146 @@ body {
   }
 
   /* ---------------------------------------------------------------
-     TEXT ACCENTS (theme-safe)
+     LEGACY MATERIAL ALIASES
+     Older class names resolve onto the Tahoe glass tokens so every
+     surface stays consistent through the migration.
      --------------------------------------------------------------- */
-  .text-accent-safe {
-    color: var(--accent);
+  .glass-panel {
+    background-color: var(--glass-fill);
+    background-image: var(--glass-refract);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 0 var(--glass-spec), var(--glass-shadow);
+    transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
   }
-
-  [data-theme="light"] .text-accent-safe {
-    color: var(--accent-ink);
-  }
-
-  .border-accent-safe {
+  .glass-panel-hover:hover {
+    background-color: var(--glass-fill-hover);
     border-color: var(--glass-border-hover);
+    box-shadow: inset 0 1px 0 0 var(--glass-spec), var(--glass-shadow-lg);
+  }
+  .glass-deep {
+    background-color: var(--glass-fill-strong);
+    background-image: var(--glass-refract);
+    backdrop-filter: blur(34px) saturate(180%);
+    -webkit-backdrop-filter: blur(34px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 0 var(--glass-spec), var(--glass-shadow-lg);
+    transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .glass-chip {
+    border-radius: 9999px;
+    background-color: var(--glass-fill-pill);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--border-light);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+  .glass-chip:hover {
+    background-color: var(--glass-fill-pill-hover);
+    border-color: var(--glass-border-hover);
+  }
+  .glass-accent {
+    background-color: var(--accent-dim);
+    border: 1px solid var(--glass-border-hover);
+    backdrop-filter: blur(26px) saturate(170%);
+    -webkit-backdrop-filter: blur(26px) saturate(170%);
+    box-shadow: inset 0 1px 0 0 var(--glass-spec),
+      0 0 46px -14px var(--accent-glow);
   }
 }
 
 /* ==================================================================
-   SWISS TECHNICAL GRID BACKDROPS
+   SUBTLE TECHNICAL BACKDROPS
    ================================================================== */
 .bg-tech-grid {
-  background-image: linear-gradient(var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 .bg-tech-grid-sm {
-  background-image: linear-gradient(var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 28px 28px;
-}
-
-/* Fine hairline rules used on technical rails */
-.bg-technical-lines {
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--border-subtle) 0,
-    var(--border-subtle) 1px,
-    transparent 1px,
-    transparent 80px
-  );
-}
-
-/* ==================================================================
-   HEADLINE TREATMENTS
-   ================================================================== */
-.headline-innovate {
-  color: var(--accent);
-  text-shadow: 0 0 40px rgba(212, 255, 0, 0.35);
-}
-
-[data-theme="light"] .headline-innovate {
-  color: #0a0b0c;
-  background-color: var(--accent);
-  padding: 0 12px;
-  border-radius: 4px;
-  display: inline-block;
-  text-shadow: none;
-  box-shadow: 0 4px 18px rgba(212, 255, 0, 0.45);
-}
-
-.hero-innovate {
-  color: var(--accent);
-  transition: all 0.25s ease;
-}
-
-[data-theme="light"] .hero-innovate {
-  color: #0a0b0c;
-  background-color: #d4ff00;
-  padding: 0 0.22em;
-  border-radius: 4px;
-  display: inline-block;
-  box-shadow: 0 2px 12px rgba(212, 255, 0, 0.45);
 }
 
 /* ==================================================================
    PORTRAIT STAGE
+   The source portrait is a dark studio cutout, so it keeps a photographic
+   plate in both themes; the bottom vignette uses --portrait-fade so the
+   subject dissolves into the ID card with no hard cutoff.
    ================================================================== */
-/* PORTRAIT STAGE
-   The source portrait is a dark studio cutout, so it is presented on a
-   photographic dark plate in BOTH themes — this keeps the subject legible
-   against the light page and avoids blend/mask fragility. Luminance and
-   desaturation are handled by utility classes on the <Image> itself
-   (grayscale contrast-125 brightness-150 -> group-hover:grayscale-0).
-   --portrait-fade matches the plate's bottom colour so the portrait
-   dissolves into the card with no hard cutoff. */
 .portrait-stage {
-  background: linear-gradient(170deg, #14151a 0%, #0a0a0d 68%, #09090b 100%);
+  background: radial-gradient(
+      circle at 50% 18%,
+      rgba(56, 189, 248, 0.16) 0%,
+      transparent 58%
+    ),
+    linear-gradient(170deg, #141a26 0%, #0a0e16 66%, #080b12 100%);
 }
 
 [data-theme="light"] .portrait-stage {
-  background: linear-gradient(170deg, #1c1f26 0%, #15171c 100%) !important;
+  background: radial-gradient(
+      circle at 50% 18%,
+      rgba(14, 165, 233, 0.22) 0%,
+      transparent 60%
+    ),
+    linear-gradient(170deg, #1b2130 0%, #10151f 100%);
 }
 
 [data-theme="light"] .portrait-stage img {
-  filter: grayscale(1) contrast(1.18) brightness(1.62) !important;
+  filter: grayscale(1) contrast(1.08) brightness(1.55) saturate(0.9);
 }
 
 [data-theme="light"] .group:hover .portrait-stage img {
-  filter: grayscale(0) contrast(1.02) brightness(1.5) !important;
-}
-
-[data-theme="light"] .portrait-stage-bg {
-  background: radial-gradient(circle at 50% 35%, #23262e 0%, #15171c 100%) !important;
+  filter: grayscale(0) contrast(1.02) brightness(1.28);
 }
 
 /* ==================================================================
    ANIMATIONS
    ================================================================== */
+@keyframes meshDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 4%, 0) scale(1.12);
+  }
+}
+@keyframes meshDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-7%, 5%, 0) scale(0.95);
+  }
+}
+@keyframes meshDriftC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+  50% {
+    transform: translate3d(4%, -6%, 0) scale(1.14);
+  }
+}
+
+.tahoe-drift-a {
+  animation: meshDriftA 34s ease-in-out infinite;
+}
+.tahoe-drift-b {
+  animation: meshDriftB 46s ease-in-out infinite;
+}
+.tahoe-drift-c {
+  animation: meshDriftC 58s ease-in-out infinite;
+}
+
 @keyframes pulseGlow {
   0%,
   100% {
@@ -301,12 +577,11 @@ body {
   }
   50% {
     transform: scale(1.35);
-    opacity: 0.55;
+    opacity: 0.5;
   }
 }
-
 .animate-pulse-glow {
-  animation: pulseGlow 2.2s infinite ease-in-out;
+  animation: pulseGlow 2.4s infinite ease-in-out;
 }
 
 @keyframes scrollWheelPulse {
@@ -323,12 +598,11 @@ body {
     opacity: 0;
   }
 }
-
 .animate-scroll-wheel {
-  animation: scrollWheelPulse 1.8s infinite ease-in-out;
+  animation: scrollWheelPulse 1.9s infinite ease-in-out;
 }
 
-/* Slow signal sweep across the featured architecture card */
+/* Slow specular sweep across a featured panel */
 @keyframes signalSweep {
   0% {
     transform: translateY(-110%);
@@ -338,13 +612,12 @@ body {
     opacity: 1;
   }
   100% {
-    transform: translateY(210%);
+    transform: translateY(220%);
     opacity: 0;
   }
 }
-
 .animate-signal-sweep {
-  animation: signalSweep 4.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  animation: signalSweep 5.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Flowing dash along topology / connector links */
@@ -353,10 +626,23 @@ body {
     stroke-dashoffset: -24;
   }
 }
-
 .animate-dash-flow {
   stroke-dasharray: 6 6;
-  animation: dashFlow 1.2s linear infinite;
+  animation: dashFlow 1.4s linear infinite;
+}
+
+/* Shimmer used on the luminous CTA */
+@keyframes sheenSlide {
+  0% {
+    transform: translateX(-120%);
+  }
+  60%,
+  100% {
+    transform: translateX(220%);
+  }
+}
+.animate-sheen {
+  animation: sheenSlide 4.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -364,6 +650,10 @@ body {
   .animate-scroll-wheel,
   .animate-signal-sweep,
   .animate-dash-flow,
+  .animate-sheen,
+  .tahoe-drift-a,
+  .tahoe-drift-b,
+  .tahoe-drift-c,
   .animate-bounce,
   .animate-ping,
   .animate-pulse {
@@ -379,72 +669,49 @@ body {
    SCROLLBAR
    ================================================================== */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 4px;
+  background: var(--accent-2);
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--accent-1);
+  background-clip: content-box;
 }
 
 /* ==================================================================
-   NAV BACKDROP ON SCROLL
+   FOCUS RING
    ================================================================== */
-.nav-scrolled {
-  background-color: rgba(9, 9, 11, 0.72);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-}
-
-[data-theme="light"] .nav-scrolled {
-  background-color: rgba(247, 247, 244, 0.86);
-}
-
-/* ==================================================================
-   LIGHT-MODE CONTRAST GUARDS
-   Acid lime fails contrast as text on a white page, so accent text,
-   hovers and placeholder colours are swapped to deep olive ink.
-   ================================================================== */
-[data-theme="light"] .text-accent {
-  color: #4a6500 !important;
-}
-
-[data-theme="light"] a.hover\:text-accent:hover,
-[data-theme="light"] button.hover\:text-accent:hover {
-  color: #4a6500 !important;
-}
-
-[data-theme="light"] .group:hover .group-hover\:text-accent {
-  color: #4a6500 !important;
-}
-
-[data-theme="light"] .placeholder\:placeholder-text-\[var\(--accent\)\]::placeholder {
-  color: #6b8f00 !important;
-}
-
-/* Lime-filled controls keep black ink in both themes */
-[data-theme="light"] .bg-accent {
-  color: #0a0b0c;
-}
-
-/* Focus ring — visible on obsidian and paper */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 10px;
 }
 
-/* Horizontal-overflow safety net for wide technical blocks */
+/* ==================================================================
+   UTILITIES
+   ================================================================== */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Frosted overlay used by dialogs / mobile drawer */
+.glass-scrim {
+  background-color: rgba(6, 8, 13, 0.6);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+[data-theme="light"] .glass-scrim {
+  background-color: rgba(226, 232, 240, 0.62);
 }

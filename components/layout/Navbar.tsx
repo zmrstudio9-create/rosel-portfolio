@@ -1,180 +1,248 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { useTheme } from "@/components/providers/ThemeProvider";
-import { Sun, Moon, ArrowUpRight, Menu, X } from "lucide-react";
 import { ROZEL_CONFIG, SECTION_LINKS } from "@/data/config";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 
-/** Navbar indices come from the same map every section eyebrow renders. */
+/** Dock indices come from the same map every section eyebrow renders. */
 const NAV_LINKS = SECTION_LINKS.map((s) => ({
-  href: `#${s.id}`,
+  id: s.id,
+  href: `/#${s.id}`,
   label: s.label,
   num: s.num,
 }));
 
+const spring = { type: "spring" as const, stiffness: 420, damping: 34, mass: 0.7 };
+const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
+
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
+  const progress = useSpring(useScroll().scrollYProgress, { stiffness: 180, damping: 30, mass: 0.4 });
 
   useEffect(() => {
-    const sectionIds = NAV_LINKS.map((link) => link.href.substring(1));
+    const ids = NAV_LINKS.map((link) => link.id);
 
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
 
       let current = "";
-      for (const id of sectionIds) {
+      for (const id of ids) {
         const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 200) current = id;
+        if (el && el.getBoundingClientRect().top <= 220) current = id;
       }
       setActiveSection(current);
     };
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [mobileMenuOpen]);
+  }, [menuOpen]);
+
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "nav-scrolled border-b border-white/10 shadow-[0_10px_40px_-24px_rgba(0,0,0,0.9)]"
-          : "bg-transparent border-b border-transparent"
-      }`}
-    >
-      <div className="max-w-shell mx-auto px-5 sm:px-8 lg:px-12 h-[76px] flex items-center justify-between gap-6">
-        {/* Brand */}
-        <Link href="#home" className="flex items-center gap-3 group">
-          <div className="relative w-10 h-10 rounded glass-panel glass-panel-hover flex items-center justify-center">
-            <span className="font-label font-bold text-sm tracking-tight text-text-primary">
+    <>
+      {/* Tahoe scroll progress hairline */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progress }}
+        className="fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-[image:var(--accent-gradient)]"
+      />
+
+      {/* ---------------------------------------------------------- */}
+      {/* Floating Liquid Glass dock                                  */}
+      {/* ---------------------------------------------------------- */}
+      <header
+        className={`fixed top-4 left-1/2 z-50 w-[min(calc(100%-1.5rem),64rem)] -translate-x-1/2 transition-[transform,box-shadow,background-color] duration-500 ease-out ${
+          scrolled ? "scale-[0.985]" : "scale-1"
+        }`}
+      >
+        <div className="liquid-glass-deep liquid-rim flex items-center gap-2 rounded-full px-3 py-2.5 sm:px-4 sm:gap-3">
+          {/* Brand */}
+          <Link
+            href="/#home"
+            onClick={closeMenu}
+            className="group flex shrink-0 items-center gap-2.5 rounded-full py-0.5 pr-1 pl-0.5"
+            aria-label={`${ROZEL_CONFIG.name} — back to top`}
+          >
+            <span className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-full bg-[image:var(--accent-gradient)] text-[11px] font-extrabold tracking-tight text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.5)]">
               {ROZEL_CONFIG.monogram}
+              <span className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                <span className="absolute -inset-y-4 left-0 w-6 rotate-12 bg-white/40 blur-[6px] animate-sheen" />
+              </span>
             </span>
-            <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-display font-extrabold text-base tracking-wider text-text-primary">
-              {ROZEL_CONFIG.name}
+            <span className="hidden min-w-0 flex-col leading-none whitespace-nowrap xl:flex">
+              <span className="text-[13px] font-bold tracking-tight text-text-primary">
+                {ROZEL_CONFIG.name}
+              </span>
+              <span className="mt-1 font-label text-[9px] uppercase tracking-[0.16em] text-text-secondary">
+                {ROZEL_CONFIG.roleShort}
+              </span>
             </span>
-            <span className="font-label text-[9px] font-semibold tracking-widest text-text-secondary uppercase">
-              {ROZEL_CONFIG.roleShort}
-            </span>
-          </div>
-        </Link>
+          </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-1" aria-label="Main navigation">
-          {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.href.substring(1);
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                aria-current={isActive ? "true" : undefined}
-                className={`relative py-2 px-2.5 flex items-baseline gap-1.5 font-label text-xs font-semibold uppercase tracking-wider transition-colors hover:text-text-primary ${
-                  isActive ? "text-text-primary" : "text-text-secondary"
-                }`}
-              >
-                <span className="text-[9px] font-mono text-accent font-bold tabular-nums">
-                  {link.num}
-                </span>
-                <span>{link.label}</span>
-                <span
-                  aria-hidden="true"
-                  className={`absolute bottom-0 left-2.5 right-2.5 h-0.5 bg-accent transition-transform duration-300 origin-left ${
-                    isActive ? "scale-x-100" : "scale-x-0"
-                  }`}
-                />
-              </a>
-            );
-          })}
-        </nav>
+          <span aria-hidden="true" className="hidden h-6 w-px bg-[var(--border-strong)] xl:block" />
 
-        {/* Actions */}
-        <div className="flex items-center gap-3">
-          <button
-            onClick={toggleTheme}
-            className="w-10 h-10 rounded glass-panel glass-panel-hover flex items-center justify-center text-text-primary"
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          {/* Desktop navigation with a shared sliding glass highlight */}
+          <nav
+            className="hidden flex-1 items-center gap-0.5 lg:flex"
+            aria-label="Main navigation"
           >
-            {theme === "dark" ? (
-              <Sun size={17} strokeWidth={1.8} />
-            ) : (
-              <Moon size={17} strokeWidth={1.8} />
-            )}
-          </button>
-
-          <a
-            href="#contact"
-            className="hidden sm:inline-flex items-center gap-2 h-10 px-4 rounded glass-panel glass-panel-hover text-text-primary hover:bg-accent hover:text-black font-label text-xs font-bold uppercase tracking-wider transition-all duration-200 group"
-          >
-            <span>Let&apos;s Talk</span>
-            <ArrowUpRight
-              size={14}
-              className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </a>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden w-10 h-10 rounded glass-panel glass-panel-hover flex items-center justify-center text-text-primary"
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="xl:hidden fixed inset-x-0 top-[76px] bottom-0 bg-background/95 backdrop-blur-2xl border-t border-border p-6 flex flex-col justify-between overflow-y-auto">
-          <div className="flex flex-col gap-2">
             {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
+              const isActive = activeSection === link.id;
               return (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`py-3.5 border-b border-border flex items-baseline gap-3 text-2xl font-display font-bold uppercase tracking-tight transition-colors ${
-                    isActive ? "text-accent" : "text-text-primary hover:text-accent"
+                  aria-current={isActive ? "true" : undefined}
+                  className={`relative flex items-center gap-1.5 rounded-full px-2 py-2 text-[13px] font-medium tracking-tight transition-colors duration-300 ${
+                    isActive
+                      ? "text-text-primary"
+                      : "text-text-secondary hover:text-text-primary"
                   }`}
                 >
-                  <span className="font-mono text-xs text-accent font-bold tabular-nums">
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNavPill"
+                      transition={spring}
+                      className="absolute inset-0 rounded-full bg-[var(--glass-active-pill)] shadow-[inset_0_1px_0_0_var(--glass-spec)] ring-1 ring-[var(--glass-active-ring)]"
+                    />
+                  )}
+                  <span className="relative font-label text-[9px] font-bold tabular-nums text-accent">
                     {link.num}
                   </span>
-                  <span>{link.label}</span>
-                </a>
+                  <span className="relative">{link.label}</span>
+                </Link>
               );
             })}
-          </div>
+          </nav>
 
-          <div className="pt-6 pb-8">
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full h-12 rounded bg-accent text-black font-label text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2"
+          {/* Actions */}
+          <div className="ml-auto flex items-center gap-2 lg:ml-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="liquid-glass-pill grid h-9 w-9 place-items-center text-text-primary"
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={theme}
+                  initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 90, scale: 0.6 }}
+                  transition={{ duration: 0.22 }}
+                  className="grid place-items-center"
+                >
+                  {theme === "dark" ? (
+                    <Sun size={16} strokeWidth={1.9} />
+                  ) : (
+                    <Moon size={16} strokeWidth={1.9} />
+                  )}
+                </motion.span>
+              </AnimatePresence>
+            </button>
+
+            <Link
+              href="/#contact"
+              className="tahoe-btn hidden h-9 items-center gap-1.5 whitespace-nowrap px-4 text-[12px] font-semibold tracking-tight md:inline-flex"
             >
               <span>Let&apos;s Talk</span>
-              <ArrowUpRight size={16} />
-            </a>
-            <p className="mt-4 text-center text-[10px] font-label uppercase tracking-widest text-text-secondary">
-              {ROZEL_CONFIG.locationShort} · {ROZEL_CONFIG.coordinates}
-            </p>
+              <ArrowUpRight size={14} />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              className="liquid-glass-pill grid h-9 w-9 place-items-center text-text-primary lg:hidden"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={17} /> : <Menu size={17} />}
+            </button>
           </div>
         </div>
-      )}
-    </header>
+      </header>
+
+      {/* ---------------------------------------------------------- */}
+      {/* Mobile glass sheet                                          */}
+      {/* ---------------------------------------------------------- */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="glass-scrim fixed inset-0 z-40 lg:hidden"
+            onClick={closeMenu}
+          >
+            <motion.nav
+              initial={{ y: -16, opacity: 0, scale: 0.97 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: -16, opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.3, ease: EASE }}
+              onClick={(event) => event.stopPropagation()}
+              className="liquid-glass-deep mx-3 mt-[5.25rem] flex flex-col gap-1.5 rounded-[28px] p-4"
+              aria-label="Mobile navigation"
+            >
+              {NAV_LINKS.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={closeMenu}
+                    className={`flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-base font-medium tracking-tight transition-colors ${
+                      isActive
+                        ? "bg-[var(--glass-active-pill)] text-text-primary ring-1 ring-[var(--glass-active-ring)]"
+                        : "text-text-secondary hover:bg-[var(--glass-chip-bg)] hover:text-text-primary"
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="font-label text-[10px] font-bold tabular-nums text-accent">
+                        {link.num}
+                      </span>
+                      <span>{link.label}</span>
+                    </span>
+                    <ArrowUpRight size={15} className="opacity-50" />
+                  </Link>
+                );
+              })}
+
+              <Link
+                href="/#contact"
+                onClick={closeMenu}
+                className="tahoe-btn mt-2 flex h-12 items-center justify-center gap-2 text-[13px] font-semibold"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight size={15} />
+              </Link>
+
+              <p className="mt-3 text-center font-label text-[10px] uppercase tracking-[0.16em] text-text-secondary">
+                {ROZEL_CONFIG.locationShort} · {ROZEL_CONFIG.coordinates}
+              </p>
+            </motion.nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

@@ -15,13 +15,26 @@ export const ROZEL_CONFIG = {
   title: "Creative Technologist — Graphic Designer, AI & Web Engineer, Network Administrator",
   roleShort: "Creative Technologist",
   roleLines: [
-    "Graphic Designer",
-    "AI & Web Engineer",
-    "Network Administrator",
+    "Creative Design",
+    "AI Engineering",
+    "Web Development",
+    "IT Infrastructure",
   ] as const,
-  headline: ["I DESIGN.", "I BUILD.", "I INNOVATE."],
+  /** Split headline — rendered as two gradient lines in the hero. */
+  headline: ["Designing Visual Systems.", "Engineering Intelligent Software."],
   description:
     "Creative technologist working across four disciplines — visual identity and print production, local AI inference tooling, Next.js and Telegram web ecosystems, and MikroTik / Windows Server infrastructure.",
+
+  /* --- Hero copy ---------------------------------------------------- */
+  heroSubcopy:
+    "Brand systems, press production and motion on one side; ONNX-powered desktop AI, Next.js products and RouterOS / Active Directory infrastructure on the other — designed and shipped by the same person.",
+  /** Four pillars listed under the hero subcopy. */
+  practicePillars: [
+    { label: "Creative Design", note: "Brand · Print · Motion" },
+    { label: "AI Engineering", note: "ONNX · PyQt6 · TTS" },
+    { label: "Web Development", note: "Next.js · Telegram" },
+    { label: "IT Infrastructure", note: "RouterOS · AD DS" },
+  ] as const,
 
   /* --- Contact ----------------------------------------------------- */
   email: "rozelpo@gmail.com",
@@ -43,12 +56,19 @@ export const ROZEL_CONFIG = {
   coordinates: "13.3633° N, 103.8564° E",
 
   /* --- Status / meta ----------------------------------------------- */
-  status: "Available for work",
+  status: "Available for Work",
   ref: "RZ-2026 // v3.0",
   resumeUrl: "",
 } as const;
 
-/** Ordered list of the seven numbered sections shown in the navbar. */
+/** Ordered list of the seven numbered sections shown in the navbar. *//**
+ * Hero status pill text, composed from the single source of truth above:
+ * "Available for Work • Siem Reap, Cambodia (13.3633° N, 103.8564° E)"
+ */
+export function statusPillText(): string {
+  return `${ROZEL_CONFIG.status} • ${ROZEL_CONFIG.location} (${ROZEL_CONFIG.coordinates})`;
+}
+
 export interface SectionLink {
   /** DOM id of the section element */
   id: string;

@@ -1,22 +1,23 @@
 import { ExpertiseArea } from "@/types";
 
 /**
- * The four core disciplines. `id` is used for icon lookup in
- * components/sections/Expertise.tsx — keep them in sync.
+ * The four core pillars of section 02.
+ * `id` is used for icon + toolchain lookup in components/sections/Expertise.tsx —
+ * keep them in sync.
  */
 export const EXPERTISE_AREAS: ExpertiseArea[] = [
   {
     id: "creative-design",
     index: "01",
     symbol: "✦",
-    title: "Creative Design & Visual Systems",
+    title: "Creative Design & Brand Systems",
     description:
-      "Brand identity systems rooted in Khmer visual language, taken from first sketch through press-ready production and motion.",
+      "Identity systems rooted in Khmer visual language, taken from the first sketch through press-ready production and motion.",
     skills: [
       "Brand Identity & Khmer Kbach Monograms",
       "Commercial Posters & Print Prepress",
       "Motion Graphics & Video Localization",
-      "UI/UX Design Systems",
+      "Photo Retouching & Colour Grading",
     ],
     highlight: true,
   },
@@ -24,15 +25,15 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     id: "ai-engineering",
     index: "02",
     symbol: "AI",
-    title: "AI Engineering & Desktop Tools",
+    title: "AI Engineering & Desktop Apps",
     description:
       "Local-first inference engines packaged as real desktop software — GPU-accelerated, offline-capable, no per-call API billing.",
     skills: [
-      "Local ONNX Runtime Inference (CUDA/DirectML)",
+      "Local ONNX Runtime Inference (CUDA / DirectML)",
       "Python & PyQt6 Desktop Studios",
       "UVR MDX-Net Vocal Separation",
       "Speaker Diarization (CAM++ / ERes2NetV2)",
-      "Multi-Provider Neural TTS (Edge-TTS & VoxCPM2)",
+      "Neural TTS (Edge-TTS & VoxCPM2)",
     ],
   },
   {
@@ -45,8 +46,8 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     skills: [
       "Next.js 15 & TypeScript Applications",
       "Tailwind CSS & Serverless PWAs",
-      "Telegram Mini Apps & Automated Bots",
-      "Supabase, Google Apps Script & Bakong KHQR Workflows",
+      "Telegram Mini Apps & Bots",
+      "Supabase, Google Apps Script & Bakong KHQR Payment Integrations",
     ],
   },
   {
@@ -57,18 +58,18 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     description:
       "Production routing and directory services for real small-enterprise networks — configured, documented and monitored.",
     skills: [
-      "MikroTik RouterOS: PPPoE, VLAN, L2TP, Queues, Firewall",
-      "Windows Server 2019: AD DS & Domain Controller",
+      "MikroTik RouterOS: PPPoE Server, VLANs, L2TP VPN, QoS Queues, Firewall",
+      "Windows Server 2019: Active Directory, Domain Controller, GPO",
       "Centralized User & Data Management",
       "Hardware & Mobile Firmware Diagnostics",
     ],
   },
 ];
 
-/** Tooling badge list rendered under the expertise grid. */
+/** Tooling chips rendered inside each expertise pillar. */
 export const EXPERTISE_TOOLCHAIN: Record<string, string[]> = {
   "creative-design": ["Photoshop", "Illustrator", "After Effects", "Lightroom"],
-  "ai-engineering": ["ONNX Runtime", "Python", "PyQt6", "CUDA", "DirectML"],
-  "web-development": ["Next.js 15", "TypeScript", "Tailwind CSS", "Supabase", "Vercel"],
+  "ai-engineering": ["ONNX Runtime", "PyQt6", "CUDA", "DirectML", "FFmpeg"],
+  "web-development": ["Next.js 15", "TypeScript", "Tailwind CSS", "Supabase", "Bakong KHQR"],
   "networking-it": ["RouterOS", "WinBox", "Windows Server 2019", "AD DS", "GPO"],
 };

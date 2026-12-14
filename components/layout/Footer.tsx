@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ROZEL_CONFIG, SECTION_LINKS } from "@/data/config";
 import { ArrowUpRight, Github, Mail } from "lucide-react";
@@ -36,60 +36,64 @@ export function Footer() {
   ].filter((link) => Boolean(link.href));
 
   return (
-    <footer className="py-12 border-t border-border bg-background text-text-secondary font-label text-xs">
-      <div className="max-w-shell mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+    <footer className="relative border-t border-[var(--border-subtle)] py-12">
+      <div className="mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-3">
           {/* Brand */}
-          <Link href="#home" className="flex items-center gap-3 w-fit group">
-            <div className="w-9 h-9 rounded bg-accent text-black font-label font-bold text-xs flex items-center justify-center">
+          <Link href="/#home" className="group flex w-fit items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-[image:var(--accent-gradient)] text-[12px] font-extrabold tracking-tight text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.45)]">
               {ROZEL_CONFIG.monogram}
-            </div>
-            <div>
-              <strong className="block text-text-primary font-display font-bold tracking-wide">
+            </span>
+            <span className="flex flex-col leading-tight">
+              <strong className="text-[15px] font-bold tracking-tight text-text-primary">
                 {ROZEL_CONFIG.name}
               </strong>
-              <small className="block text-[9px] uppercase tracking-wider text-text-secondary">
+              <small className="font-label text-[10px] uppercase tracking-[0.14em] text-text-secondary">
                 {ROZEL_CONFIG.roleShort}
               </small>
-            </div>
+            </span>
           </Link>
 
-          {/* Social / contact */}
-          <div className="flex items-center gap-5 md:justify-center flex-wrap">
+          {/* Social */}
+          <div className="flex flex-wrap items-center justify-start gap-2.5 md:justify-center">
             {socialLinks.map(({ label, href, icon: Icon }) => (
               <a
                 key={label}
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 hover:text-accent transition-colors uppercase font-bold"
+                className="liquid-glass-pill flex items-center gap-2 px-4 py-2 text-[12.5px] font-medium tracking-tight text-text-secondary transition-colors hover:text-text-primary"
               >
-                <Icon size={13} />
+                <Icon size={14} />
                 <span>{label}</span>
               </a>
             ))}
           </div>
 
           {/* Local time & copyright */}
-          <div className="flex flex-col sm:flex-row md:justify-end gap-3 sm:gap-6 text-[10px] uppercase tracking-wider">
-            <span className="tabular-nums">{time || `Siem Reap · ${ROZEL_CONFIG.utcLabel}`}</span>
-            <span>© {currentYear} {ROZEL_CONFIG.shortName}</span>
+          <div className="flex flex-col gap-1.5 text-[12px] text-text-secondary md:items-end">
+            <span className="font-label tabular-nums">
+              {time || `Siem Reap · ${ROZEL_CONFIG.utcLabel}`}
+            </span>
+            <span>© {currentYear} {ROZEL_CONFIG.shortName}. All work verified.</span>
           </div>
         </div>
 
-        {/* Section index rail — mirrors the navbar numbering */}
-        <div className="mt-10 pt-6 border-t border-border flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-wider">
+        {/* Section index rail — mirrors the dock numbering exactly */}
+        <div className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-2 border-t border-[var(--border)] pt-6">
           {SECTION_LINKS.map((section) => (
-            <a
+            <Link
               key={section.id}
-              href={`#${section.id}`}
-              className="flex items-center gap-1.5 text-text-secondary hover:text-accent transition-colors"
+              href={`/#${section.id}`}
+              className="flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--glass-chip-bg)] px-3 py-1.5 text-[12px] text-text-secondary transition-colors hover:border-[var(--glass-border-hover)] hover:text-text-primary"
             >
-              <span className="font-mono text-accent font-bold tabular-nums">{section.num}</span>
+              <span className="font-label text-[10px] font-bold tabular-nums text-accent">
+                {section.num}
+              </span>
               <span>{section.label}</span>
-            </a>
+            </Link>
           ))}
-          <span className="ml-auto font-mono text-text-secondary normal-case tracking-normal">
+          <span className="ml-auto font-label text-[11px] tabular-nums text-text-secondary">
             {ROZEL_CONFIG.coordinates}
           </span>
         </div>

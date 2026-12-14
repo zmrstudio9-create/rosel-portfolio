@@ -63,12 +63,10 @@ export interface ExpertiseArea {
 }
 
 export type DesignCategory =
-  | "Logo Design"
   | "Brand Identity"
-  | "Concept Design"
+  | "UI/UX"
   | "Posters"
-  | "Brochures"
-  | "UI/UX Design";
+  | "Print & Brochures";
 
 export interface DesignItem {
   id: string;
@@ -80,7 +78,7 @@ export interface DesignItem {
   accent?: string;
   /** Two-letter typographic mark used by the SVG fallback preview */
   monogram: string;
-  /** Optional thumbnail under /public/images/design — falls back to SVG when missing */
+  /** Optional thumbnail under /public/images/design — falls back to the generated liquid glass proof when missing */
   image?: string;
   /** Seed for the generated geometric fallback composition */
   variant: "grid" | "arc" | "wave" | "stack" | "node" | "print";

@@ -1,118 +1,143 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { GitHubRepo } from "@/types";
+import { motion } from "framer-motion";
+import type { GitHubRepo } from "@/types";
 import { GITHUB_FALLBACK_REPOS } from "@/lib/github";
 import { ROZEL_CONFIG } from "@/data/config";
-import { Github, Star, GitFork, ArrowUpRight, Radio } from "lucide-react";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ArrowUpRight, GitFork, Github, Radio, Star } from "lucide-react";
 
 export function GitHubShowcase() {
   const [repos, setRepos] = useState<GitHubRepo[]>(GITHUB_FALLBACK_REPOS);
-  const [statusMessage, setStatusMessage] = useState<string>("Synchronizing with GitHub...");
+  const [statusMessage, setStatusMessage] = useState<string>("Synchronizing with GitHub…");
   const [isFallback, setIsFallback] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
+    let cancelled = false;
+
     async function loadRepos() {
       try {
         const res = await fetch("/api/github");
         if (!res.ok) throw new Error("API route returned error");
         const data = await res.json();
+        if (cancelled) return;
         setRepos(data.repos);
         setStatusMessage(data.message);
         setIsFallback(data.isFallback);
-      } catch (err) {
+      } catch {
+        if (cancelled) return;
         setRepos(GITHUB_FALLBACK_REPOS);
         setStatusMessage("Local fallback data · GitHub is temporarily unavailable");
         setIsFallback(true);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }
 
     loadRepos();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
-    <section id="github" className="py-16 sm:py-24 lg:py-28 border-t border-border">
-      <div className="max-w-shell mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <span className="flex items-center gap-2.5 font-label text-[11px] font-semibold uppercase tracking-[0.22em] text-text-secondary mb-5">
-              <Github size={13} className="text-accent" />
-              <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
-              <span>Open Source</span>
-            </span>
-            <h2 className="font-display font-bold text-4xl sm:text-5xl uppercase tracking-[-0.04em] leading-[1.02] text-text-primary">
-              Latest from<br />
-              <span className="text-accent">GitHub.</span>
-            </h2>
-          </div>
-          <p className="max-w-md text-text-secondary text-base leading-relaxed">
-            Public repositories synchronize directly via the GitHub API with local edge fallbacks for resilience.
-          </p>
-        </div>
+    <section
+      id="github"
+      className="relative overflow-x-clip border-t border-[var(--border-subtle)] py-20 sm:py-24 lg:py-28"
+    >
+      <div
+        aria-hidden="true"
+        className="ambient-glow ambient-glow-cobalt pointer-events-none blur-3xl h-[440px] w-[440px] left-[-8%] top-[20%] opacity-15"
+      />
 
-        {/* Status Bar */}
-        <div className="flex items-center justify-between flex-wrap gap-3 pb-4 mb-8 border-b border-border text-[10px] font-mono uppercase tracking-widest text-text-secondary">
+      <div className="relative z-10 mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
+        <SectionHeading
+          id="github"
+          eyebrowLabel="Open Source"
+          title={
+            <>
+              Latest from{" "}
+              <span className="tahoe-gradient-text">GitHub.</span>
+            </>
+          }
+          lead="Public repositories synchronize through the GitHub API with one-hour ISR caching and a local edge fallback for resilience."
+        />
+
+        {/* Status rail */}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-full border border-[var(--glass-border)] bg-[var(--glass-fill)] px-5 py-3 text-[12px] backdrop-blur-xl backdrop-saturate-150">
           <a
             href={ROZEL_CONFIG.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-text-primary hover:text-accent font-bold transition-colors"
+            className="flex items-center gap-2 font-semibold tracking-tight text-text-primary transition-colors hover:text-accent"
           >
-            <Github size={14} />
-            <span>@{ROZEL_CONFIG.githubUsername}</span>
+            <Github size={15} className="text-accent" />
+            <span className="font-label">@{ROZEL_CONFIG.githubUsername}</span>
+            <ArrowUpRight size={13} className="text-text-secondary" />
           </a>
 
-          <div className="flex items-center gap-2">
-            <Radio size={12} className={isFallback ? "text-text-secondary" : "text-accent animate-pulse"} />
-            <span>{loading ? "Synchronizing..." : statusMessage}</span>
+          <div className="flex items-center gap-2 font-label text-[11px] uppercase tracking-[0.12em] text-text-secondary">
+            <Radio size={13} className={isFallback ? "text-text-secondary" : "animate-pulse text-emerald-400"} />
+            <span>{loading ? "Synchronizing…" : statusMessage}</span>
           </div>
         </div>
 
-        {/* Repositories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {repos.map((repo) => (
-            <article
+        {/* Repository cards */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {repos.map((repo, idx) => (
+            <motion.article
               key={repo.name}
-              className="p-6 rounded glass-panel glass-panel-hover flex flex-col justify-between group"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              className="liquid-glass hover-lift group flex flex-col justify-between rounded-[28px] p-6"
             >
               <div>
-                <span className="text-[9px] font-mono uppercase tracking-widest text-text-secondary block mb-3">
-                  PUBLIC REPOSITORY
+                <span className="mb-3 block font-label text-[9.5px] uppercase tracking-[0.16em] text-text-secondary">
+                  {repo.fork ? "Forked repository" : "Public repository"}
                 </span>
 
-                <h3 className="font-display font-bold text-xl uppercase tracking-tight text-text-primary group-hover:text-accent transition-colors mb-2">
+                <h3 className="mb-2 text-[19px] font-bold tracking-tight text-text-primary transition-colors group-hover:text-accent">
                   <a
                     href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-between gap-2"
                   >
-                    <span>{repo.name}</span>
-                    <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <span className="truncate">{repo.name}</span>
+                    <ArrowUpRight
+                      size={15}
+                      className="shrink-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
                   </a>
                 </h3>
 
-                <p className="text-xs text-text-secondary line-clamp-3 leading-relaxed mb-6">
-                  {repo.description || "Personal portfolio source code and ongoing developments."}
+                <p className="mb-6 line-clamp-3 text-[13px] leading-relaxed text-text-secondary">
+                  {repo.description || "Personal portfolio source code and ongoing development."}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-border flex items-center justify-between text-[10px] font-label font-semibold uppercase text-text-secondary">
-                <span className="flex items-center gap-1.5 text-text-primary">
-                  <span className="w-2 h-2 rounded-full bg-accent" />
-                  <span>{repo.language || "TypeScript"}</span>
+              <div className="flex items-center justify-between border-t border-[var(--border)] pt-4 text-[11.5px] text-text-secondary">
+                <span className="flex items-center gap-2 text-text-primary">
+                  <span className="h-2 w-2 rounded-full bg-[image:var(--accent-gradient)]" />
+                  <span className="font-label">{repo.language || "TypeScript"}</span>
                 </span>
 
-                <span className="flex items-center gap-1">
-                  <Star size={12} className="text-accent" />
-                  <span>{repo.stargazers_count || 0}</span>
+                <span className="flex items-center gap-4">
+                  <span className="flex items-center gap-1.5">
+                    <GitFork size={13} />
+                    <span className="font-label tabular-nums">{repo.fork ? 1 : 0}</span>
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <Star size={13} className="text-accent" />
+                    <span className="font-label tabular-nums">{repo.stargazers_count || 0}</span>
+                  </span>
                 </span>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>

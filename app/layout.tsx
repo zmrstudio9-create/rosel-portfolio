@@ -1,8 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { TahoeBackdrop } from "@/components/ui/TahoeBackdrop";
 import { ROZEL_CONFIG, SITE_URL } from "@/data/config";
 import "./globals.css";
+
+/* Plus Jakarta Sans — geometric headings. Inter — body. JetBrains Mono — coordinates, telemetry, CLI. */
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -10,21 +18,18 @@ const inter = Inter({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-label",
   display: "swap",
-  weight: ["500", "600"],
+  weight: ["400", "500", "700"],
 });
 
 export const viewport: Viewport = {
-  themeColor: "#09090B",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#06080D" },
+    { media: "(prefers-color-scheme: light)", color: "#F4F6FA" },
+  ],
   colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
@@ -74,15 +79,29 @@ export const metadata: Metadata = {
   },
 };
 
+/** Applied before paint so a saved light theme never flashes the dark canvas. */
+const THEME_BOOTSTRAP = `
+try{
+  var t = localStorage.getItem("rozel-theme") || "dark";
+  var r = document.documentElement;
+  r.setAttribute("data-theme", t);
+  r.style.colorScheme = t;
+}catch(e){}
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}>
-      <body className="min-h-screen bg-background text-text-primary antialiased selection:bg-accent selection:text-black">
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${jakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
+      </head>
+      <body className="min-h-screen bg-background text-text-primary antialiased">
         <ThemeProvider>
+          <TahoeBackdrop />
           {children}
         </ThemeProvider>
       </body>

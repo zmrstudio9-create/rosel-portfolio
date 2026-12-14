@@ -356,7 +356,7 @@ export const PROJECTS: Project[] = [
     categories: ["web", "design"],
     categoryLabel: "Web Development · UI/UX",
     description:
-      "A production-grade Next.js 15, React 19 and TypeScript portfolio that connects Swiss editorial grid discipline with dark glassmorphism and technical systems visualization.",
+      "A production-grade Next.js 15, React 19 and TypeScript portfolio crafted with a modern macOS Tahoe Liquid Glass design system and interactive technical architecture views.",
     technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"],
     role: "Design, Frontend Architecture & Implementation",
     year: "2026",

@@ -1,85 +1,125 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { BrainCircuit, Code2, Network, Palette, Sparkles } from "lucide-react";
 import { EXPERTISE_AREAS, EXPERTISE_TOOLCHAIN } from "@/data/expertise";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Palette, BrainCircuit, Code2, Network } from "lucide-react";
 
 const ICON_MAP: Record<string, React.ReactNode> = {
-  "creative-design": <Palette size={24} />,
-  "ai-engineering": <BrainCircuit size={24} />,
-  "web-development": <Code2 size={24} />,
-  "networking-it": <Network size={24} />,
+  "creative-design": <Palette size={20} strokeWidth={1.8} />,
+  "ai-engineering": <BrainCircuit size={20} strokeWidth={1.8} />,
+  "web-development": <Code2 size={20} strokeWidth={1.8} />,
+  "networking-it": <Network size={20} strokeWidth={1.8} />,
 };
 
 export function Expertise() {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [focused, setFocused] = useState<number>(0);
+
+  const isLit = (idx: number) => (hovered !== null ? hovered === idx : idx === focused);
 
   return (
-    <section id="expertise" className="py-16 sm:py-24 lg:py-28 border-t border-border overflow-x-clip bg-background relative">
+    <section
+      id="expertise"
+      className="relative overflow-x-clip border-t border-[var(--border-subtle)] py-20 sm:py-24 lg:py-28"
+    >
+      {/* section light pool */}
       <div
         aria-hidden="true"
-        className="ambient-glow ambient-glow-emerald blur-3xl opacity-15 w-[520px] h-[520px] top-10 right-[-8%]"
+        className="ambient-glow ambient-glow-cobalt pointer-events-none blur-3xl h-[520px] w-[520px] right-[-10%] top-6 opacity-15"
       />
 
-      <div className="relative z-10 max-w-shell mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-shell px-5 sm:px-8 lg:px-12">
         <SectionHeading
           id="expertise"
           title={
             <>
-              Creative range.<br />
-              <span className="text-accent">Technical depth.</span>
+              Creative range,{" "}
+              <span className="tahoe-gradient-text">technical depth.</span>
             </>
           }
-          lead="Four interconnected disciplines shape how I design visual systems, build local AI tooling, ship web products, and administer infrastructure."
+          lead="Four interconnected pillars shape how I design visual systems, build local AI tooling, ship web products and administer infrastructure."
         />
 
-        {/* Bento grid — 4 pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Four liquid glass pillars */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
           {EXPERTISE_AREAS.map((area, idx) => {
-            const isLit = hoveredIndex !== null ? hoveredIndex === idx : idx === activeIndex;
-
+            const lit = isLit(idx);
             return (
-              <div
+              <motion.article
                 key={area.id}
-                onMouseEnter={() => setHoveredIndex(idx)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                onFocus={() => setHoveredIndex(idx)}
-                onBlur={() => setHoveredIndex(null)}
+                initial={{ opacity: 0, y: 26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.6, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                onMouseEnter={() => setHovered(idx)}
+                onMouseLeave={() => setHovered(null)}
+                onFocus={() => setFocused(idx)}
+                onClick={() => setFocused(idx)}
                 tabIndex={0}
-                className={`relative p-7 rounded flex flex-col justify-between min-h-[500px] outline-none transition-all duration-300 glass-panel ${
-                  isLit
-                    ? "!bg-accent !border-accent text-black shadow-[0_0_45px_-12px_var(--accent-glow)]"
-                    : "glass-panel-hover text-text-primary"
+                className={`liquid-glass hover-lift group relative flex min-h-[480px] flex-col justify-between rounded-[28px] p-6 outline-none sm:p-7 ${
+                  lit ? "!border-[var(--glass-border-hover)]" : ""
                 }`}
               >
-                {/* index rail */}
-                <div>
-                  <div className="flex items-center justify-between pb-6 border-b border-current/20">
-                    <span className="font-mono text-xs font-bold uppercase tracking-widest opacity-70 tabular-nums">
+                {/* interior gradient wash when lit */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 rounded-[28px] bg-[image:var(--accent-gradient)] transition-opacity duration-500 ${
+                    lit ? "opacity-[0.09]" : "opacity-0"
+                  }`}
+                />
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -top-16 left-1/2 h-32 w-32 -translate-x-1/2 rounded-full bg-accent blur-3xl transition-opacity duration-500 ${
+                    lit ? "opacity-25" : "opacity-0"
+                  }`}
+                />
+
+                <div className="relative">
+                  {/* index + glowing icon badge */}
+                  <div className="mb-7 flex items-center justify-between border-b border-[var(--border)] pb-5">
+                    <span className="font-label text-[11px] font-bold uppercase tracking-[0.18em] text-text-secondary tabular-nums">
                       {area.index}
                     </span>
-                    <div className="w-11 h-11 rounded border border-current flex items-center justify-center">
-                      {ICON_MAP[area.id]}
-                    </div>
+                    <span
+                      className={`relative grid h-12 w-12 place-items-center rounded-full text-white transition-all duration-500 ${
+                        lit ? "scale-105" : ""
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full bg-[image:var(--accent-gradient)] opacity-90 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.45)]"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className={`absolute -inset-1 rounded-full bg-accent blur-md transition-opacity duration-500 ${
+                          lit ? "opacity-45" : "opacity-15"
+                        }`}
+                      />
+                      <span className="relative">{ICON_MAP[area.id]}</span>
+                    </span>
                   </div>
 
-                  <h3 className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight leading-[1.08] mt-7 mb-4">
+                  <h3 className="text-[20px] font-bold leading-snug tracking-tight text-text-primary sm:text-[22px]">
                     {area.title}
                   </h3>
 
-                  <p className="text-sm opacity-80 leading-relaxed font-body">{area.description}</p>
+                  <p className="mt-3 text-[13.5px] leading-relaxed text-text-secondary">
+                    {area.description}
+                  </p>
                 </div>
 
-                <div className="pt-7 border-t border-current/20 mt-7 space-y-4">
-                  <span className="block text-[10px] font-label font-bold uppercase tracking-wider opacity-60">
-                    Core Capabilities
+                <div className="relative mt-7 space-y-4 border-t border-[var(--border)] pt-6">
+                  <span className="flex items-center gap-2 font-label text-[10px] font-semibold uppercase tracking-[0.16em] text-text-secondary">
+                    <Sparkles size={12} className="text-accent" />
+                    Core capabilities
                   </span>
-                  <ul className="flex flex-col gap-2 text-[11px] font-label uppercase tracking-wide font-semibold leading-snug">
+
+                  <ul className="space-y-2 text-[12.5px] leading-snug text-text-primary/90">
                     {area.skills.map((skill) => (
-                      <li key={skill} className="flex items-start gap-2">
-                        <span className="mt-1 w-1 h-1 rounded-full bg-current opacity-70 shrink-0" />
+                      <li key={skill} className="flex items-start gap-2.5">
+                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_8px_var(--accent-glow)]" />
                         <span>{skill}</span>
                       </li>
                     ))}
@@ -90,21 +130,25 @@ export function Expertise() {
                     {(EXPERTISE_TOOLCHAIN[area.id] ?? []).map((tool) => (
                       <span
                         key={tool}
-                        className={`px-2 py-0.5 rounded text-[9px] font-mono uppercase tracking-wider border ${
-                          isLit
-                            ? "border-black/25 text-black/80"
-                            : "border-current/20 opacity-70"
-                        }`}
+                        className="rounded-full border border-[var(--border)] bg-[var(--glass-chip-bg)] px-2.5 py-1 font-label text-[9.5px] uppercase tracking-[0.1em] text-text-secondary"
                       >
                         {tool}
                       </span>
                     ))}
                   </div>
                 </div>
-              </div>
+              </motion.article>
             );
           })}
         </div>
+
+        {/* Footnote rail */}
+        <p className="mt-8 text-[13px] text-text-secondary">
+          Each pillar maps to shipped work —{" "}
+          <span className="font-label text-[11px] uppercase tracking-[0.14em] text-accent">
+            {EXPERTISE_AREAS.length} disciplines · 04 toolchains · 00 placeholder claims
+          </span>
+        </p>
       </div>
     </section>
   );
